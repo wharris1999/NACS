@@ -1,30 +1,12 @@
-# NACS deployment and live-data setup
+# NACS · deployment and sources
 
-## Current state
-This is a deployable static site plus Cloudflare Pages Functions and a Supabase schema. It is **not live or connected to third-party services yet**. The homepage's sample fixtures/player/team/ranking records are fictional demo data. Do not present them as real VRS or FACEIT data.
-
-## Free-tier deployment route
-1. Upload the contents of this folder to the repository root (not the enclosing folder).
-2. Create a Cloudflare account and choose Workers & Pages → Create → Pages → Connect to Git.
-3. Select the NACS repository. Framework preset: None. Build command: leave blank. Build output directory: `/`.
-4. Cloudflare Pages will deploy `index.html` and the `/functions` API routes. The generated `*.pages.dev` address is the initial public URL.
-5. Create a Supabase project. Open SQL Editor and run `supabase/schema.sql`.
-6. In Cloudflare Pages → Settings → Variables and Secrets, add `FACEIT_API_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `NACS_IMPORT_SECRET`. Mark secret values as encrypted. Never put the service-role key in browser JavaScript or commit `.dev.vars`.
-
-## FACEIT endpoint
-After setting `FACEIT_API_KEY`, test `/api/faceit/player?nickname=FACEIT_NICKNAME`. It returns the FACEIT Data API player object and CS2 lifetime stats. A full searchable NACS player directory and leaderboard population still require curated player records and database integration.
-
-## HLTV profile linking
-NACS links out to HLTV search and its North American player explorer. For a verified individual player match, store the canonical `hltv_profile_url` and numeric `hltv_player_id` in `public.players`. Do not scrape HLTV or republish its database: HLTV's terms restrict scraping, automated extraction and use of its database to build competing services. Use NACS-owned player records and independently licensed/publicly permitted data sources, with outbound links to HLTV for profile viewing.
+The public website deploys from GitHub main to Cloudflare Pages. No build command or package installation is needed. Keep FACEIT_API_KEY in Cloudflare's encrypted production secrets. The frontend uses the existing server-side API for player search, plus /api/faceit/rankings and /api/faceit/fixtures. The free Supabase community project uses a browser-safe publishable key and RLS; no service-role key is exposed. Set Supabase Authentication → URL Configuration → Site URL to https://nacs-2m5.pages.dev and allow that same redirect URL. Supabase's default email service restricts delivery and rate limits; public email confirmation requires an appropriate custom SMTP provider. Do not disable confirmation merely to bypass delivery restrictions. Registration/login and topic comments are implemented, but confirmation delivery depends on Auth settings.
 
 ## VRS
-Use the official Valve Regional Standings publication/export as the source of truth. The `vrs_snapshots` table stores dated snapshots. The protected `/api/admin-vrs-import` endpoint accepts verified rows as JSON. Confirm the official export format and team/roster regional eligibility before importing.
+The official Americas snapshot dated 2026-12-07 is filtered to 12 independently identified North American competitive teams. /data/vrs.json includes original Valve ranks, points, roster, source link and derived wins/losses from Valve's details. The NACS rank is a curated ordering rather than an official standalone Valve regional ranking. Refresh the snapshot and check regional team/roster eligibility when Valve publishes a new standings file. Individual residence is not independently verified.
 
-## Authentication and comments
-The SQL schema creates Supabase Auth profile records, public read access for visible comments, and authenticated insert/delete-own-comment policies. The current prototype's localStorage comment demo must be replaced with Supabase Auth and database calls in the browser before shared accounts/comments are active. Configure Supabase Auth email confirmation and allowed redirect URLs to the deployed `pages.dev` domain.
+## Professional and match data
+Team performance is derived from official Valve match-history details, and selected one-match pro stats link to Bo3.gg. FACEIT fixture coverage is limited to selected ESEA, ESL Challenger League and FRAG competition search results in the NA region. No fabricated fixtures or stats, no automatic HLTV or Liquipedia scraping. Links point to their public profiles/search. Future event announcements and older championship results are explicitly labelled and linked to their original reports.
 
-## Regional eligibility
-A player may qualify if they reside in Canada, the United States or Mexico and actively represent a North American-based team. Nationality is stored separately and must not be used as the sole eligibility test. Keep historical player/team records when eligibility changes.
-
-## Free-tier caveats
-Free plans have usage limits, may pause inactive projects, and can change. FACEIT API access/rate limits depend on developer application approval and current API terms. A custom domain is optional and typically costs money; the provider-generated `pages.dev` subdomain is the free starting point.
+## Community
+Supabase project NACS Community, Canada region, free tier. Public read of visible comments, authenticated insert limited to own identity and deletion of own comments only. Display aliases are user-selected and unverified; email/password not posted publicly. Admins may hide content in Supabase dashboard. Production signup and delivery require confirmation email settings; default email delivery may be restricted to org members. Review rate limiting/moderation before promoting widely. Avoid storing passwords, service-role keys or FACEIT secrets in source.
