@@ -48,7 +48,7 @@
     return;
   }
   const headers=stats?playerHeaders:teamHeaders;
-  const {sort,desc}=state.get(el);
+  const current=state.get(el), {sort,desc}=current;
   let rows=snapshot.rows.map(stats?playerRow:teamRow).filter(row=>(!q||row.name.toLowerCase().includes(q))&&(country==='all'||(country==='na'?leagueRegions.includes(row.c):row.c===country)));
   rows.sort((a,b)=>{const x=a.values[sort],y=b.values[sort];if(x==null&&y!=null)return 1;if(y==null&&x!=null)return -1;const v=(typeof x==='number'&&typeof y==='number')?x-y:String(x??'').localeCompare(String(y??''),undefined,{numeric:true,sensitivity:'base'});return (desc?-v:v)||a.values[0]-b.values[0]});
   meta.textContent=rows.length+' of '+snapshot.rows.length+' imported '+(stats?'players':'teams')+' · '+snapshot.scope+' · Checked '+(snapshot.checked||archive.checked||'date unavailable')+'';
@@ -56,12 +56,16 @@
     notice.hidden=false;notice.textContent=stats?'Partial snapshot: these are the first '+snapshot.rows.length+' rows from the published source order, not the full division player rankings. Official ratings are shown only when available in the imported data. Use the official source for all players.':'Partial snapshot: '+snapshot.rows.length+' verified teams are imported; the full table is available on FACEIT.';
   }
   if(stats&&snapshot.rows.every(a=>a[15]==null||a[15]===''||!Number.isFinite(Number(a[15])))){notice.hidden=false;notice.textContent+=(notice.textContent?' ':'')+'FACEIT has not published rating values in this imported table. Ratings remain unavailable rather than inferred from K/D.';}
+  const pageSize=50,totalPages=Math.max(1,Math.ceil(rows.length/pageSize));
+  const page=Math.min(totalPages-1,Math.max(0,current.page||0));current.page=page;
+  const visible=rows.slice(page*pageSize,(page+1)*pageSize);
   table.innerHTML='<table class="league-table'+(stats?' league-stat-table':'')+'"><thead><tr>'+headers.map((name,idx)=>'<th scope="col"'+(sort===idx?' aria-sort="'+(desc?'descending':'ascending')+'"':'')+'><button type="button" data-sort="'+idx+'" title="Sort by '+esc(name)+'">'+esc(name)+(sort===idx?(desc?' ↓':' ↑'):'')+'</button></th>').join('')+'</tr></thead><tbody>'+(
-   rows.length?rows.map(row=>'<tr>'+row.cells.map((v,i)=>'<td'+(!stats&&i===7?' class="league-pts"':'')+'>'+v+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'" class="league-empty-row">No matching imported records. Try a different filter.</td></tr>')+'</tbody></table>';
+   visible.length?visible.map(row=>'<tr>'+row.cells.map((v,i)=>'<td'+(!stats&&i===7?' class="league-pts"':'')+'>'+v+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'" class="league-empty-row">No matching imported records. Try a different filter.</td></tr>')+'</tbody></table>';
+  if(totalPages>1)table.insertAdjacentHTML('beforeend','<div class="league-summary" role="group" aria-label="League table pagination"><button class="btn secondary" data-page-step="-1" '+(page===0?'disabled':'')+'>Previous</button><span role="status">Page '+(page+1)+' of '+totalPages+' · '+(page*pageSize+1)+'–'+Math.min(rows.length,(page+1)*pageSize)+' of '+rows.length+'</span><button class="btn secondary" data-page-step="1" '+(page===totalPages-1?'disabled':'')+'>Next</button></div>');
  }
  for(const el of pages){
-  for(const key of ['season','division','open','phase','country'])field(el,key).addEventListener('change',()=>{if(['season','division','open','phase'].includes(key)){state.set(el,{sort:0,desc:false});field(el,'search').value=''}render(el)});
-  field(el,'search').addEventListener('input',()=>render(el));
-  field(el,'table').addEventListener('click',e=>{let b=e.target.closest('[data-sort]');if(!b)return;let col=Number(b.dataset.sort),last=state.get(el);state.set(el,{sort:col,desc:col===last.sort?!last.desc:col>2});render(el);field(el,'table').querySelector('[data-sort="'+col+'"]')?.focus({preventScroll:true})});
+  for(const key of ['season','division','open','phase','country'])field(el,key).addEventListener('change',()=>{if(['season','division','open','phase'].includes(key)){state.set(el,{sort:0,desc:false});field(el,'search').value=''}state.get(el).page=0;render(el)});
+  field(el,'search').addEventListener('input',()=>{state.get(el).page=0;render(el)});
+  field(el,'table').addEventListener('click',e=>{const step=e.target.closest('[data-page-step]');if(step){state.get(el).page+=Number(step.dataset.pageStep);render(el);field(el,'table').querySelector('[data-page-step]:not([disabled])')?.focus({preventScroll:true});return}let b=e.target.closest('[data-sort]');if(!b)return;let col=Number(b.dataset.sort),last=state.get(el);state.set(el,{sort:col,desc:col===last.sort?!last.desc:col>2});render(el);field(el,'table').querySelector('[data-sort="'+col+'"]')?.focus({preventScroll:true})});
  }
 })();
