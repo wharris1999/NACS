@@ -72,10 +72,11 @@ async function lookupPlayer(nickname,{updateUrl=true}={}){
   const response=await fetch('/api/faceit/player?nickname='+encodeURIComponent(nick),{signal:request.signal,headers:{Accept:'application/json'}});
   const data=await response.json().catch(()=>null);
   if(activeRequest!==request)return;
-  if(response.status===404)throw new Error('Player not found. Check the exact FACEIT nickname.');
+  if(response.status===404)throw new Error('Player not found.'+(data?.suggestions?.length?' Similar nicknames: '+data.suggestions.join(', '):' Check the FACEIT nickname. Capitalization is ignored.'));
   if(response.status===429)throw new Error('FACEIT is rate limiting requests. Try again shortly.');
   if(!response.ok||!data)throw new Error('FACEIT is temporarily unavailable. Please try again later.');
   const actualNick=renderProfile(data,nick);
+  nicknameInput.value=actualNick;
   statusBox.textContent='Found '+actualNick+'. Statistics retrieved from FACEIT.';
   if(updateUrl){const url=new URL(window.location.href);url.searchParams.set('player',actualNick);url.hash='players';history.replaceState(null,'',url);}
  }catch(error){

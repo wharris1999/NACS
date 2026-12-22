@@ -71,7 +71,8 @@
           "opponent": "TYLOO",
           "result": "W"
         }
-      ]
+      ],
+      "id": "3"
     },
     {
       "team": "M80",
@@ -141,7 +142,8 @@
           "opponent": "MOUZ",
           "result": "L"
         }
-      ]
+      ],
+      "id": "5"
     },
     {
       "team": "Wildcard",
@@ -211,7 +213,8 @@
           "opponent": "BESTIA",
           "result": "L"
         }
-      ]
+      ],
+      "id": "8"
     },
     {
       "team": "NRG",
@@ -281,7 +284,8 @@
           "opponent": "Wildcard",
           "result": "W"
         }
-      ]
+      ],
+      "id": "11"
     },
     {
       "team": "Voca",
@@ -351,7 +355,8 @@
           "opponent": "BC.Game",
           "result": "L"
         }
-      ]
+      ],
+      "id": "14"
     },
     {
       "team": "SportsBetExpert",
@@ -421,7 +426,8 @@
           "opponent": "Without a Roof",
           "result": "L"
         }
-      ]
+      ],
+      "id": "15"
     },
     {
       "team": "LAG",
@@ -491,7 +497,8 @@
           "opponent": "regain",
           "result": "W"
         }
-      ]
+      ],
+      "id": "18"
     },
     {
       "team": "Without a Roof",
@@ -561,7 +568,8 @@
           "opponent": "Marsborne",
           "result": "W"
         }
-      ]
+      ],
+      "id": "20"
     },
     {
       "team": "Marsborne",
@@ -631,7 +639,8 @@
           "opponent": "regain",
           "result": "W"
         }
-      ]
+      ],
+      "id": "23"
     },
     {
       "team": "Overtake Sector",
@@ -701,11 +710,286 @@
           "opponent": "FarmVille",
           "result": "L"
         }
-      ]
+      ],
+      "id": "29"
+    },
+    {
+      "team": "Iowa Stormboar",
+      "id": "30",
+      "americasRank": 30,
+      "globalRank": 176,
+      "points": 753,
+      "roster": [
+        "aelor",
+        "H0NeST",
+        "Scorchyy",
+        "TyRa",
+        "Valter0k"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0176--iowa_stormboar--aelor-h0nest-scorchyy-tyra-valter0k.md",
+      "matchCount": 21,
+      "wins": 12,
+      "losses": 9,
+      "recent": [
+        {
+          "date": "2026-11-15",
+          "opponent": "Voca",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "It's a Secret",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "EMPIRE",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-12",
+          "opponent": "Overtake Sector",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-11",
+          "opponent": "DETONATE",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-10",
+          "opponent": "Zomblers",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-08",
+          "opponent": "regain",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-07",
+          "opponent": "Wanted Goons",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-25",
+          "opponent": "FarmVille",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-25",
+          "opponent": "Addice",
+          "result": "W"
+        }
+      ],
+      "rank": 11
+    },
+    {
+      "team": "regain",
+      "id": "33",
+      "americasRank": 33,
+      "globalRank": 184,
+      "points": 738,
+      "roster": [
+        "fuzenko",
+        "grape",
+        "sasha",
+        "z0mb1e",
+        "Zucar"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0184--regain--fuzenko-grape-sasha-z0mb1e-zucar.md",
+      "matchCount": 33,
+      "wins": 17,
+      "losses": 16,
+      "recent": [
+        {
+          "date": "2026-10-18",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-11",
+          "opponent": "Overtake Sector",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-10",
+          "opponent": "EMPIRE",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-09",
+          "opponent": "Villainous",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-08",
+          "opponent": "Iowa Stormboar",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-07",
+          "opponent": "Feistein",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-02",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-28",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-27",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-25",
+          "opponent": "Marsborne",
+          "result": "W"
+        }
+      ],
+      "rank": 12
+    },
+    {
+      "team": "Desi Boyz",
+      "id": "34",
+      "americasRank": 34,
+      "globalRank": 191,
+      "points": 725,
+      "roster": [
+        "mason",
+        "Momo",
+        "Pluto",
+        "Shooter",
+        "Taqi"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0191--desi_boyz--mason-momo-pluto-shooter-taqi.md",
+      "matchCount": 17,
+      "wins": 8,
+      "losses": 9,
+      "recent": [
+        {
+          "date": "2026-10-09",
+          "opponent": "EMPIRE",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-08",
+          "opponent": "Zomblers",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-07",
+          "opponent": "OverKnight",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-25",
+          "opponent": "Without a Roof",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-18",
+          "opponent": "Overtake Sector",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-12",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-10",
+          "opponent": "Zomblers",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-06",
+          "opponent": "Without a Roof",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-06",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-05",
+          "opponent": "Wanted Goons",
+          "result": "W"
+        }
+      ],
+      "rank": 13
+    },
+    {
+      "team": "DETONATE",
+      "id": "39",
+      "americasRank": 39,
+      "globalRank": 211,
+      "points": 691,
+      "roster": [
+        "chante",
+        "CoolComs",
+        "CrePoW",
+        "Pose1doNN",
+        "tatm"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0211--detonate--chante-coolcoms-crepow-pose1donn-tatm.md",
+      "matchCount": 8,
+      "wins": 4,
+      "losses": 4,
+      "recent": [
+        {
+          "date": "2026-11-15",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-14",
+          "opponent": "Celestial",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Elusive",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Feistein",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Keep Talking",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "KODEX",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "FarmVille",
+          "result": "W"
+        }
+      ],
+      "rank": 14
     },
     {
       "team": "NuTorious",
-      "rank": 11,
+      "rank": 15,
       "americasRank": 40,
       "globalRank": 212,
       "points": 685,
@@ -771,11 +1055,12 @@
           "opponent": "Without a Roof",
           "result": "L"
         }
-      ]
+      ],
+      "id": "40"
     },
     {
       "team": "Chicken Coop",
-      "rank": 12,
+      "rank": 16,
       "americasRank": 42,
       "globalRank": 220,
       "points": 678,
@@ -840,7 +1125,1222 @@
           "opponent": "Axial",
           "result": "L"
         }
-      ]
+      ],
+      "id": "42"
+    },
+    {
+      "team": "DETONATE",
+      "id": "43",
+      "americasRank": 43,
+      "globalRank": 221,
+      "points": 678,
+      "roster": [
+        "carN",
+        "chante",
+        "CrePoW",
+        "ReFuZR",
+        "tatm"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0221--detonate--carn-chante-crepow-refuzr-tatm.md",
+      "matchCount": 30,
+      "wins": 12,
+      "losses": 18,
+      "recent": [
+        {
+          "date": "2026-10-11",
+          "opponent": "Iowa Stormboar",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-10",
+          "opponent": "Wanted Goons",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-09",
+          "opponent": "Club 333",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-08",
+          "opponent": "Chicken Coop",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-07",
+          "opponent": "EMPIRE",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-26",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-25",
+          "opponent": "Villainous",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-24",
+          "opponent": "Wanted Goons",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-24",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-23",
+          "opponent": "LAG",
+          "result": "L"
+        }
+      ],
+      "rank": 17
+    },
+    {
+      "team": "EMPIRE",
+      "id": "45",
+      "americasRank": 45,
+      "globalRank": 225,
+      "points": 675,
+      "roster": [
+        "ayaneuu",
+        "BAGEL",
+        "C0C0",
+        "Walco"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0225--empire--ayaneuu-bagel-c0c0-walco.md",
+      "matchCount": 13,
+      "wins": 7,
+      "losses": 6,
+      "recent": [
+        {
+          "date": "2026-10-18",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "KODEX",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "Iowa Stormboar",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-10",
+          "opponent": "regain",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-09",
+          "opponent": "Desi Boyz",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-07",
+          "opponent": "DETONATE",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-04",
+          "opponent": "Without a Roof",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-04",
+          "opponent": "Unreal Nightmare",
+          "result": "W"
+        },
+        {
+          "date": "2026-08-29",
+          "opponent": "Overtake Sector",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-28",
+          "opponent": "Iowa Stormboar",
+          "result": "W"
+        }
+      ],
+      "rank": 18
+    },
+    {
+      "team": "Elusive",
+      "id": "46",
+      "americasRank": 46,
+      "globalRank": 234,
+      "points": 653,
+      "roster": [
+        "Austin",
+        "FRIZZY",
+        "Jonji",
+        "Treehen"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0234--elusive--austin-frizzy-jonji-treehen.md",
+      "matchCount": 9,
+      "wins": 4,
+      "losses": 5,
+      "recent": [
+        {
+          "date": "2026-11-08",
+          "opponent": "DETONATE",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Crimson Vortex",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-10",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-29",
+          "opponent": "SportsBetExpert",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-28",
+          "opponent": "Zomblers",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-27",
+          "opponent": "NuTorious",
+          "result": "W"
+        },
+        {
+          "date": "2026-08-26",
+          "opponent": "Shimmer",
+          "result": "W"
+        },
+        {
+          "date": "2026-08-25",
+          "opponent": "Marsborne",
+          "result": "L"
+        }
+      ],
+      "rank": 19
+    },
+    {
+      "team": "Zomblers",
+      "id": "47",
+      "americasRank": 47,
+      "globalRank": 235,
+      "points": 652,
+      "roster": [
+        "CAJUN",
+        "CoolComs",
+        "Pose1doNN",
+        "sml",
+        "twigs"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0235--zomblers--cajun-coolcoms-pose1donn-sml-twigs.md",
+      "matchCount": 17,
+      "wins": 8,
+      "losses": 9,
+      "recent": [
+        {
+          "date": "2026-10-13",
+          "opponent": "Overtake Sector",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-12",
+          "opponent": "Chicken Coop",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-10",
+          "opponent": "Iowa Stormboar",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-08",
+          "opponent": "Desi Boyz",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-07",
+          "opponent": "Club 333",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-24",
+          "opponent": "Villainous",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-23",
+          "opponent": "Club 333",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-22",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-21",
+          "opponent": "NuTorious",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-19",
+          "opponent": "Babag",
+          "result": "W"
+        }
+      ],
+      "rank": 20
+    },
+    {
+      "team": "FarmVille",
+      "id": "49",
+      "americasRank": 49,
+      "globalRank": 242,
+      "points": 637,
+      "roster": [
+        "BeaKie",
+        "calamity",
+        "Signal"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0242--farmville--beakie-calamity-signal.md",
+      "matchCount": 18,
+      "wins": 7,
+      "losses": 11,
+      "recent": [
+        {
+          "date": "2026-10-18",
+          "opponent": "DETONATE",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-09",
+          "opponent": "Wanted Goons",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-08",
+          "opponent": "Overtake Sector",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-07",
+          "opponent": "Villainous",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-27",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-25",
+          "opponent": "Iowa Stormboar",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-24",
+          "opponent": "Unreal Nightmare",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-23",
+          "opponent": "regain",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-22",
+          "opponent": "NuTorious",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-19",
+          "opponent": "LAG",
+          "result": "L"
+        }
+      ],
+      "rank": 21
+    },
+    {
+      "team": "Villainous",
+      "id": "52",
+      "americasRank": 52,
+      "globalRank": 252,
+      "points": 623,
+      "roster": [
+        "Burglar",
+        "DYLAN",
+        "Jolts",
+        "Panic",
+        "Sunk"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0252--villainous--burglar-dylan-jolts-panic-sunk.md",
+      "matchCount": 6,
+      "wins": 3,
+      "losses": 3,
+      "recent": [
+        {
+          "date": "2026-07-12",
+          "opponent": "NuTorious",
+          "result": "W"
+        },
+        {
+          "date": "2026-07-12",
+          "opponent": "SportsBetExpert",
+          "result": "L"
+        },
+        {
+          "date": "2026-07-12",
+          "opponent": "Celestial",
+          "result": "W"
+        },
+        {
+          "date": "2026-06-29",
+          "opponent": "regain",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-20",
+          "opponent": "Club 333",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-19",
+          "opponent": "DETONATE",
+          "result": "W"
+        }
+      ],
+      "rank": 22
+    },
+    {
+      "team": "Iowa Stormboar",
+      "id": "53",
+      "americasRank": 53,
+      "globalRank": 257,
+      "points": 617,
+      "roster": [
+        "aelor",
+        "jsfeltner",
+        "Scorchyy",
+        "TyRa",
+        "Valter0k"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0257--iowa_stormboar--aelor-jsfeltner-scorchyy-tyra-valter0k.md",
+      "matchCount": 13,
+      "wins": 7,
+      "losses": 6,
+      "recent": [
+        {
+          "date": "2026-09-29",
+          "opponent": "Without a Roof",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-24",
+          "opponent": "Club 333",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-12",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-28",
+          "opponent": "EMPIRE",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-27",
+          "opponent": "Villainous",
+          "result": "W"
+        },
+        {
+          "date": "2026-08-26",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-25",
+          "opponent": "Shimmer",
+          "result": "W"
+        },
+        {
+          "date": "2026-06-14",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-14",
+          "opponent": "Festina Lente",
+          "result": "W"
+        },
+        {
+          "date": "2026-06-13",
+          "opponent": "DETONATE",
+          "result": "W"
+        }
+      ],
+      "rank": 23
+    },
+    {
+      "team": "Feistein",
+      "id": "54",
+      "americasRank": 54,
+      "globalRank": 260,
+      "points": 616,
+      "roster": [
+        "Electrician",
+        "frog",
+        "malfik",
+        "TheJelly",
+        "tmk"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0260--feistein--electrician-frog-malfik-thejelly-tmk.md",
+      "matchCount": 10,
+      "wins": 3,
+      "losses": 7,
+      "recent": [
+        {
+          "date": "2026-11-08",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "DETONATE",
+          "result": "W"
+        },
+        {
+          "date": "2026-11-07",
+          "opponent": "Villainous",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-08",
+          "opponent": "Wanted Goons",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-07",
+          "opponent": "regain",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-23",
+          "opponent": "Unreal Nightmare",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-22",
+          "opponent": "Villainous",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-27",
+          "opponent": "EMPIRE",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-26",
+          "opponent": "Club 333",
+          "result": "W"
+        },
+        {
+          "date": "2026-08-25",
+          "opponent": "Voca",
+          "result": "L"
+        }
+      ],
+      "rank": 24
+    },
+    {
+      "team": "Club 333",
+      "id": "61",
+      "americasRank": 61,
+      "globalRank": 273,
+      "points": 589,
+      "roster": [
+        "b1",
+        "kobruh",
+        "Marro",
+        "SecretAgent"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0273--club_333--b1-kobruh-marro-secretagent.md",
+      "matchCount": 15,
+      "wins": 7,
+      "losses": 8,
+      "recent": [
+        {
+          "date": "2026-10-09",
+          "opponent": "DETONATE",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-08",
+          "opponent": "OverKnight",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-07",
+          "opponent": "Zomblers",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-24",
+          "opponent": "Iowa Stormboar",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-23",
+          "opponent": "Zomblers",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-22",
+          "opponent": "DETONATE",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-26",
+          "opponent": "Feistein",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-25",
+          "opponent": "FarmVille",
+          "result": "L"
+        },
+        {
+          "date": "2026-07-09",
+          "opponent": "regain",
+          "result": "L"
+        },
+        {
+          "date": "2026-07-03",
+          "opponent": "Overtake Sector",
+          "result": "W"
+        }
+      ],
+      "rank": 25
+    },
+    {
+      "team": "Wanted Goons",
+      "id": "64",
+      "americasRank": 64,
+      "globalRank": 280,
+      "points": 577,
+      "roster": [
+        "febreeze",
+        "hibui",
+        "Johan",
+        "killerPandas"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0280--wanted_goons--febreeze-hibui-johan-killerpandas.md",
+      "matchCount": 22,
+      "wins": 7,
+      "losses": 15,
+      "recent": [
+        {
+          "date": "2026-10-10",
+          "opponent": "DETONATE",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-09",
+          "opponent": "FarmVille",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-08",
+          "opponent": "Feistein",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-07",
+          "opponent": "Iowa Stormboar",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-24",
+          "opponent": "DETONATE",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-23",
+          "opponent": "FlyQuest RED",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-22",
+          "opponent": "Iowa Stormboar",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-20",
+          "opponent": "Fathom",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Villainous",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-14",
+          "opponent": "Olympus",
+          "result": "L"
+        }
+      ],
+      "rank": 26
+    },
+    {
+      "team": "KODEX",
+      "id": "65",
+      "americasRank": 65,
+      "globalRank": 286,
+      "points": 563,
+      "roster": [
+        "celery",
+        "dopplahs",
+        "JSP",
+        "kenny"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0286--kodex--celery-dopplahs-jsp-kenny.md",
+      "matchCount": 7,
+      "wins": 2,
+      "losses": 5,
+      "recent": [
+        {
+          "date": "2026-10-18",
+          "opponent": "DETONATE",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "EMPIRE",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "Master One",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-22",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-19",
+          "opponent": "Unreal Nightmare",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-15",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-29",
+          "opponent": "Desi Boyz",
+          "result": "L"
+        }
+      ],
+      "rank": 27
+    },
+    {
+      "team": "Festina Lente",
+      "id": "67",
+      "americasRank": 67,
+      "globalRank": 297,
+      "points": 550,
+      "roster": [
+        "FRIZZY",
+        "Fruitcupx",
+        "gamble",
+        "Maxuel"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0297--festina_lente--frizzy-fruitcupx-gamble-maxuel.md",
+      "matchCount": 5,
+      "wins": 2,
+      "losses": 3,
+      "recent": [
+        {
+          "date": "2026-06-29",
+          "opponent": "F5",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-14",
+          "opponent": "Iowa Stormboar",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-13",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-12",
+          "opponent": "DETONATE",
+          "result": "W"
+        },
+        {
+          "date": "2026-06-11",
+          "opponent": "Club 333",
+          "result": "W"
+        }
+      ],
+      "rank": 28
+    },
+    {
+      "team": "Villainous",
+      "id": "70",
+      "americasRank": 70,
+      "globalRank": 310,
+      "points": 532,
+      "roster": [
+        "bright",
+        "Burglar",
+        "DYLAN",
+        "Jolts",
+        "Sunk"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0310--villainous--bright-burglar-dylan-jolts-sunk.md",
+      "matchCount": 23,
+      "wins": 8,
+      "losses": 15,
+      "recent": [
+        {
+          "date": "2026-11-07",
+          "opponent": "Feistein",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-09",
+          "opponent": "regain",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-08",
+          "opponent": "Reign Above",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-07",
+          "opponent": "FarmVille",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-28",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-25",
+          "opponent": "DETONATE",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-24",
+          "opponent": "NuTorious",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-24",
+          "opponent": "Zomblers",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-23",
+          "opponent": "Overtake Sector",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-22",
+          "opponent": "Feistein",
+          "result": "W"
+        }
+      ],
+      "rank": 29
+    },
+    {
+      "team": "Olympus",
+      "id": "71",
+      "americasRank": 71,
+      "globalRank": 312,
+      "points": 531,
+      "roster": [
+        "awayy",
+        "Bizarre666",
+        "k6rdon",
+        "relan",
+        "Sanzh1k33"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0312--olympus--awayy-bizarre666-k6rdon-relan-sanzh1k33.md",
+      "matchCount": 11,
+      "wins": 6,
+      "losses": 5,
+      "recent": [
+        {
+          "date": "2026-10-01",
+          "opponent": "Without a Roof",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-26",
+          "opponent": "Overtake Sector",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-19",
+          "opponent": "DETONATE",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-18",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Omen",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-15",
+          "opponent": "BucketJonsBoys",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-14",
+          "opponent": "Wanted Goons",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-10",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-14",
+          "opponent": "Club 333",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-13",
+          "opponent": "Wanted Goons",
+          "result": "W"
+        }
+      ],
+      "rank": 30
+    },
+    {
+      "team": "Beyond Limits",
+      "id": "72",
+      "americasRank": 72,
+      "globalRank": 314,
+      "points": 527,
+      "roster": [
+        "Beastman",
+        "denz",
+        "doltn",
+        "flixxy",
+        "Pr0mise"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0314--beyond_limits--beastman-denz-doltn-flixxy-pr0mise.md",
+      "matchCount": 7,
+      "wins": 2,
+      "losses": 5,
+      "recent": [
+        {
+          "date": "2026-09-19",
+          "opponent": "my life be like",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-06",
+          "opponent": "FarmVille",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-06",
+          "opponent": "Iowa Stormboar",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-05",
+          "opponent": "Without a Roof",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-04",
+          "opponent": "NuTorious",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-03",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-29",
+          "opponent": "Club 333",
+          "result": "L"
+        }
+      ],
+      "rank": 31
+    },
+    {
+      "team": "Unreal Nightmare",
+      "id": "73",
+      "americasRank": 73,
+      "globalRank": 318,
+      "points": 522,
+      "roster": [
+        "brawckzz",
+        "j3nni",
+        "Roo",
+        "Sharpie"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0318--unreal_nightmare--brawckzz-j3nni-roo-sharpie.md",
+      "matchCount": 9,
+      "wins": 2,
+      "losses": 7,
+      "recent": [
+        {
+          "date": "2026-10-10",
+          "opponent": "Without a Roof",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-10",
+          "opponent": "Holy Cannoli",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-10",
+          "opponent": "NRG",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-24",
+          "opponent": "FarmVille",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-23",
+          "opponent": "Feistein",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-22",
+          "opponent": "Overtake Sector",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-19",
+          "opponent": "KODEX",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-04",
+          "opponent": "EMPIRE",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-29",
+          "opponent": "NuTorious",
+          "result": "L"
+        }
+      ],
+      "rank": 32
+    },
+    {
+      "team": "Omen",
+      "id": "78",
+      "americasRank": 78,
+      "globalRank": 334,
+      "points": 488,
+      "roster": [
+        "cbass",
+        "fArt",
+        "z0mb1e"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0334--omen--cbass-fart-z0mb1e.md",
+      "matchCount": 5,
+      "wins": 3,
+      "losses": 2,
+      "recent": [
+        {
+          "date": "2026-09-20",
+          "opponent": "F5",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Olympus",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-14",
+          "opponent": "Zomblers",
+          "result": "W"
+        },
+        {
+          "date": "2026-06-13",
+          "opponent": "Xiaoma",
+          "result": "W"
+        },
+        {
+          "date": "2026-06-12",
+          "opponent": "raisedbypixels",
+          "result": "W"
+        }
+      ],
+      "rank": 33
+    },
+    {
+      "team": "F5",
+      "id": "81",
+      "americasRank": 81,
+      "globalRank": 340,
+      "points": 478,
+      "roster": [
+        "atyla",
+        "flacko",
+        "Michael Weki"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0340--f5--atyla-flacko-michael_weki.md",
+      "matchCount": 7,
+      "wins": 3,
+      "losses": 4,
+      "recent": [
+        {
+          "date": "2026-09-25",
+          "opponent": "Without a Roof",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-23",
+          "opponent": "Fathom",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-20",
+          "opponent": "Omen",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-17",
+          "opponent": "Overtake Sector",
+          "result": "L"
+        },
+        {
+          "date": "2026-07-07",
+          "opponent": "Overtake Sector",
+          "result": "L"
+        },
+        {
+          "date": "2026-07-02",
+          "opponent": "regain",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-29",
+          "opponent": "Festina Lente",
+          "result": "W"
+        }
+      ],
+      "rank": 34
+    }
+  ],
+  "minimumPoints": 1,
+  "review": [
+    {
+      "team": "EXODIA",
+      "id": "88",
+      "americasRank": 88,
+      "globalRank": 359,
+      "points": 362,
+      "roster": [
+        "otEB",
+        "points",
+        "spamzzy",
+        "TORITO",
+        "vanilla"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0359--exodia--oteb-points-spamzzy-torito-vanilla.md",
+      "matchCount": 17,
+      "wins": 3,
+      "losses": 14,
+      "recent": [
+        {
+          "date": "2026-10-17",
+          "opponent": "Zetta",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-15",
+          "opponent": "Grêmio",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-14",
+          "opponent": "Mansão Maromba",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-23",
+          "opponent": "ex-Yawara",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-22",
+          "opponent": "Galorys",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-31",
+          "opponent": "BESTIA Academy",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-29",
+          "opponent": "MEIA NOITE",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-28",
+          "opponent": "Grêmio",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-25",
+          "opponent": "GUARA",
+          "result": "W"
+        },
+        {
+          "date": "2026-07-20",
+          "opponent": "MAGICOS",
+          "result": "L"
+        }
+      ],
+      "reason": "Colombia-based team competing in ESEA North America. USA, Canada or Mexico residence not established."
     }
   ]
 }

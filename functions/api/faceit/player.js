@@ -10,10 +10,15 @@ export async function onRequestGet({ request, env }) {
     return Response.json({ error: 'FACEIT integration is not configured. Add FACEIT_API_KEY as a server-side secret.' }, { status: 503 });
   }
   const headers = { Authorization: `Bearer ${env.FACEIT_API_KEY}`, Accept: 'application/json' };
-  const playerResponse = await fetch(`${FACEIT_BASE}/players?nickname=${encodeURIComponent(nickname)}`, { headers });
-  const player = await playerResponse.json();
+  let playerResponse = await fetch(`${FACEIT_BASE}/players?nickname=${encodeURIComponent(nickname)}`, { headers });
+  let player = await playerResponse.json();
+  let suggestions=[];
+  if(playerResponse.status===404){
+    const search=await fetch(`${FACEIT_BASE}/search/players?`+new URLSearchParams({nickname:nickname.toLowerCase(),game:'cs2',limit:'20'}),{headers});
+    if(search.ok){const items=(await search.json()).items||[];const exact=items.find(p=>String(p.nickname).toLowerCase()===nickname.toLowerCase()&&p.player_id);suggestions=items.map(p=>p.nickname).filter(Boolean).slice(0,5);if(exact){playerResponse=await fetch(`${FACEIT_BASE}/players/${encodeURIComponent(exact.player_id)}`,{headers});player=await playerResponse.json();}}
+  }
   if (!playerResponse.ok) {
-    return Response.json({ error: player?.message || 'FACEIT player lookup failed.' }, { status: playerResponse.status });
+    return Response.json({ error: player?.message || 'FACEIT player lookup failed.', suggestions }, { status: playerResponse.status });
   }
   const statsResponse = await fetch(`${FACEIT_BASE}/players/${encodeURIComponent(player.player_id)}/stats/cs2`, { headers });
   const stats = statsResponse.ok ? await statsResponse.json() : null;
