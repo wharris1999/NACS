@@ -6,7 +6,7 @@
  const pages=[...document.querySelectorAll('[data-league-mode]')];
  const state=new Map(pages.map(el=>[el,{sort:0,desc:false}]));
  let archive=null,loadError=false;
- const ready=fetch('/data/league-snapshots.json?v=20261222f',{headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw Error('Could not load league snapshots');return r.json()}).then(d=>{archive=d;pages.forEach(render)}).catch(()=>{loadError=true;pages.forEach(render)});
+ const ready=fetch('/data/league-snapshots.json?v=20261222i',{headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw Error('Could not load league snapshots');return r.json()}).then(d=>{archive=d;pages.forEach(render)}).catch(()=>{loadError=true;pages.forEach(render)});
  const teamHeaders=['#','Team','Country','Matches','Won','Lost','+/−','Points'];
  const playerHeaders=['#','Player','Country','Rating','Kills','Assists','Deaths','K/D','3K','4K','5K','HS%','Rounds','ADR','K/R','Matches'];
  const field=(el,n)=>el.querySelector('[data-league-'+n+']');
@@ -37,9 +37,10 @@
   field(el,'open-label').hidden=divisionSelect!=='open';
   const title='Season '+season+' · '+names[division]+' · '+(phase==='regular'?'Regular season':'Playoffs');
   field(el,'title').textContent=title;source.href=sourceFor(season,division,phase,stats);source.dataset.sourceMark='faceit';
-  notice.hidden=true;
+  notice.hidden=true;notice.textContent='';
   if(!archive){meta.textContent=loadError?'Data unavailable':'Loading imported FACEIT records…';table.innerHTML=loadError?'<div class="league-status-box"><h3>League archive unavailable</h3><p>Please refresh the page or open official FACEIT using the link above.</p></div>':'';return;}
-  const snapshot=season==='59'&&phase==='regular'?archive[el.dataset.leagueMode]?.[division]:null;
+  const snapshot=archive.snapshots?.[season]?.[phase]?.[el.dataset.leagueMode]?.[division]||(season==='59'&&phase==='regular'?archive[el.dataset.leagueMode]?.[division]:null);
+  if(snapshot?.source&&/^https:\/\/www\.faceit\.com\//.test(snapshot.source))source.href=snapshot.source;
   if(!snapshot){
     meta.textContent='No imported snapshot · Official source available';
     const why=season==='60'?'Season 60 is upcoming; completed standings and player results are not available yet.':'FACEIT’s public Data API does not expose the requested team-league archive. This selection has not yet been imported into NACS. On FACEIT, choose North America and your division / stage.';
@@ -49,11 +50,12 @@
   const headers=stats?playerHeaders:teamHeaders;
   const {sort,desc}=state.get(el);
   let rows=snapshot.rows.map(stats?playerRow:teamRow).filter(row=>(!q||row.name.toLowerCase().includes(q))&&(country==='all'||(country==='na'?leagueRegions.includes(row.c):row.c===country)));
-  rows.sort((a,b)=>{const x=a.values[sort],y=b.values[sort],v=(typeof x==='number'&&typeof y==='number')?x-y:String(x??'').localeCompare(String(y??''),undefined,{numeric:true,sensitivity:'base'});return (desc?-v:v)||a.values[0]-b.values[0]});
-  meta.textContent=rows.length+' of '+snapshot.rows.length+' imported '+(stats?'players':'teams')+' · '+snapshot.scope+' · Checked Dec 22, 2026';
+  rows.sort((a,b)=>{const x=a.values[sort],y=b.values[sort];if(x==null&&y!=null)return 1;if(y==null&&x!=null)return -1;const v=(typeof x==='number'&&typeof y==='number')?x-y:String(x??'').localeCompare(String(y??''),undefined,{numeric:true,sensitivity:'base'});return (desc?-v:v)||a.values[0]-b.values[0]});
+  meta.textContent=rows.length+' of '+snapshot.rows.length+' imported '+(stats?'players':'teams')+' · '+snapshot.scope+' · Checked '+(snapshot.checked||archive.checked||'date unavailable')+'';
   if(!snapshot.complete){
-    notice.hidden=false;notice.textContent=stats?'Partial snapshot: these are the first '+snapshot.rows.length+' rows from FACEIT’s selected conference originally selected by wins, not the full division player rankings. Official ratings are shown only when available in the imported data. Use the official source for all players.':'Partial snapshot: '+snapshot.rows.length+' verified teams are imported; the full table is available on FACEIT.';
+    notice.hidden=false;notice.textContent=stats?'Partial snapshot: these are the first '+snapshot.rows.length+' rows from the published source order, not the full division player rankings. Official ratings are shown only when available in the imported data. Use the official source for all players.':'Partial snapshot: '+snapshot.rows.length+' verified teams are imported; the full table is available on FACEIT.';
   }
+  if(stats&&snapshot.rows.every(a=>a[14]==null||a[14]==='')){notice.hidden=false;notice.textContent+=(notice.textContent?' ':'')+'FACEIT has not published rating values in this imported table. Ratings remain unavailable rather than inferred from K/D.';}
   table.innerHTML='<table class="league-table'+(stats?' league-stat-table':'')+'"><thead><tr>'+headers.map((name,idx)=>'<th scope="col"'+(sort===idx?' aria-sort="'+(desc?'descending':'ascending')+'"':'')+'><button type="button" data-sort="'+idx+'" title="Sort by '+esc(name)+'">'+esc(name)+(sort===idx?(desc?' ↓':' ↑'):'')+'</button></th>').join('')+'</tr></thead><tbody>'+(
    rows.length?rows.map(row=>'<tr>'+row.cells.map((v,i)=>'<td'+(!stats&&i===7?' class="league-pts"':'')+'>'+v+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'" class="league-empty-row">No matching imported records. Try a different filter.</td></tr>')+'</tbody></table>';
  }
