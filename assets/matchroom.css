@@ -1,0 +1,120 @@
+/* NACS matchroom: compact editorial scorecard and source-backed match details. */
+#matchroomContent{--room-accent:var(--brand-blue);font-variant-numeric:tabular-nums}
+#matchroomContent .room-section{margin:22px 0}
+#matchroomContent .room-section-title{font-family:Inter,system-ui,sans-serif;font-size:15px!important;line-height:1.25;color:var(--ui-text)!important;letter-spacing:-.025em;font-weight:750;margin:0 0 9px!important}
+.room-section-title:before{content:"";display:inline-block;width:3px;height:13px;background:var(--brand-blue);margin-right:8px;vertical-align:-1px;border-radius:2px}
+.room-section-header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.room-section-header>span{color:var(--ui-muted);font-size:10px;text-align:right}
+#matchroomContent .room-match-header{padding:0!important;margin:0 0 20px!important;overflow:hidden;border:1px solid var(--ui-line-strong)!important;border-top:3px solid var(--brand-blue)!important;border-radius:7px!important;background:var(--ui-surface)!important}
+.room-match-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 13px;border-bottom:1px solid var(--ui-line);background:var(--ui-elevated);font-size:11px;color:var(--ui-muted)}
+.room-match-top a{color:var(--ui-link);font-weight:600}
+.room-match-score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);align-items:stretch;min-height:150px}
+.room-score-team{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;text-align:center;padding:15px 8px}
+.room-score-team.side-0{background:radial-gradient(ellipse at 15% 50%,var(--brand-blue-soft),transparent 78%)}
+.room-score-team.side-1{background:radial-gradient(ellipse at 85% 50%,var(--brand-red-soft),transparent 78%)}
+.room-score-team h2{font-size:15px!important;color:var(--ui-text)!important;margin:0!important;overflow-wrap:anywhere}
+.room-score-team .team-icon.large{width:58px!important;height:58px!important;font-size:14px!important}
+.room-score-team .room-score-value{font-family:"Space Grotesk",Inter,sans-serif;font-size:33px;line-height:1.2;font-weight:800;display:block;margin-top:2px}
+.room-match-event{align-self:center;justify-self:stretch;text-align:center;border-left:1px solid var(--ui-line);border-right:1px solid var(--ui-line);padding:11px 9px}
+.room-match-event h1{font-size:13px!important;line-height:1.4;color:var(--ui-text)!important;margin:9px 0 4px!important;letter-spacing:-.02em}
+.room-match-event p{font-size:11px!important;color:var(--ui-muted);margin:0 0 4px!important}
+.room-match-event small{font-size:11px;color:var(--ui-muted)}
+.room-content-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:13px;align-items:start}
+.room-map-section,.room-information{min-width:0}
+#matchroomContent .room-detail-panel,#matchroomContent .room-information .room-panel,#matchroomContent .room-map-section .room-panel{padding:0!important;margin:0 0 9px!important;border:1px solid var(--ui-line)!important;border-radius:5px!important;overflow:hidden;background:var(--ui-surface)!important}
+.room-mini-heading{margin:0!important;padding:9px 11px;font-size:12px!important;background:var(--ui-elevated);border-bottom:1px solid var(--ui-line);color:var(--ui-text)!important}
+.room-veto-list{list-style:none;margin:0;padding:4px 9px}
+.room-veto-list li{display:grid;grid-template-columns:18px minmax(0,1fr) 51px minmax(0,.7fr);align-items:center;gap:7px;padding:7px 1px;border-bottom:1px solid var(--ui-line);font-size:11px;line-height:1.2}
+.room-veto-list li:last-child{border-bottom:0}
+.veto-number{color:var(--ui-muted);text-align:center;font-size:10px}
+.veto-team{overflow-wrap:anywhere;color:var(--ui-text)}
+.veto-tag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;border-radius:3px;padding:4px 2px;text-align:center;background:var(--ui-inset);color:var(--ui-muted)}
+.veto-tag.ban{background:var(--brand-red-soft);color:var(--brand-red)}
+.veto-tag.pick{background:var(--brand-green-soft);color:var(--brand-green)}
+.veto-tag.decider{background:var(--brand-blue-soft);color:var(--brand-blue)}
+.room-veto-list b{font-weight:650;text-align:right;color:var(--ui-text)}
+.room-info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 12px;padding:11px;margin:0;font-size:11px}
+.room-info dt{color:var(--ui-muted)}.room-info dd{margin:0;color:var(--ui-text);font-weight:600;overflow-wrap:anywhere}
+.room-info .room-refresh{font-size:11px!important;margin:0 11px 11px!important;padding:7px 10px!important}
+.room-source-button{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;font-weight:600;padding:11px;color:var(--ui-link)!important}
+.room-source-button:hover{background:var(--ui-hover)}
+.room-map-board{display:grid;gap:7px}
+.room-map-result{display:block;padding:0!important;width:100%;text-align:initial;border:1px solid var(--ui-line-strong)!important;border-radius:5px!important;overflow:hidden;background:var(--ui-surface)!important;color:var(--ui-text)!important;font:inherit}
+button.room-map-result{cursor:pointer}
+button.room-map-result:hover,.room-map-result[aria-pressed=true]{border-color:var(--brand-blue)!important;box-shadow:0 0 0 1px var(--brand-blue-soft)}
+.room-map-image,.rail-map-tile{position:relative;isolation:isolate;overflow:hidden;color:white;background:#253749}
+.room-map-image:after,.rail-map-tile:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a1525bf,#10172262 55%,#0a1525c7)}
+.room-map-image .map-photo,.rail-map-tile .map-photo{display:block;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 48%!important;border:0!important;opacity:.95!important;z-index:-2!important;pointer-events:none}
+.room-map-image{min-height:43px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;align-items:center;padding:6px 9px;text-shadow:0 1px 4px #000}
+.room-map-image>span{font-size:9px;font-weight:700;letter-spacing:.06em;color:#e4edf7}
+.room-map-image>b{text-align:center;font-size:13px;color:#fff}
+.room-map-image>small{text-align:right;color:#edf5ff;font-size:9px;font-weight:600}
+.room-map-result-score{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;align-items:center;padding:6px 9px}
+.room-map-result-score>div{display:flex;gap:7px;align-items:center}
+.room-map-result-score>div:last-child{justify-content:flex-end}
+.room-map-result-score .team-icon{width:24px!important;height:24px!important;flex:none}
+.room-map-result-score b{font-size:17px;line-height:1.2}
+.room-map-result-score small{color:var(--ui-muted);font-size:10px}
+.room-map-result.unplayed{opacity:.68}
+.room-map-result.unplayed .room-map-image:after{background:#162333a0}
+.room-tabs{display:flex;gap:3px;align-items:center;flex-wrap:wrap;background:var(--ui-elevated);border:1px solid var(--ui-line);border-radius:5px;padding:4px;margin-bottom:9px}
+.room-tabs .tab{padding:7px 12px!important;font-size:11px!important;border-radius:3px!important;margin:0!important}
+.room-tabs .tab.active{background:var(--brand-blue-soft)!important;border-color:var(--brand-blue)!important}
+#matchroomContent .room-stat-card,#matchroomContent .room-stats .room-panel,#matchroomContent .room-lineup,#matchroomContent .room-form,#matchroomContent .room-h2h-card{padding:0!important;margin:0 0 9px!important;border:1px solid var(--ui-line)!important;border-radius:5px!important;overflow:hidden;background:var(--ui-surface)!important}
+.room-team-bar{padding:8px 10px;display:flex;align-items:center;gap:8px;background:linear-gradient(100deg,var(--brand-blue-soft),var(--ui-elevated) 70%);border-bottom:1px solid var(--ui-line);color:var(--ui-text);font-size:12px;min-width:0}
+.room-team-bar>b{min-width:0;overflow-wrap:anywhere}
+.room-team-bar .team-icon{width:25px!important;height:25px!important;flex:none}
+#matchroomContent .room-stat-table{width:100%;font-size:11px!important;border-spacing:0;table-layout:auto}
+#matchroomContent .room-pro-stats{min-width:405px}
+#matchroomContent .room-stat-table th,#matchroomContent .room-stat-table td{padding:8px 8px!important;text-align:right;font-size:11px!important;white-space:nowrap}
+#matchroomContent .room-stat-table th:first-child,#matchroomContent .room-stat-table td:first-child{text-align:left;min-width:106px}
+#matchroomContent .room-stat-table td:nth-child(2){font-weight:800}
+.room-player-link{padding:0!important;display:inline-flex!important;gap:6px!important;align-items:center;font-size:11px!important;font-weight:650!important;max-width:100%;background:none!important;border:0!important}
+.room-flag{width:16px!important;height:11px!important;object-fit:cover!important;border-radius:2px;flex:none;box-shadow:0 0 0 1px #818e9a42}
+.room-rank-badges{margin-left:auto;display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.room-rank-badges span{white-space:nowrap;padding:4px 6px;font-size:9px;font-weight:600;color:var(--brand-blue);border:1px solid color-mix(in srgb,var(--brand-blue) 32%,transparent);background:var(--brand-blue-soft);border-radius:3px}
+.room-rank-badges span:nth-child(2){color:var(--brand-green);border-color:color-mix(in srgb,var(--brand-green) 32%,transparent);background:var(--brand-green-soft)}
+.room-rank-badges b{margin-left:3px;font-weight:800}
+.room-lineup-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px}
+.room-lineup-slot{min-width:0;position:relative}
+.room-lineup-player{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;padding:0!important;background:transparent!important;border:0!important;color:var(--ui-text)!important;cursor:pointer}
+.room-lineup-player .room-portrait{display:block;width:100%!important;height:auto!important;aspect-ratio:1/1.05;max-height:115px;overflow:hidden;position:relative;border:1px solid var(--ui-line)!important;background:radial-gradient(ellipse at 50% 10%,var(--ui-elevated),var(--ui-inset))!important}
+.room-lineup-player .room-portrait .roster-photo{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 25%!important}
+.room-lineup-player:hover .room-portrait{border-color:var(--brand-blue)!important}
+.room-lineup-name{display:flex;gap:4px;align-items:center;justify-content:center;padding:4px 1px;min-width:0;font-size:10px;white-space:nowrap}
+.room-lineup-name b{overflow:hidden;text-overflow:ellipsis}
+.room-photo-credit{font-size:9px;color:var(--ui-muted);display:block;text-align:center}
+.room-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.room-form-list{max-height:245px;overflow-y:auto}
+.room-form-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto 40px;gap:6px;align-items:center;border-bottom:1px solid var(--ui-line);padding:7px 8px;color:var(--ui-text)!important;font-size:11px}
+.room-form-row:last-child{border-bottom:0}
+.room-form-row:hover{background:var(--ui-hover)}
+.room-form-row .team-icon{width:21px!important;height:21px!important;font-size:8px}
+.room-form-row>span:not(.team-icon){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-form-row small{font-size:9px;color:var(--ui-muted);font-weight:650}
+.room-result{text-align:center;font-size:11px;line-height:1.4;padding:2px 3px;border-radius:3px;background:var(--ui-inset);color:var(--ui-muted)}
+.room-result.won{background:var(--brand-green-soft);color:var(--brand-green)}
+.room-result.lost{background:var(--brand-red-soft);color:var(--brand-red)}
+.room-h2h-summary{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:13px 10px;border-bottom:1px solid var(--ui-line);background:var(--ui-elevated)}
+.room-h2h-summary>div{display:flex;align-items:center;gap:6px;color:var(--ui-text);font-weight:650;font-size:11px;min-width:0}
+.room-h2h-summary>div:last-child{justify-content:flex-end}
+.room-h2h-summary>div .team-icon{flex:none}
+.room-h2h-summary strong{font-size:20px;font-weight:800}
+.room-h2h-summary>span{font-size:10px;color:var(--ui-muted);text-align:center;border-inline:1px solid var(--ui-line);padding:0 10px}
+.room-h2h-table{font-size:11px!important;width:100%;min-width:390px}
+.room-h2h-table td,.room-h2h-table th{font-size:11px!important;padding:8px 9px!important}
+.room-h2h-score{white-space:nowrap;text-align:right}
+.room-empty{font-size:11px;color:var(--ui-muted);padding:14px!important;grid-column:1/-1}
+.room-coverage{margin-top:13px;border-top:1px solid var(--ui-line);padding:12px 0;font-size:10px;line-height:1.55;color:var(--ui-muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.room-coverage a{color:var(--ui-link)}
+.rail-map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(57px,1fr));gap:4px;margin-top:7px}
+.rail-map-tile{min-width:0;min-height:37px;padding:3px 3px 4px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;border:1px solid #889eb955;border-radius:3px;text-shadow:0 1px 3px #000}
+.rail-map-tile:after{background:linear-gradient(180deg,#101a2d75,#0a1525cf)}
+.rail-map-tile>span{font-size:9px!important;font-weight:650;color:#fff!important}
+.rail-map-tile>strong{font-size:12px!important;font-weight:800;color:#fff!important;margin-top:2px;letter-spacing:.02em}
+@media(max-width:700px){.room-content-grid{grid-template-columns:minmax(0,1fr)}.room-information{display:grid;grid-template-columns:1fr 1fr;gap:7px}.room-information>.room-section-title{grid-column:1/-1}.room-score-team .team-icon.large{width:43px!important;height:43px!important}.room-score-team h2{font-size:12px!important}.room-score-team .room-score-value{font-size:27px}.room-match-event{padding:6px}.room-match-event h1{font-size:11px!important}.room-match-score{min-height:130px}.room-form-grid{grid-template-columns:1fr}.room-lineup-grid{gap:4px;padding:5px}.room-lineup-name{font-size:9px}.room-flag{width:13px!important;height:9px!important}.room-rank-badges span{font-size:8px;padding:4px}.room-h2h-summary>div .team-icon{display:none}.room-h2h-summary>span{padding:0 4px}.room-section-header>span{font-size:9px}}
+@media(max-width:390px){.room-information{grid-template-columns:1fr}.room-rank-badges{flex-direction:column;align-items:flex-end}.room-veto-list li{gap:4px}.room-score-team h2{font-size:11px!important}}
+
+#matchroom>.page-heading{display:none!important}
+#matchroomContent .room-veto{padding:8px 10px!important}
+#matchroomContent .room-map-section .room-panel-heading,#matchroomContent .room-stats .room-panel-heading{padding:9px 11px!important;margin:0!important;background:var(--ui-elevated);border-bottom:1px solid var(--ui-line)}
