@@ -194,7 +194,6 @@ function renderMatches(){
  $('railTodayLabel').textContent=currentDay.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+' · Local time';
  $('railToday').innerHTML=railToday.length?railToday.slice(0,8).map(railMatch).join(''):'<div class="rail-empty">No live or scheduled matches found today in the connected feed.</div>';
  $('railRecent').innerHTML=railRecent.length?railRecent.map(railMatch).join(''):'<div class="rail-empty">No results for these divisions.</div>';
- $('tickerCards').innerHTML=list.length?list.slice(0,16).map(m=>matchCard(m,true)).join(''):'<div class="match-loading">No matches for selected leagues</div>';
  $('matchSync').textContent=fixtures?.fetchedAt?'Synced '+new Date(fixtures.fetchedAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'Waiting for FACEIT';
  $('matchSource').textContent='FACEIT Data API · selected NA events and available league fixtures. '+(fixtures?.partial?'Partial provider coverage. ':'')+'BO1 displays published round scores; BO3/BO5 displays maps won and individual map scores. Current-round updates depend on FACEIT publishing them. Missing scores are not guessed.';
 }
@@ -223,8 +222,6 @@ async function loadFixtures(){
  finally{$('refreshFixtures').disabled=false}
 }
 $('refreshFixtures').onclick=loadFixtures;
-$('tickerPrev').onclick=()=> $('tickerCards').scrollBy({left:-460,behavior:'smooth'});
-$('tickerNext').onclick=()=> $('tickerCards').scrollBy({left:460,behavior:'smooth'});
 document.querySelectorAll('[data-match-filter]').forEach(b=>b.onclick=()=>{matchFilter=b.dataset.matchFilter;document.querySelectorAll('[data-match-filter]').forEach(x=>x.classList.toggle('active',x===b));renderMatches();});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-team],[data-player],[data-back-teams]');if(!t)return;if(t.hasAttribute('data-back-teams'))backTeams();else if(t.dataset.team)goTeam(t.dataset.team);else if(t.dataset.player)goPlayer(t.dataset.player);});
 window.addEventListener('popstate',route);

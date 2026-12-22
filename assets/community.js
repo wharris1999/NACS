@@ -27,11 +27,12 @@ const SUPABASE_URL="https://zklirwczqohztdqicekl.supabase.co";const SUPABASE_KEY
  function renderAccount(){
    const logged=!!session?.access_token;byId('signedOut').hidden=logged;byId('signedIn').hidden=!logged;byId('commentForm').hidden=!logged;byId('commentPrompt').hidden=logged;
    if(byId('matchCommentForm')){byId('matchCommentForm').hidden=!logged;byId('matchCommentPrompt').hidden=logged;}
-   byId('accountNav').textContent=logged?'My account ↗':'Log in ↗';
+   byId('accountNav').textContent=logged?'My account':'Sign in';byId('registerNav').hidden=logged;byId('accountSeparator').hidden=logged;
    if(logged)byId('accountStatus').textContent='Signed in as '+alias()+'. Your email is private.';
  }
  function setMode(next){mode=next;const reg=next==='register';byId('usernameField').hidden=!reg;byId('registerName').required=reg;byId('authPassword').autocomplete=reg?'new-password':'current-password';byId('authSubmit').textContent=reg?'Create account':'Log in';byId('loginTab').classList.toggle('active',!reg);byId('registerTab').classList.toggle('active',reg);byId('authStatus').textContent='';}
  byId('loginTab').onclick=()=>setMode('login');byId('registerTab').onclick=()=>setMode('register');
+ byId('accountNav').addEventListener('click',()=>setMode('login'));byId('registerNav').addEventListener('click',()=>setMode('register'));
  byId('authForm').onsubmit=async e=>{
    e.preventDefault();const email=byId('authEmail').value.trim(),password=byId('authPassword').value,button=byId('authSubmit'),reg=mode==='register';
    button.disabled=true;byId('authStatus').textContent=reg?'Creating account…':'Signing in…';
