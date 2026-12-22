@@ -1,0 +1,6 @@
+# Cloudflare Pages secrets / local dev variables. Never commit real keys.
+FACEIT_API_KEY=replace_with_faceit_server_api_key
+SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+SUPABASE_ANON_KEY=replace_with_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=replace_with_supabase_service_role_key
+NACS_IMPORT_SECRET=generate_a_long_random_secret
