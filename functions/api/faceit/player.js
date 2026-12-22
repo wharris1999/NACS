@@ -1,0 +1,23 @@
+const FACEIT_BASE = 'https://open.faceit.com/data/v4';
+
+export async function onRequestGet({ request, env }) {
+  const url = new URL(request.url);
+  const nickname = (url.searchParams.get('nickname') || '').trim();
+  if (!nickname || nickname.length > 32) {
+    return Response.json({ error: 'Provide a valid FACEIT nickname.' }, { status: 400 });
+  }
+  if (!env.FACEIT_API_KEY) {
+    return Response.json({ error: 'FACEIT integration is not configured. Add FACEIT_API_KEY as a server-side secret.' }, { status: 503 });
+  }
+  const headers = { Authorization: `Bearer ${env.FACEIT_API_KEY}`, Accept: 'application/json' };
+  const playerResponse = await fetch(`${FACEIT_BASE}/players?nickname=${encodeURIComponent(nickname)}`, { headers });
+  const player = await playerResponse.json();
+  if (!playerResponse.ok) {
+    return Response.json({ error: player?.message || 'FACEIT player lookup failed.' }, { status: playerResponse.status });
+  }
+  const statsResponse = await fetch(`${FACEIT_BASE}/players/${encodeURIComponent(player.player_id)}/stats/cs2`, { headers });
+  const stats = statsResponse.ok ? await statsResponse.json() : null;
+  return Response.json({ player, stats, source: 'FACEIT Data API', fetched_at: new Date().toISOString() }, {
+    headers: { 'Cache-Control': 'public, max-age=120, s-maxage=300' }
+  });
+}
