@@ -33,7 +33,7 @@
  const sampleCategories=[['rating','FACEIT rating',2],['kills','Kills',0],['entry','First kills',0],['sniper','Sniper kills',0],['adr','Avg. map ADR',1],['kd','K/D',2],['multi3','3Ks',0],['multi4','4Ks',0],['multi5','5Ks',0],['assists','Assists',0]];
 function sampleKey(season,division){return season+':'+division}
 function loadSample(el,season,division){
- if(!['59','60'].includes(season))return;
+ if(!['59','60'].includes(season)||document.body.dataset.currentPage!=='league-stats')return;
  const key=sampleKey(season,division);if(matchSamples.has(key)||samplePending.has(key))return;samplePending.add(key);
  get('/api/faceit/league-recent?'+new URLSearchParams({season,division})).then(d=>matchSamples.set(key,d)).catch(()=>matchSamples.set(key,{error:true})).finally(()=>{samplePending.delete(key);if(field(el,'season').value===season)render(el)});
 }
@@ -90,6 +90,7 @@ function render(el){
    visible.length?visible.map(row=>'<tr>'+row.cells.map((v,i)=>'<td'+(!stats&&i===7?' class="league-pts"':'')+'>'+v+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'" class="league-empty-row">No matching imported records. Try a different filter.</td></tr>')+'</tbody></table>';
   if(totalPages>1)table.insertAdjacentHTML('beforeend','<div class="league-summary" role="group" aria-label="League table pagination"><button class="btn secondary" data-page-step="-1" '+(page===0?'disabled':'')+'>Previous</button><span role="status">Page '+(page+1)+' of '+totalPages+' · '+(page*pageSize+1)+'–'+Math.min(rows.length,(page+1)*pageSize)+' of '+rows.length+'</span><button class="btn secondary" data-page-step="1" '+(page===totalPages-1?'disabled':'')+'>Next</button></div>');
  }
+ window.addEventListener('hashchange',()=>{if(document.body.dataset.currentPage==='league-stats')pages.forEach(render)});
  for(const el of pages){
   for(const key of ['season','division','open','phase','country'])field(el,key).addEventListener('change',()=>{if(['season','division','open','phase'].includes(key)){state.set(el,{sort:0,desc:false});field(el,'search').value=''}state.get(el).page=0;render(el)});
   field(el,'search').addEventListener('input',()=>{state.get(el).page=0;render(el)});

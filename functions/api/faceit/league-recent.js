@@ -11,20 +11,20 @@ export async function onRequestGet(context){
  if(!seeds[division]||![59,60].includes(season))return Response.json({error:'Only the current and previous season are connected for match sampling.'},{status:400});
  if(!env.FACEIT_API_KEY)return Response.json({error:'FACEIT integration is not configured.'},{status:503});
  const get=getFaceit(env),from=Math.floor(Date.parse(season===59?'2026-10-01':'2027-01-01')/1000),to=Math.min(Math.floor(Date.now()/1000),Math.floor(Date.parse(season===59?'2026-12-23':'2027-04-01')/1000));
- try{return await cached(context,'?division='+division+'&season='+season,season===59?1800:180,async()=>{
+ try{return await cached(context,'?division='+division+'&season='+season,season===59?86400:600,async()=>{
  const counts={seedPlayers:0,historyPages:0,matchrooms:0,withStats:0};const matches=new Map();
  if(to>from){
- await Promise.allSettled(seeds[division].slice(0,3).map(async nickname=>{
+ await Promise.allSettled(seeds[division].slice(0,2).map(async nickname=>{
   const player=await get('/players?nickname='+encodeURIComponent(nickname));if(!player.player_id||String(player.nickname).toLowerCase()!==nickname.toLowerCase())return;
   counts.seedPlayers++;
-  for(let offset=0;offset<300;offset+=100){
+  for(let offset=0;offset<200;offset+=100){
    const data=await get('/players/'+player.player_id+'/history?'+new URLSearchParams({game:'cs2',from,to,offset,limit:100}));counts.historyPages++;
    for(const m of data.items||[])if(matchId(m.match_id)&&m.region==='NA'&&belongs(m.competition_name,division,season))matches.set(m.match_id,m);
    if((data.items||[]).length<100)break;
   }
  }));
  }
- const ids=[...matches.values()].sort((a,b)=>(b.finished_at||b.started_at||0)-(a.finished_at||a.started_at||0)).slice(0,14);
+ const ids=[...matches.values()].sort((a,b)=>(b.finished_at||b.started_at||0)-(a.finished_at||a.started_at||0)).slice(0,6);
  const players={regular:new Map(),playoffs:new Map()},fixtures=[];
  await Promise.allSettled(ids.map(async history=>{
    const raw=await get('/matches/'+history.match_id);

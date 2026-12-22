@@ -37,7 +37,7 @@ export function mapResults(stats,m){
 export async function cached(context,path,ttl,handler){
  const url=new URL(context.request.url);url.search=path;const key=new Request(url.href,{method:'GET'});
  try{const hit=await caches.default.match(key);if(hit)return hit}catch{}
- const data=await handler();const response=Response.json(data,{headers:{'Cache-Control':'public, max-age='+ttl+', s-maxage='+ttl}});
+ const data=await handler();if(typeof ttl==='function')ttl=ttl(data);const response=Response.json(data,{headers:{'Cache-Control':'public, max-age='+ttl+', s-maxage='+ttl}});
  try{context.waitUntil(caches.default.put(key,response.clone()))}catch{}
  return response;
 }
