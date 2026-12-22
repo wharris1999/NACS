@@ -10,11 +10,11 @@
       "globalRank": 19,
       "points": 1528,
       "roster": [
+        "NAF",
         "EliGE",
-        "Jorko",
-        "JT",
         "malbsMd",
-        "NAF"
+        "JT",
+        "Jorko"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0019--liquid--elige-jorko-jt-malbsmd-naf.md",
       "matchCount": 48,
@@ -72,7 +72,17 @@
           "result": "W"
         }
       ],
-      "id": "3"
+      "id": "3",
+      "snapshotTeam": "Liquid",
+      "snapshotRoster": [
+        "EliGE",
+        "Jorko",
+        "JT",
+        "malbsMd",
+        "NAF"
+      ],
+      "rosterSource": "https://www.hltv.org/team/5973/liquid",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "M80",
@@ -81,11 +91,11 @@
       "globalRank": 28,
       "points": 1404,
       "roster": [
-        "JBa",
-        "Lake",
-        "s1n",
         "slaxz-",
-        "Swisher"
+        "Swisher",
+        "s1n",
+        "JBa",
+        "Lake"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0028--m80--jba-lake-s1n-slaxz--swisher.md",
       "matchCount": 35,
@@ -143,7 +153,17 @@
           "result": "L"
         }
       ],
-      "id": "5"
+      "id": "5",
+      "snapshotTeam": "M80",
+      "snapshotRoster": [
+        "JBa",
+        "Lake",
+        "s1n",
+        "slaxz-",
+        "Swisher"
+      ],
+      "rosterSource": "https://www.hltv.org/team/12376/m80",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "Wildcard",
@@ -152,11 +172,10 @@
       "globalRank": 41,
       "points": 1314,
       "roster": [
-        "Cxzi",
-        "fr3nd",
-        "HexT",
         "nEMANHA",
-        "reck"
+        "Cxzi",
+        "reck",
+        "HexT"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0041--wildcard--cxzi-fr3nd-hext-nemanha-reck.md",
       "matchCount": 33,
@@ -214,7 +233,17 @@
           "result": "L"
         }
       ],
-      "id": "8"
+      "id": "8",
+      "snapshotTeam": "Wildcard",
+      "snapshotRoster": [
+        "Cxzi",
+        "fr3nd",
+        "HexT",
+        "nEMANHA",
+        "reck"
+      ],
+      "rosterSource": "https://www.hltv.org/team/12257/wildcard",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "NRG",
@@ -223,11 +252,11 @@
       "globalRank": 56,
       "points": 1219,
       "roster": [
-        "Grim",
-        "hallzerk",
-        "Jeorge",
         "nitr0",
-        "Sonic"
+        "Sonic",
+        "hallzerk",
+        "Grim",
+        "Jeorge"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0056--nrg--grim-hallzerk-jeorge-nitr0-sonic.md",
       "matchCount": 28,
@@ -285,7 +314,17 @@
           "result": "W"
         }
       ],
-      "id": "11"
+      "id": "11",
+      "snapshotTeam": "NRG",
+      "snapshotRoster": [
+        "Grim",
+        "hallzerk",
+        "Jeorge",
+        "nitr0",
+        "Sonic"
+      ],
+      "rosterSource": "https://www.hltv.org/team/6673/nrg",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "Voca",
@@ -294,10 +333,10 @@
       "globalRank": 65,
       "points": 1164,
       "roster": [
-        "dare",
-        "junior",
         "MarKE",
-        "nosraC",
+        "junior",
+        "Infinite",
+        "dare",
         "snav"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0065--voca--dare-junior-marke-nosrac-snav.md",
@@ -356,20 +395,30 @@
           "result": "L"
         }
       ],
-      "id": "14"
+      "id": "14",
+      "snapshotTeam": "Voca",
+      "snapshotRoster": [
+        "dare",
+        "junior",
+        "MarKE",
+        "nosraC",
+        "snav"
+      ],
+      "rosterSource": "https://www.hltv.org/valve-ranking/teams/2026/december/21/region/Americas",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
-      "team": "SportsBetExpert",
+      "team": "EMPIRE",
       "rank": 6,
       "americasRank": 15,
       "globalRank": 76,
       "points": 1077,
       "roster": [
+        "Walco",
+        "kmrn",
         "consti",
-        "Infinite",
         "motm",
-        "Peeping",
-        "shane"
+        "Peeping"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0076--sportsbetexpert--consti-infinite-motm-peeping-shane.md",
       "matchCount": 36,
@@ -427,7 +476,17 @@
           "result": "L"
         }
       ],
-      "id": "15"
+      "id": "15",
+      "snapshotTeam": "SportsBetExpert",
+      "snapshotRoster": [
+        "consti",
+        "Infinite",
+        "motm",
+        "Peeping",
+        "shane"
+      ],
+      "rosterSource": "https://www.dust2.us/news/81189/breaking-empire-sign-former-sportsbetexpert-core-of-peeping-consti-and-motm",
+      "rosterNote": "Three members of the former SportsBetExpert core joined EMPIRE. Points belong to the Dec 7 SportsBetExpert snapshot; they are not a new official allocation to EMPIRE."
     },
     {
       "team": "LAG",
@@ -436,11 +495,11 @@
       "globalRank": 93,
       "points": 1028,
       "roster": [
-        "Bwills",
-        "Cryptic",
         "djay",
-        "Sandman",
-        "SLIGHT"
+        "Cryptic",
+        "Bwills",
+        "SLIGHT",
+        "Sandman"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0093--lag--bwills-cryptic-djay-sandman-slight.md",
       "matchCount": 43,
@@ -498,7 +557,17 @@
           "result": "W"
         }
       ],
-      "id": "18"
+      "id": "18",
+      "snapshotTeam": "LAG",
+      "snapshotRoster": [
+        "Bwills",
+        "Cryptic",
+        "djay",
+        "Sandman",
+        "SLIGHT"
+      ],
+      "rosterSource": "https://www.hltv.org/team/11955/lag",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "Without a Roof",
@@ -508,10 +577,9 @@
       "points": 997,
       "roster": [
         "autimatic",
+        "Stewie2K",
         "Brehze",
-        "CeRq",
-        "FaNg",
-        "Stewie2K"
+        "oSee"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0100--without_a_roof--autimatic-brehze-cerq-fang-stewie2k.md",
       "matchCount": 34,
@@ -569,7 +637,17 @@
           "result": "W"
         }
       ],
-      "id": "20"
+      "id": "20",
+      "snapshotTeam": "Without a Roof",
+      "snapshotRoster": [
+        "autimatic",
+        "Brehze",
+        "CeRq",
+        "FaNg",
+        "Stewie2K"
+      ],
+      "rosterSource": "https://www.hltv.org/team/6914/without-a-roof",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "Marsborne",
@@ -579,8 +657,8 @@
       "points": 906,
       "roster": [
         "freshie",
-        "Grizz",
         "nicx",
+        "Grizz",
         "ogwizard",
         "WUMBO"
       ],
@@ -640,20 +718,29 @@
           "result": "W"
         }
       ],
-      "id": "23"
+      "id": "23",
+      "snapshotTeam": "Marsborne",
+      "snapshotRoster": [
+        "freshie",
+        "Grizz",
+        "nicx",
+        "ogwizard",
+        "WUMBO"
+      ],
+      "rosterSource": "https://www.hltv.org/team/13124/marsborne",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
-      "team": "Overtake Sector",
+      "team": "1JIN",
       "rank": 10,
       "americasRank": 29,
       "globalRank": 164,
       "points": 784,
       "roster": [
-        "corim",
         "intra",
-        "jason",
+        "Umar",
         "LEARSI",
-        "Umar"
+        "jason"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0164--overtake_sector--corim-intra-jason-learsi-umar.md",
       "matchCount": 41,
@@ -711,7 +798,17 @@
           "result": "L"
         }
       ],
-      "id": "29"
+      "id": "29",
+      "snapshotTeam": "Overtake Sector",
+      "snapshotRoster": [
+        "corim",
+        "intra",
+        "jason",
+        "LEARSI",
+        "Umar"
+      ],
+      "rosterSource": "https://www.hltv.org/valve-ranking/teams/2026/december/21/region/Americas",
+      "rosterNote": "Dec 21 ranked core under 1JIN; Peeping is excluded because his subsequent EMPIRE signing is documented. Fifth starter unconfirmed."
     },
     {
       "team": "Iowa Stormboar",
@@ -720,10 +817,10 @@
       "globalRank": 176,
       "points": 753,
       "roster": [
-        "aelor",
+        "mds",
         "H0NeST",
-        "Scorchyy",
-        "TyRa",
+        "nico1ajus",
+        "aelor",
         "Valter0k"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0176--iowa_stormboar--aelor-h0nest-scorchyy-tyra-valter0k.md",
@@ -782,7 +879,17 @@
           "result": "W"
         }
       ],
-      "rank": 11
+      "rank": 11,
+      "snapshotTeam": "Iowa Stormboar",
+      "snapshotRoster": [
+        "aelor",
+        "H0NeST",
+        "Scorchyy",
+        "TyRa",
+        "Valter0k"
+      ],
+      "rosterSource": "https://www.hltv.org/team/13857/iowa-stormboar",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "regain",
@@ -791,11 +898,11 @@
       "globalRank": 184,
       "points": 738,
       "roster": [
-        "fuzenko",
         "grape",
-        "sasha",
         "z0mb1e",
-        "Zucar"
+        "Zucar",
+        "sasha",
+        "fuzenko"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0184--regain--fuzenko-grape-sasha-z0mb1e-zucar.md",
       "matchCount": 33,
@@ -853,7 +960,17 @@
           "result": "W"
         }
       ],
-      "rank": 12
+      "rank": 12,
+      "snapshotTeam": "regain",
+      "snapshotRoster": [
+        "fuzenko",
+        "grape",
+        "sasha",
+        "z0mb1e",
+        "Zucar"
+      ],
+      "rosterSource": "https://www.hltv.org/team/12554/regain",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "Desi Boyz",
@@ -862,10 +979,10 @@
       "globalRank": 191,
       "points": 725,
       "roster": [
-        "mason",
         "Momo",
-        "Pluto",
         "Shooter",
+        "Pluto",
+        "mason",
         "Taqi"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0191--desi_boyz--mason-momo-pluto-shooter-taqi.md",
@@ -924,7 +1041,17 @@
           "result": "W"
         }
       ],
-      "rank": 13
+      "rank": 13,
+      "snapshotTeam": "Desi Boyz",
+      "snapshotRoster": [
+        "mason",
+        "Momo",
+        "Pluto",
+        "Shooter",
+        "Taqi"
+      ],
+      "rosterSource": "https://www.dust2.us/matches/2401283/desi-boyz-vs-lag",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "DETONATE",
@@ -933,11 +1060,11 @@
       "globalRank": 211,
       "points": 691,
       "roster": [
-        "chante",
-        "CoolComs",
+        "tatm",
         "CrePoW",
+        "CoolComs",
         "Pose1doNN",
-        "tatm"
+        "SeRCEra"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0211--detonate--chante-coolcoms-crepow-pose1donn-tatm.md",
       "matchCount": 8,
@@ -985,7 +1112,17 @@
           "result": "W"
         }
       ],
-      "rank": 14
+      "rank": 14,
+      "snapshotTeam": "DETONATE",
+      "snapshotRoster": [
+        "chante",
+        "CoolComs",
+        "CrePoW",
+        "Pose1doNN",
+        "tatm"
+      ],
+      "rosterSource": "https://www.dust2.us/news/80590/detonate-sign-sercera-on-a-permanent-basis",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "NuTorious",
@@ -994,11 +1131,11 @@
       "globalRank": 212,
       "points": 685,
       "roster": [
-        "bones",
-        "cmrn",
-        "Fruitcupx",
         "Kermi",
-        "neight"
+        "Maze",
+        "neight",
+        "bones",
+        "cmrn"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0212--nutorious--bones-cmrn-fruitcupx-kermi-neight.md",
       "matchCount": 29,
@@ -1056,7 +1193,17 @@
           "result": "L"
         }
       ],
-      "id": "40"
+      "id": "40",
+      "snapshotTeam": "NuTorious",
+      "snapshotRoster": [
+        "bones",
+        "cmrn",
+        "Fruitcupx",
+        "Kermi",
+        "neight"
+      ],
+      "rosterSource": "https://www.hltv.org/valve-ranking/teams/2026/december/21/region/Americas",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "Chicken Coop",
@@ -1065,10 +1212,11 @@
       "globalRank": 220,
       "points": 678,
       "roster": [
-        "Crisp",
+        "Wolffe",
         "Drop",
+        "REKMEISTER",
         "jared",
-        "REKMEISTER"
+        "Crisp"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0220--chicken_coop--crisp-drop-jared-rekmeister.md",
       "matchCount": 20,
@@ -1126,148 +1274,16 @@
           "result": "L"
         }
       ],
-      "id": "42"
-    },
-    {
-      "team": "DETONATE",
-      "id": "43",
-      "americasRank": 43,
-      "globalRank": 221,
-      "points": 678,
-      "roster": [
-        "carN",
-        "chante",
-        "CrePoW",
-        "ReFuZR",
-        "tatm"
+      "id": "42",
+      "snapshotTeam": "Chicken Coop",
+      "snapshotRoster": [
+        "Crisp",
+        "Drop",
+        "jared",
+        "REKMEISTER"
       ],
-      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0221--detonate--carn-chante-crepow-refuzr-tatm.md",
-      "matchCount": 30,
-      "wins": 12,
-      "losses": 18,
-      "recent": [
-        {
-          "date": "2026-10-11",
-          "opponent": "Iowa Stormboar",
-          "result": "L"
-        },
-        {
-          "date": "2026-10-10",
-          "opponent": "Wanted Goons",
-          "result": "W"
-        },
-        {
-          "date": "2026-10-09",
-          "opponent": "Club 333",
-          "result": "W"
-        },
-        {
-          "date": "2026-10-08",
-          "opponent": "Chicken Coop",
-          "result": "L"
-        },
-        {
-          "date": "2026-10-07",
-          "opponent": "EMPIRE",
-          "result": "W"
-        },
-        {
-          "date": "2026-09-26",
-          "opponent": "Marsborne",
-          "result": "L"
-        },
-        {
-          "date": "2026-09-25",
-          "opponent": "Villainous",
-          "result": "W"
-        },
-        {
-          "date": "2026-09-24",
-          "opponent": "Wanted Goons",
-          "result": "W"
-        },
-        {
-          "date": "2026-09-24",
-          "opponent": "LAG",
-          "result": "L"
-        },
-        {
-          "date": "2026-09-23",
-          "opponent": "LAG",
-          "result": "L"
-        }
-      ],
-      "rank": 17
-    },
-    {
-      "team": "EMPIRE",
-      "id": "45",
-      "americasRank": 45,
-      "globalRank": 225,
-      "points": 675,
-      "roster": [
-        "ayaneuu",
-        "BAGEL",
-        "C0C0",
-        "Walco"
-      ],
-      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0225--empire--ayaneuu-bagel-c0c0-walco.md",
-      "matchCount": 13,
-      "wins": 7,
-      "losses": 6,
-      "recent": [
-        {
-          "date": "2026-10-18",
-          "opponent": "LAG",
-          "result": "L"
-        },
-        {
-          "date": "2026-10-18",
-          "opponent": "KODEX",
-          "result": "W"
-        },
-        {
-          "date": "2026-10-18",
-          "opponent": "Iowa Stormboar",
-          "result": "W"
-        },
-        {
-          "date": "2026-10-10",
-          "opponent": "regain",
-          "result": "L"
-        },
-        {
-          "date": "2026-10-09",
-          "opponent": "Desi Boyz",
-          "result": "W"
-        },
-        {
-          "date": "2026-10-07",
-          "opponent": "DETONATE",
-          "result": "L"
-        },
-        {
-          "date": "2026-09-04",
-          "opponent": "Without a Roof",
-          "result": "L"
-        },
-        {
-          "date": "2026-09-04",
-          "opponent": "Unreal Nightmare",
-          "result": "W"
-        },
-        {
-          "date": "2026-08-29",
-          "opponent": "Overtake Sector",
-          "result": "L"
-        },
-        {
-          "date": "2026-08-28",
-          "opponent": "Iowa Stormboar",
-          "result": "W"
-        }
-      ],
-      "rank": 18
+      "rosterSource": "https://www.hltv.org/valve-ranking/teams/2026/december/21/region/Americas",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "Elusive",
@@ -1276,9 +1292,10 @@
       "globalRank": 234,
       "points": 653,
       "roster": [
-        "Austin",
-        "FRIZZY",
         "Jonji",
+        "FRIZZY",
+        "Austin",
+        "LittleBEER",
         "Treehen"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0234--elusive--austin-frizzy-jonji-treehen.md",
@@ -1332,78 +1349,16 @@
           "result": "L"
         }
       ],
-      "rank": 19
-    },
-    {
-      "team": "Zomblers",
-      "id": "47",
-      "americasRank": 47,
-      "globalRank": 235,
-      "points": 652,
-      "roster": [
-        "CAJUN",
-        "CoolComs",
-        "Pose1doNN",
-        "sml",
-        "twigs"
+      "rank": 17,
+      "snapshotTeam": "Elusive",
+      "snapshotRoster": [
+        "Austin",
+        "FRIZZY",
+        "Jonji",
+        "Treehen"
       ],
-      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0235--zomblers--cajun-coolcoms-pose1donn-sml-twigs.md",
-      "matchCount": 17,
-      "wins": 8,
-      "losses": 9,
-      "recent": [
-        {
-          "date": "2026-10-13",
-          "opponent": "Overtake Sector",
-          "result": "L"
-        },
-        {
-          "date": "2026-10-12",
-          "opponent": "Chicken Coop",
-          "result": "L"
-        },
-        {
-          "date": "2026-10-10",
-          "opponent": "Iowa Stormboar",
-          "result": "W"
-        },
-        {
-          "date": "2026-10-08",
-          "opponent": "Desi Boyz",
-          "result": "W"
-        },
-        {
-          "date": "2026-10-07",
-          "opponent": "Club 333",
-          "result": "W"
-        },
-        {
-          "date": "2026-09-24",
-          "opponent": "Villainous",
-          "result": "L"
-        },
-        {
-          "date": "2026-09-23",
-          "opponent": "Club 333",
-          "result": "L"
-        },
-        {
-          "date": "2026-09-22",
-          "opponent": "LAG",
-          "result": "L"
-        },
-        {
-          "date": "2026-09-21",
-          "opponent": "NuTorious",
-          "result": "W"
-        },
-        {
-          "date": "2026-09-19",
-          "opponent": "Babag",
-          "result": "W"
-        }
-      ],
-      "rank": 20
+      "rosterSource": "https://www.hltv.org/player/18442/frizzy",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "FarmVille",
@@ -1412,8 +1367,10 @@
       "globalRank": 242,
       "points": 637,
       "roster": [
-        "BeaKie",
         "calamity",
+        "Alvin",
+        "BeaKie",
+        "s3rum",
         "Signal"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0242--farmville--beakie-calamity-signal.md",
@@ -1472,129 +1429,15 @@
           "result": "L"
         }
       ],
-      "rank": 21
-    },
-    {
-      "team": "Villainous",
-      "id": "52",
-      "americasRank": 52,
-      "globalRank": 252,
-      "points": 623,
-      "roster": [
-        "Burglar",
-        "DYLAN",
-        "Jolts",
-        "Panic",
-        "Sunk"
+      "rank": 18,
+      "snapshotTeam": "FarmVille",
+      "snapshotRoster": [
+        "BeaKie",
+        "calamity",
+        "Signal"
       ],
-      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0252--villainous--burglar-dylan-jolts-panic-sunk.md",
-      "matchCount": 6,
-      "wins": 3,
-      "losses": 3,
-      "recent": [
-        {
-          "date": "2026-07-12",
-          "opponent": "NuTorious",
-          "result": "W"
-        },
-        {
-          "date": "2026-07-12",
-          "opponent": "SportsBetExpert",
-          "result": "L"
-        },
-        {
-          "date": "2026-07-12",
-          "opponent": "Celestial",
-          "result": "W"
-        },
-        {
-          "date": "2026-06-29",
-          "opponent": "regain",
-          "result": "L"
-        },
-        {
-          "date": "2026-06-20",
-          "opponent": "Club 333",
-          "result": "L"
-        },
-        {
-          "date": "2026-06-19",
-          "opponent": "DETONATE",
-          "result": "W"
-        }
-      ],
-      "rank": 22
-    },
-    {
-      "team": "Iowa Stormboar",
-      "id": "53",
-      "americasRank": 53,
-      "globalRank": 257,
-      "points": 617,
-      "roster": [
-        "aelor",
-        "jsfeltner",
-        "Scorchyy",
-        "TyRa",
-        "Valter0k"
-      ],
-      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0257--iowa_stormboar--aelor-jsfeltner-scorchyy-tyra-valter0k.md",
-      "matchCount": 13,
-      "wins": 7,
-      "losses": 6,
-      "recent": [
-        {
-          "date": "2026-09-29",
-          "opponent": "Without a Roof",
-          "result": "L"
-        },
-        {
-          "date": "2026-09-24",
-          "opponent": "Club 333",
-          "result": "W"
-        },
-        {
-          "date": "2026-09-12",
-          "opponent": "LAG",
-          "result": "L"
-        },
-        {
-          "date": "2026-08-28",
-          "opponent": "EMPIRE",
-          "result": "L"
-        },
-        {
-          "date": "2026-08-27",
-          "opponent": "Villainous",
-          "result": "W"
-        },
-        {
-          "date": "2026-08-26",
-          "opponent": "Marsborne",
-          "result": "L"
-        },
-        {
-          "date": "2026-08-25",
-          "opponent": "Shimmer",
-          "result": "W"
-        },
-        {
-          "date": "2026-06-14",
-          "opponent": "Marsborne",
-          "result": "L"
-        },
-        {
-          "date": "2026-06-14",
-          "opponent": "Festina Lente",
-          "result": "W"
-        },
-        {
-          "date": "2026-06-13",
-          "opponent": "DETONATE",
-          "result": "W"
-        }
-      ],
-      "rank": 23
+      "rosterSource": "https://www.hltv.org/valve-ranking/teams/2026/december/21/region/Americas",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "Feistein",
@@ -1604,10 +1447,10 @@
       "points": 616,
       "roster": [
         "Electrician",
-        "frog",
         "malfik",
-        "TheJelly",
-        "tmk"
+        "AEROj",
+        "frog",
+        "TheJelly"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0260--feistein--electrician-frog-malfik-thejelly-tmk.md",
       "matchCount": 10,
@@ -1665,7 +1508,17 @@
           "result": "L"
         }
       ],
-      "rank": 24
+      "rank": 19,
+      "snapshotTeam": "Feistein",
+      "snapshotRoster": [
+        "Electrician",
+        "frog",
+        "malfik",
+        "TheJelly",
+        "tmk"
+      ],
+      "rosterSource": "https://www.hltv.org/valve-ranking/teams/2026/december/21/region/Americas",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "Club 333",
@@ -1674,10 +1527,10 @@
       "globalRank": 273,
       "points": 589,
       "roster": [
-        "b1",
+        "SecretAgent",
         "kobruh",
-        "Marro",
-        "SecretAgent"
+        "b1",
+        "Marro"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0273--club_333--b1-kobruh-marro-secretagent.md",
       "matchCount": 15,
@@ -1735,7 +1588,16 @@
           "result": "W"
         }
       ],
-      "rank": 25
+      "rank": 20,
+      "snapshotTeam": "Club 333",
+      "snapshotRoster": [
+        "b1",
+        "kobruh",
+        "Marro",
+        "SecretAgent"
+      ],
+      "rosterSource": "https://www.hltv.org/team/13574/club-333",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "Wanted Goons",
@@ -1745,9 +1607,10 @@
       "points": 577,
       "roster": [
         "febreeze",
-        "hibui",
+        "LUKE4k",
         "Johan",
-        "killerPandas"
+        "killerPandas",
+        "hibui"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0280--wanted_goons--febreeze-hibui-johan-killerpandas.md",
       "matchCount": 22,
@@ -1805,107 +1668,16 @@
           "result": "L"
         }
       ],
-      "rank": 26
-    },
-    {
-      "team": "KODEX",
-      "id": "65",
-      "americasRank": 65,
-      "globalRank": 286,
-      "points": 563,
-      "roster": [
-        "celery",
-        "dopplahs",
-        "JSP",
-        "kenny"
+      "rank": 21,
+      "snapshotTeam": "Wanted Goons",
+      "snapshotRoster": [
+        "febreeze",
+        "hibui",
+        "Johan",
+        "killerPandas"
       ],
-      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0286--kodex--celery-dopplahs-jsp-kenny.md",
-      "matchCount": 7,
-      "wins": 2,
-      "losses": 5,
-      "recent": [
-        {
-          "date": "2026-10-18",
-          "opponent": "DETONATE",
-          "result": "L"
-        },
-        {
-          "date": "2026-10-18",
-          "opponent": "EMPIRE",
-          "result": "L"
-        },
-        {
-          "date": "2026-10-18",
-          "opponent": "Master One",
-          "result": "W"
-        },
-        {
-          "date": "2026-09-22",
-          "opponent": "LAG",
-          "result": "L"
-        },
-        {
-          "date": "2026-09-19",
-          "opponent": "Unreal Nightmare",
-          "result": "W"
-        },
-        {
-          "date": "2026-09-15",
-          "opponent": "Marsborne",
-          "result": "L"
-        },
-        {
-          "date": "2026-08-29",
-          "opponent": "Desi Boyz",
-          "result": "L"
-        }
-      ],
-      "rank": 27
-    },
-    {
-      "team": "Festina Lente",
-      "id": "67",
-      "americasRank": 67,
-      "globalRank": 297,
-      "points": 550,
-      "roster": [
-        "FRIZZY",
-        "Fruitcupx",
-        "gamble",
-        "Maxuel"
-      ],
-      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0297--festina_lente--frizzy-fruitcupx-gamble-maxuel.md",
-      "matchCount": 5,
-      "wins": 2,
-      "losses": 3,
-      "recent": [
-        {
-          "date": "2026-06-29",
-          "opponent": "F5",
-          "result": "L"
-        },
-        {
-          "date": "2026-06-14",
-          "opponent": "Iowa Stormboar",
-          "result": "L"
-        },
-        {
-          "date": "2026-06-13",
-          "opponent": "Marsborne",
-          "result": "L"
-        },
-        {
-          "date": "2026-06-12",
-          "opponent": "DETONATE",
-          "result": "W"
-        },
-        {
-          "date": "2026-06-11",
-          "opponent": "Club 333",
-          "result": "W"
-        }
-      ],
-      "rank": 28
+      "rosterSource": "https://www.hltv.org/valve-ranking/teams/2026/december/21/region/Americas",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "Villainous",
@@ -1914,11 +1686,11 @@
       "globalRank": 310,
       "points": 532,
       "roster": [
-        "bright",
-        "Burglar",
+        "brett",
         "DYLAN",
-        "Jolts",
-        "Sunk"
+        "Sunk",
+        "bright",
+        "Burglar"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0310--villainous--bright-burglar-dylan-jolts-sunk.md",
       "matchCount": 23,
@@ -1976,7 +1748,17 @@
           "result": "W"
         }
       ],
-      "rank": 29
+      "rank": 22,
+      "snapshotTeam": "Villainous",
+      "snapshotRoster": [
+        "bright",
+        "Burglar",
+        "DYLAN",
+        "Jolts",
+        "Sunk"
+      ],
+      "rosterSource": "https://www.hltv.org/valve-ranking/teams/2026/december/21/region/Americas",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "Olympus",
@@ -1985,10 +1767,10 @@
       "globalRank": 312,
       "points": 531,
       "roster": [
-        "awayy",
+        "relan",
         "Bizarre666",
         "k6rdon",
-        "relan",
+        "awayy",
         "Sanzh1k33"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0312--olympus--awayy-bizarre666-k6rdon-relan-sanzh1k33.md",
@@ -2047,7 +1829,17 @@
           "result": "W"
         }
       ],
-      "rank": 30
+      "rank": 23,
+      "snapshotTeam": "Olympus",
+      "snapshotRoster": [
+        "awayy",
+        "Bizarre666",
+        "k6rdon",
+        "relan",
+        "Sanzh1k33"
+      ],
+      "rosterSource": "https://www.hltv.org/team/13884/olympus",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
       "team": "Beyond Limits",
@@ -2056,11 +1848,11 @@
       "globalRank": 314,
       "points": 527,
       "roster": [
-        "Beastman",
-        "denz",
         "doltn",
+        "Beastman",
         "flixxy",
-        "Pr0mise"
+        "Pr0mise",
+        "denz"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0314--beyond_limits--beastman-denz-doltn-flixxy-pr0mise.md",
       "matchCount": 7,
@@ -2103,19 +1895,29 @@
           "result": "L"
         }
       ],
-      "rank": 31
+      "rank": 24,
+      "snapshotTeam": "Beyond Limits",
+      "snapshotRoster": [
+        "Beastman",
+        "denz",
+        "doltn",
+        "flixxy",
+        "Pr0mise"
+      ],
+      "rosterSource": "https://www.hltv.org/team/13610/beyond-limits",
+      "rosterNote": "Current lineup checked against team profiles and December competition records. Points and results refer to the original Valve snapshot."
     },
     {
-      "team": "Unreal Nightmare",
+      "team": "Sup",
       "id": "73",
       "americasRank": 73,
       "globalRank": 318,
       "points": 522,
       "roster": [
         "brawckzz",
+        "Sharpie",
         "j3nni",
-        "Roo",
-        "Sharpie"
+        "Roo"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0318--unreal_nightmare--brawckzz-j3nni-roo-sharpie.md",
       "matchCount": 9,
@@ -2168,62 +1970,28 @@
           "result": "L"
         }
       ],
-      "rank": 32
+      "rank": 25,
+      "snapshotTeam": "Unreal Nightmare",
+      "snapshotRoster": [
+        "brawckzz",
+        "j3nni",
+        "Roo",
+        "Sharpie"
+      ],
+      "rosterSource": "https://www.dust2.us/news/80546/sup-part-ways-with-swayu",
+      "rosterNote": "Unreal Nightmare's roster continued as Sup; fifth starter not confirmed."
     },
     {
-      "team": "Omen",
-      "id": "78",
-      "americasRank": 78,
-      "globalRank": 334,
-      "points": 488,
-      "roster": [
-        "cbass",
-        "fArt",
-        "z0mb1e"
-      ],
-      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0334--omen--cbass-fart-z0mb1e.md",
-      "matchCount": 5,
-      "wins": 3,
-      "losses": 2,
-      "recent": [
-        {
-          "date": "2026-09-20",
-          "opponent": "F5",
-          "result": "L"
-        },
-        {
-          "date": "2026-09-16",
-          "opponent": "Olympus",
-          "result": "L"
-        },
-        {
-          "date": "2026-09-14",
-          "opponent": "Zomblers",
-          "result": "W"
-        },
-        {
-          "date": "2026-06-13",
-          "opponent": "Xiaoma",
-          "result": "W"
-        },
-        {
-          "date": "2026-06-12",
-          "opponent": "raisedbypixels",
-          "result": "W"
-        }
-      ],
-      "rank": 33
-    },
-    {
-      "team": "F5",
+      "team": "Orbit",
       "id": "81",
       "americasRank": 81,
       "globalRank": 340,
       "points": 478,
       "roster": [
-        "atyla",
         "flacko",
-        "Michael Weki"
+        "atyla",
+        "Michael Weki",
+        "colin"
       ],
       "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0340--f5--atyla-flacko-michael_weki.md",
       "matchCount": 7,
@@ -2266,7 +2034,15 @@
           "result": "W"
         }
       ],
-      "rank": 34
+      "rank": 26,
+      "snapshotTeam": "F5",
+      "snapshotRoster": [
+        "atyla",
+        "flacko",
+        "Michael Weki"
+      ],
+      "rosterSource": "https://www.dust2.us/news/80095/sercera-steps-down-from-orbit",
+      "rosterNote": "F5's roster joined Orbit; SeRCEra subsequently left; fifth starter not confirmed."
     }
   ],
   "minimumPoints": 1,
@@ -2341,6 +2117,513 @@
         }
       ],
       "reason": "Colombia-based team competing in ESEA North America. USA, Canada or Mexico residence not established."
+    },
+    {
+      "team": "KODEX",
+      "points": 598,
+      "reason": "The December 21 HLTV-calculated VRS lists KODEX at 598 points with a different core; this is not an official Valve allocation for that lineup. Await the next official Valve snapshot.",
+      "details": "https://www.hltv.org/valve-ranking/teams/2026/december/21/region/Americas"
+    }
+  ],
+  "activeRosterChecked": "2026-12-22",
+  "rosterSources": [
+    "https://www.hltv.org/valve-ranking/teams/2026/december/21/region/Americas",
+    "https://www.dust2.us/"
+  ],
+  "archivedTeams": [
+    {
+      "team": "DETONATE",
+      "id": "43",
+      "americasRank": 43,
+      "globalRank": 221,
+      "points": 678,
+      "roster": [
+        "carN",
+        "chante",
+        "CrePoW",
+        "ReFuZR",
+        "tatm"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0221--detonate--carn-chante-crepow-refuzr-tatm.md",
+      "matchCount": 30,
+      "wins": 12,
+      "losses": 18,
+      "recent": [
+        {
+          "date": "2026-10-11",
+          "opponent": "Iowa Stormboar",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-10",
+          "opponent": "Wanted Goons",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-09",
+          "opponent": "Club 333",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-08",
+          "opponent": "Chicken Coop",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-07",
+          "opponent": "EMPIRE",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-26",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-25",
+          "opponent": "Villainous",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-24",
+          "opponent": "Wanted Goons",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-24",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-23",
+          "opponent": "LAG",
+          "result": "L"
+        }
+      ],
+      "rank": 17,
+      "reason": "Superseded DETONATE roster; the more recent official core remains.",
+      "rosterSource": "https://www.hltv.org/team/11336/detonate"
+    },
+    {
+      "team": "EMPIRE",
+      "id": "45",
+      "americasRank": 45,
+      "globalRank": 225,
+      "points": 675,
+      "roster": [
+        "ayaneuu",
+        "BAGEL",
+        "C0C0",
+        "Walco"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0225--empire--ayaneuu-bagel-c0c0-walco.md",
+      "matchCount": 13,
+      "wins": 7,
+      "losses": 6,
+      "recent": [
+        {
+          "date": "2026-10-18",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "KODEX",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "Iowa Stormboar",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-10",
+          "opponent": "regain",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-09",
+          "opponent": "Desi Boyz",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-07",
+          "opponent": "DETONATE",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-04",
+          "opponent": "Without a Roof",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-04",
+          "opponent": "Unreal Nightmare",
+          "result": "W"
+        },
+        {
+          "date": "2026-08-29",
+          "opponent": "Overtake Sector",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-28",
+          "opponent": "Iowa Stormboar",
+          "result": "W"
+        }
+      ],
+      "rank": 18,
+      "reason": "Superseded EMPIRE lineup; the new squad contains the former SportsBetExpert core.",
+      "rosterSource": "https://www.dust2.us/news/81189/breaking-empire-sign-former-sportsbetexpert-core-of-peeping-consti-and-motm"
+    },
+    {
+      "team": "Zomblers",
+      "id": "47",
+      "americasRank": 47,
+      "globalRank": 235,
+      "points": 652,
+      "roster": [
+        "CAJUN",
+        "CoolComs",
+        "Pose1doNN",
+        "sml",
+        "twigs"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0235--zomblers--cajun-coolcoms-pose1donn-sml-twigs.md",
+      "matchCount": 17,
+      "wins": 8,
+      "losses": 9,
+      "recent": [
+        {
+          "date": "2026-10-13",
+          "opponent": "Overtake Sector",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-12",
+          "opponent": "Chicken Coop",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-10",
+          "opponent": "Iowa Stormboar",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-08",
+          "opponent": "Desi Boyz",
+          "result": "W"
+        },
+        {
+          "date": "2026-10-07",
+          "opponent": "Club 333",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-24",
+          "opponent": "Villainous",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-23",
+          "opponent": "Club 333",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-22",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-21",
+          "opponent": "NuTorious",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-19",
+          "opponent": "Babag",
+          "result": "W"
+        }
+      ],
+      "rank": 20,
+      "reason": "Zomblers announced a rebuild led by CAJUN; previous lineup no longer active.",
+      "rosterSource": "https://www.dust2.us/news/80774/zomblers-set-to-build-new-squad-led-by-cajun"
+    },
+    {
+      "team": "Villainous",
+      "id": "52",
+      "americasRank": 52,
+      "globalRank": 252,
+      "points": 623,
+      "roster": [
+        "Burglar",
+        "DYLAN",
+        "Jolts",
+        "Panic",
+        "Sunk"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0252--villainous--burglar-dylan-jolts-panic-sunk.md",
+      "matchCount": 6,
+      "wins": 3,
+      "losses": 3,
+      "recent": [
+        {
+          "date": "2026-07-12",
+          "opponent": "NuTorious",
+          "result": "W"
+        },
+        {
+          "date": "2026-07-12",
+          "opponent": "SportsBetExpert",
+          "result": "L"
+        },
+        {
+          "date": "2026-07-12",
+          "opponent": "Celestial",
+          "result": "W"
+        },
+        {
+          "date": "2026-06-29",
+          "opponent": "regain",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-20",
+          "opponent": "Club 333",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-19",
+          "opponent": "DETONATE",
+          "result": "W"
+        }
+      ],
+      "rank": 22,
+      "reason": "Superseded Villainous core; the bright/Burglar/DYLAN/Sunk core matches the current lineup.",
+      "rosterSource": "https://www.hltv.org/valve-ranking/teams/2026/december/21/region/Americas"
+    },
+    {
+      "team": "Iowa Stormboar",
+      "id": "53",
+      "americasRank": 53,
+      "globalRank": 257,
+      "points": 617,
+      "roster": [
+        "aelor",
+        "jsfeltner",
+        "Scorchyy",
+        "TyRa",
+        "Valter0k"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0257--iowa_stormboar--aelor-jsfeltner-scorchyy-tyra-valter0k.md",
+      "matchCount": 13,
+      "wins": 7,
+      "losses": 6,
+      "recent": [
+        {
+          "date": "2026-09-29",
+          "opponent": "Without a Roof",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-24",
+          "opponent": "Club 333",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-12",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-28",
+          "opponent": "EMPIRE",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-27",
+          "opponent": "Villainous",
+          "result": "W"
+        },
+        {
+          "date": "2026-08-26",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-25",
+          "opponent": "Shimmer",
+          "result": "W"
+        },
+        {
+          "date": "2026-06-14",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-14",
+          "opponent": "Festina Lente",
+          "result": "W"
+        },
+        {
+          "date": "2026-06-13",
+          "opponent": "DETONATE",
+          "result": "W"
+        }
+      ],
+      "rank": 23,
+      "reason": "Superseded Iowa Stormboar lineup; the other snapshot retains more current players.",
+      "rosterSource": "https://www.hltv.org/team/13857/iowa-stormboar"
+    },
+    {
+      "team": "KODEX",
+      "id": "65",
+      "americasRank": 65,
+      "globalRank": 286,
+      "points": 563,
+      "roster": [
+        "celery",
+        "dopplahs",
+        "JSP",
+        "kenny"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0286--kodex--celery-dopplahs-jsp-kenny.md",
+      "matchCount": 7,
+      "wins": 2,
+      "losses": 5,
+      "recent": [
+        {
+          "date": "2026-10-18",
+          "opponent": "DETONATE",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "EMPIRE",
+          "result": "L"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "Master One",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-22",
+          "opponent": "LAG",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-19",
+          "opponent": "Unreal Nightmare",
+          "result": "W"
+        },
+        {
+          "date": "2026-09-15",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-08-29",
+          "opponent": "Desi Boyz",
+          "result": "L"
+        }
+      ],
+      "rank": 27,
+      "reason": "Current KODEX retains only two members of this official snapshot; hold until an eligible official core is published.",
+      "rosterSource": "https://www.hltv.org/team/13994/kodex"
+    },
+    {
+      "team": "Festina Lente",
+      "id": "67",
+      "americasRank": 67,
+      "globalRank": 297,
+      "points": 550,
+      "roster": [
+        "FRIZZY",
+        "Fruitcupx",
+        "gamble",
+        "Maxuel"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0297--festina_lente--frizzy-fruitcupx-gamble-maxuel.md",
+      "matchCount": 5,
+      "wins": 2,
+      "losses": 3,
+      "recent": [
+        {
+          "date": "2026-06-29",
+          "opponent": "F5",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-14",
+          "opponent": "Iowa Stormboar",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-13",
+          "opponent": "Marsborne",
+          "result": "L"
+        },
+        {
+          "date": "2026-06-12",
+          "opponent": "DETONATE",
+          "result": "W"
+        },
+        {
+          "date": "2026-06-11",
+          "opponent": "Club 333",
+          "result": "W"
+        }
+      ],
+      "rank": 28,
+      "reason": "Superseded Festina Lente roster; FRIZZY and Jonji are with Elusive.",
+      "rosterSource": "https://www.hltv.org/player/18442/frizzy"
+    },
+    {
+      "team": "Omen",
+      "id": "78",
+      "americasRank": 78,
+      "globalRank": 334,
+      "points": 488,
+      "roster": [
+        "cbass",
+        "fArt",
+        "z0mb1e"
+      ],
+      "details": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0334--omen--cbass-fart-z0mb1e.md",
+      "matchCount": 5,
+      "wins": 3,
+      "losses": 2,
+      "recent": [
+        {
+          "date": "2026-09-20",
+          "opponent": "F5",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-16",
+          "opponent": "Olympus",
+          "result": "L"
+        },
+        {
+          "date": "2026-09-14",
+          "opponent": "Zomblers",
+          "result": "W"
+        },
+        {
+          "date": "2026-06-13",
+          "opponent": "Xiaoma",
+          "result": "W"
+        },
+        {
+          "date": "2026-06-12",
+          "opponent": "raisedbypixels",
+          "result": "W"
+        }
+      ],
+      "rank": 33,
+      "reason": "z0mb1e now plays for regain; remaining Omen core is not established.",
+      "rosterSource": "https://www.hltv.org/team/13673/omen"
     }
   ]
 }

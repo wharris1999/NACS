@@ -12,9 +12,11 @@ export async function onRequestGet({request,env}){
  const response=await fetch(u,{headers});
  if(!response.ok)throw Error('FACEIT rankings unavailable ('+response.status+').');
  const json=await response.json();if(!Array.isArray(json.items))throw Error('Unexpected FACEIT rankings response.');
- return json.items.filter(x=>COUNTRIES.includes(String(x.country).toUpperCase())&&String(x.country).toUpperCase()===code&&Number.isFinite(Number(x.faceit_elo))&&x.nickname).map(x=>({nickname:x.nickname,country:String(x.country).toUpperCase(),elo:Number(x.faceit_elo),level:x.game_skill_level,countryRank:x.position,id:x.player_id}));
+ return json.items.filter(x=>COUNTRIES.includes(String(x.country).toUpperCase())&&String(x.country).toUpperCase()===code&&Number.isFinite(Number(x.faceit_elo))&&x.nickname).map(x=>({nickname:x.nickname,country:String(x.country).toUpperCase(),elo:Number(x.faceit_elo),level:x.game_skill_level,countryRank:x.position,id:x.player_id,avatar:x.avatar||null}));
  }));
  const unique=[...new Map(lists.flat().map(x=>[x.id||x.nickname,x])).values()].sort((a,b)=>b.elo-a.elo||a.nickname.localeCompare(b.nickname)).slice(0,100);
+ // Resolve avatars by the exact FACEIT player ID for the visible leading accounts.
+ await Promise.allSettled(unique.slice(0,16).filter(x=>x.id&&!x.avatar).map(async x=>{const r=await fetch(BASE+'/players/'+encodeURIComponent(x.id),{headers});if(r.ok){const p=await r.json();if(p.player_id===x.id&&typeof p.avatar==='string'&&p.avatar.startsWith('https://'))x.avatar=p.avatar;}}));
  return Response.json({items:unique.map((x,i)=>({...x,rank:i+1})),country,source:'FACEIT Data API · NA CS2',fetchedAt:new Date().toISOString()},{headers:{'Cache-Control':'public, max-age=120, s-maxage=300'}});
  }catch(e){return Response.json({error:e.message},{status:502});}
 }

@@ -7,7 +7,7 @@ export async function onRequestGet({env}){
  try{
   const searches=await Promise.allSettled(terms.flatMap(name=>['upcoming','ongoing','past'].map(type=>get('/search/championships?'+new URLSearchParams({name,game:'cs2',region:'NA',type,limit:'8'})))));
   const successful=searches.filter(x=>x.status==='fulfilled');if(!successful.length)throw Error('FACEIT competition search temporarily unavailable.');
-  const competitions=[...new Map(successful.flatMap(x=>x.value.items||[]).filter(x=>x.competition_id&&String(x.region).toUpperCase()==='NA'&&/\b(?:ESL Challenger League|ESEA.*(?:Advanced|Finals)|FRAG)\b/i.test(x.name||'')&&!/\b(?:2v2|1v1|3v3|entry fragger|premium|casual)\b/i.test(x.name||'')).map(x=>[x.competition_id,x])).values()];
+  const competitions=[...new Map(successful.flatMap(x=>x.value.items||[]).filter(x=>x.competition_id&&String(x.region).toUpperCase()==='NA'&&/\b(?:ESL Challenger League|ESEA.*(?:Advanced|Finals)|FRAG)\b/i.test(x.name||'')&&!/\b(?:2v2|1v1|3v3|entry fragger|premium|casual|raffle|trade up)\b/i.test(x.name||'')).map(x=>[x.competition_id,x])).values()];
   const upcoming=competitions.filter(x=>!/FINISHED|CANCELLED|COMPLETED|PAST/i.test(x.status||'')&&(!x.started_at||x.started_at*1000> Date.now()-35*86400000));
   const recent=competitions.filter(x=>/FINISHED|COMPLETED|PAST/i.test(x.status||'')&&(!x.started_at||x.started_at*1000>Date.now()-120*86400000)).sort((a,b)=>(b.started_at||0)-(a.started_at||0));
   const selected=[...upcoming.slice(0,5),...recent.slice(0,3)];
@@ -19,7 +19,7 @@ export async function onRequestGet({env}){
     const status=String(x.status||'').toUpperCase();
     const state=/FINISHED|COMPLETED/.test(status)?'final':/^(ONGOING|LIVE|IN_PROGRESS|PLAYING|STARTED)$/.test(status)?'live':/CANCELLED|ABORTED/.test(status)?'cancelled':x.scheduled_at?'upcoming':'pending';
     if(state==='cancelled'||(state==='upcoming'&&x.scheduled_at*1000<Date.now()-3600000))return null;
-    return {id:x.match_id,event:c.name,teams:teams.map(([key,t])=>({name:t.name,id:t.faction_id||t.team_id||null,score:x.results?.score?.[key]??null})),state,status,format:x.best_of||null,scheduled:x.scheduled_at||null,finished:x.finished_at||null,url:x.match_id?'https://www.faceit.com/en/cs2/room/'+encodeURIComponent(x.match_id):null};
+    return {id:x.match_id,event:c.name,teams:teams.map(([key,t])=>({name:t.name,id:t.faction_id||t.team_id||null,avatar:typeof t.avatar==='string'&&t.avatar.startsWith('https://')?t.avatar:null,score:x.results?.score?.[key]??null})),state,status,format:x.best_of||null,scheduled:x.scheduled_at||null,finished:x.finished_at||null,url:x.match_id?'https://www.faceit.com/en/cs2/room/'+encodeURIComponent(x.match_id):null};
    }).filter(Boolean);
   }));
   const matches=[...new Map(result.filter(x=>x.status==='fulfilled').flatMap(x=>x.value).filter(x=>x.id).map(x=>[x.id,x])).values()];
