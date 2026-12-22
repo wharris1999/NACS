@@ -8,7 +8,7 @@ const teamLogos={"liquid":"https://cdn.prod.website-files.com/64bf6e8cda9043babe
 Object.assign(teamLogos,{marsborne:"https://img-cdn.hltv.org/teamlogo/s1nvkP0GnHTlIHagb0vOOB.png?ixlib=java-2.1.0&s=c1ef7f949e3b96760192f1eae0b0d31a&w=50",voca:"https://img-cdn.hltv.org/teamlogo/1Z_CvAJE9Qb5h9WyIi1PoP.png?ixlib=java-2.1.0&s=fb5cc17a7e784c586e6adb2372583c34&w=50","team voca":"https://img-cdn.hltv.org/teamlogo/1Z_CvAJE9Qb5h9WyIi1PoP.png?ixlib=java-2.1.0&s=fb5cc17a7e784c586e6adb2372583c34&w=50"});
 const sourceLogos={"faceit":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Cib-faceit_%28CoreUI_Icons_v1.0.0%29.svg/40px-Cib-faceit_%28CoreUI_Icons_v1.0.0%29.svg.png","hltv":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/HLTV_logo_2017.svg/330px-HLTV_logo_2017.svg.png","valve":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Valve_logo.svg/330px-Valve_logo.svg.png"};
 const pagePhotos={"home":["home","Team Liquid · IEM Sydney 2019 trophy celebration","Team_Liquid_IMG_1516_(47926460218).jpg"],"rankings":["chicago2","Team Liquid · IEM Chicago 2019","IEM_Chicago_Final_Edits-9879_(48353581586).jpg"],"players":["chicago4","Team Liquid · IEM Chicago 2019","IEM_Chicago_Final_Edits-9925_(48353715577).jpg"],"teams":["sydney1","Team Liquid · IEM Sydney 2019","Team_Liquid_IEM_Sydney_2019_(47926487973).jpg"],"matches":["sydney2","Team Liquid · IEM Sydney 2019","Team_Liquid_IEM_Sydney_2019_(47926488028).jpg"],"tournaments":["chicago5","Team Liquid · IEM Chicago 2019","IEM_Chicago_Final_Edits-9938_(48353658302).jpg"],"community":["sydney4","Team Liquid · IEM Sydney 2019","Team_Liquid_IEM_Sydney_2019_(47926487351).jpg"]};
-pagePhotos.league=pagePhotos.tournaments;pagePhotos["league-stats"]=pagePhotos.players;
+pagePhotos.matchroom=pagePhotos.matches;pagePhotos.league=pagePhotos.tournaments;pagePhotos["league-stats"]=pagePhotos.players;
 function markSourceLinks(root=document){for(const a of root.querySelectorAll('a[href]:not([data-source-mark])')){try{const url=new URL(a.href);let key=url.hostname.includes('faceit.com')?'faceit':url.hostname.includes('hltv.org')?'hltv':url.hostname.includes('liquipedia.net')?'liquipedia':url.href.includes('ValveSoftware/counter-strike_regional_standings')?'valve':'';if(key){a.dataset.sourceMark=key;}}catch{}}}
 function countryIcon(code){const c=String(code||'').toUpperCase();return flags[c]?'<span class="country-cell"><img class="flag-image" src="https://flagcdn.com/w40/'+c.toLowerCase()+'.png" alt="'+esc(flags[c])+'" width="22" height="15" onerror="this.remove()">'+esc(c)+'</span>':esc(c);}
 function accountAvatar(p){let img=cleanUrl(p.avatar);return '<span class="account-avatar">'+esc(String(p.nickname).slice(0,2).toUpperCase())+(img?'<img src="'+esc(img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span>';}
@@ -157,7 +157,7 @@ function archivedMatches(){
  return [...champions].sort((a,b)=>new Date(b.date)-new Date(a.date)).map((c,i)=>{const scores=c.score.split('–').map(Number);const maps=(c.maps.match(/([A-Za-z0-9]+(?: II)?) (\d+)–(\d+)/g)||[]).map(s=>{const [,name,a,b]=s.match(/^(.+) (\d+)–(\d+)$/);return {name,scores:[Number(a),Number(b)]}});return {id:'archived-'+c.event.toLowerCase().replace(/[^a-z0-9]+/g,'-'),event:c.event,date:c.date,archived:true,state:'final',prizePool:c.prizePool||null,url:c.url,teams:[{name:c.name,score:scores[0]},{name:c.opponent,score:scores[1]}],maps};});
 }
 function renderMatches(){
- if(location.hash.startsWith('#matchroom?'))renderMatchroom();
+ if(location.hash.startsWith('#matchroom?')&&!roomData)renderMatchroom();
  const liveList=fixtures?.matches||[],list=[...liveList.filter(m=>m.state!=='final'),...archivedMatches(),...liveList.filter(m=>m.state==='final')];
  const filtered=matchFilter==='all'?list:list.filter(m=>m.state===matchFilter);
  $('matchFeed').innerHTML=filtered.length?filtered.map(m=>matchCard(m)).join(''):'<div class="status-empty">No '+(matchFilter==='all'?'verified':matchFilter)+' matches returned by the selected FACEIT event feed.</div>';
@@ -170,7 +170,7 @@ function renderEvents(){
  const upcoming=confirmedEvents.map(e=>'<article class="event-card">'+statusBadge('upcoming')+'<h3>'+esc(e.name)+'</h3><p>'+esc(e.when)+'</p><p>'+esc(e.place)+'</p>'+external(e.url,'Event announcement ↗')+'</article>');
  const feed=(fixtures?.events||[]).filter(e=>!/FINISHED|COMPLETED|CANCELLED|PAST/i.test(e.status||'')).map(e=>'<article class="event-card">'+statusBadge('pending')+'<h3>'+esc(e.name)+'</h3><p>'+esc(e.status)+' · '+(e.start?esc(dateText(e.start)):'Date TBD')+'</p><p>FACEIT NA event</p>'+external('https://www.faceit.com/en/championship/'+encodeURIComponent(e.id),'Competition page ↗')+'</article>');
  $('homeEvents').innerHTML=[...upcoming,...feed].slice(0,3).join('');$('allEvents').innerHTML=[...upcoming,...feed].join('');
- $('champions').innerHTML=[...champions].sort((a,b)=>new Date(b.date)-new Date(a.date)).map(c=>'<article class="event-card champion-card">'+statusBadge('final')+'<h3 class="champion-team">'+teamIcon(c.name,true)+esc(c.name)+'</h3><div class="event-match"><b>vs '+esc(c.opponent)+'</b><span>'+esc(c.score)+'</span></div><p>'+esc(c.event)+'</p><p>'+esc(c.date)+' · '+esc(c.maps)+'</p>'+external(c.url,'Verified result ↗')+'</article>').join('');
+ $('champions').innerHTML=[...champions].sort((a,b)=>new Date(b.date)-new Date(a.date)).map(c=>'<article class="event-card champion-card">'+statusBadge('final')+'<h3 class="champion-team">'+teamIcon(c.name,true)+esc(c.name)+'</h3><div class="event-match"><b>vs '+esc(c.opponent)+'</b><span>'+esc(c.score)+'</span></div><p>'+esc(c.event)+'</p><p>'+esc(c.date)+' · '+esc(c.maps)+'</p>'+'<a href="'+esc(matchRoomUrl(archivedMatches().find(m=>m.event===c.event)))+'">NACS matchroom ↗</a> · '+external(c.url,'Original result ↗')+'</article>').join('');
 }
 async function loadFixtures(){
  $('refreshFixtures').disabled=true;try{fixtures=await get('/api/faceit/fixtures?feed=competitive-v3');renderMatches();renderEvents();}
@@ -185,24 +185,114 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-team],[dat
 window.addEventListener('popstate',route);
 window.addEventListener('load',()=>{if(!location.search.includes('player='))requestAnimationFrame(()=>window.scrollTo(0,0));});
 function matchRoomUrl(m){return '#matchroom?id='+encodeURIComponent(m.id)}
-let roomRequest=0;
-async function renderMatchroom(){
- const root=$('matchroomContent');if(!root)return;
- const id=new URLSearchParams(location.hash.split('?')[1]||'').get('id');
- const request=++roomRequest;
- const m=[...archivedMatches(),...(fixtures?.matches||[])].find(x=>x.id===id);
- const heading=(event,teams,status,format)=>'<div class="surface room-hero"><div class="muted">'+esc(event||'CS2 match')+' · '+esc(status||'Status unavailable')+(format?' · BO'+esc(format):'')+'</div><div class="room-score">'+teams.map(t=>'<div>'+teamIcon(t.name,true,t.avatar)+'<h2>'+esc(t.name)+'</h2><strong>'+esc(t.score??'—')+'</strong></div>').join('<span class="muted">VS</span>')+'</div></div>';
- const pending='<p class="source-note">Only published source data is shown. Missing statistics are not estimated.</p>';
- root.innerHTML=m?heading(m.event,m.teams,m.state,m.format)+mapCards(m,false)+pending+(m.url?external(m.url,'Original match source ↗'):''):'<p class="muted">Loading match details…</p>';
- if(!id||id.startsWith('archived-')){if(!m)message(root,'Archived match not found.');return;}
- try{
- const d=await get('/api/faceit/match?id='+encodeURIComponent(id));if(request!==roomRequest||!location.hash.startsWith('#matchroom?'))return;
- const roster='<div class="room-rosters">'+d.teams.map(t=>'<article class="surface room-panel"><h3>'+esc(t.name)+' · Match roster</h3>'+((t.roster||[]).map(p=>'<button class="player-button" data-player="'+esc(p.nickname)+'">'+accountAvatar(p)+esc(p.nickname)+'</button>').join('')||'<p class="muted">Roster unavailable</p>')+'</article>').join('')+'</div>';
- const rounds=d.rounds.map(r=>'<article class="surface room-panel"><h3>'+esc(r.map||'Map')+' · '+esc(r.score||'Score unavailable')+'</h3>'+r.teams.map(t=>'<h4>'+esc(t.name||'Team')+'</h4><div class="table-scroll"><table class="rank-table"><thead><tr>'+['Player','Kills','Deaths','Assists','ADR','K/D','Rating'].map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+t.players.map(p=>'<tr><td><button class="player-button" data-player="'+esc(p.nickname)+'">'+esc(p.nickname)+'</button></td>'+['Kills','Deaths','Assists','ADR','K/D Ratio','Rating'].map(k=>'<td>'+esc(p.stats[k]??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>').join('')+'</article>').join('');
- const picks=Array.isArray(d.voting?.pick)?d.voting.pick:[]; 
- root.innerHTML=heading(d.event,d.teams,d.status,d.format)+roster+'<article class="surface room-panel"><h3>Map selection</h3><p>'+esc(picks.length?picks.join(' · '):'Map veto sequence not published by this source.')+'</p></article>'+ (rounds||'<article class="surface room-panel"><h3>Map statistics</h3><p class="muted">Not yet published.</p></article>')+pending+external('https://www.faceit.com/en/cs2/room/'+encodeURIComponent(id),'Official FACEIT source ↗')+'<p class="source-note">Updated '+esc(new Date(d.fetchedAt).toLocaleString())+'</p>';
- }catch{if(request===roomRequest)root.insertAdjacentHTML('beforeend','<p class="source-note">Detailed match data currently unavailable.</p>');}
+let roomRequest=0,roomId='',roomTab='series',roomData=null,roomBusy=false;
+const roomMapName=v=>String(v||'Map').replace(/^de_/i,'').replace(/^dust2$/i,'Dust II').replace(/^./,c=>c.toUpperCase());
+const roomNumber=v=>v==null||String(v).trim()===''||!Number.isFinite(Number(v))?null:Number(v);
+const roomStat=(s,...keys)=>{for(const k of keys){if(s[k]!=null&&String(s[k]).trim()!=='')return s[k]}return null};
+function roomRating(v){
+ const n=roomNumber(v);if(n===null)return '—';
+ const rounded=Number(n.toFixed(2));return '<span class="rating-'+(rounded>=1.30?'good':rounded>=0.90?'neutral':'poor')+'">'+rounded.toFixed(2)+'</span>';
 }
+function roomState(raw){const s=String(raw||'').toUpperCase();return /FINISHED|COMPLETED|FINAL/.test(s)?'final':/ONGOING|LIVE|IN_PROGRESS|PLAYING|STARTED/.test(s)?'live':/CANCELLED|ABORTED/.test(s)?'cancelled':/UPCOMING|SCHEDULED|READY|VOTING|CONFIGURING/.test(s)?'upcoming':'pending'}
+function roomRankTeam(name){const key=String(name||'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^teamvoca$/,'voca');return (vrsData?.teams||[]).find(t=>t.team.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^teamvoca$/,'voca')===key)}
+function roomTeamName(t){const ranked=roomRankTeam(t.name);return ranked?'<button class="room-team-name text-button" data-team="'+esc(ranked.id||ranked.team)+'">'+esc(t.name)+'</button>':esc(t.name)}
+function roomMapScores(r,teams){
+ const rows=Array.isArray(r.teams)?r.teams:[];
+ const ordered=teams.map(t=>rows.find(x=>t.id&&x.id===t.id||x.name&&String(x.name).toLowerCase()===String(t.name).toLowerCase()));
+ if(ordered.some(t=>!t))return null;
+ const scores=ordered.map(t=>roomNumber(roomStat(t.teamStats||{},'Final Score','Score','Rounds Won')));
+ if(scores.every(n=>n!==null&&Number.isInteger(n)&&n>=0))return scores;
+ const pair=String(r.score||'').match(/^(\d+)\s*[-:/]\s*(\d+)$/);
+ return pair&&rows.length===2?ordered.map(t=>Number(pair[rows.indexOf(t)+1])):null;
+}
+function roomAggregate(rounds,teams){
+ // Only aggregate maps with identified teams; missing numbers never become zero.
+ return teams.map(t=>{
+  const players=new Map();
+  rounds.forEach(r=>{
+   const rt=(r.teams||[]).find(x=>t.id&&x.id===t.id||x.name&&String(x.name).toLowerCase()===String(t.name).toLowerCase());
+   if(!rt)return;
+   const scores=roomMapScores(r,teams),totalRounds=scores?scores.reduce((a,b)=>a+b,0):null;
+   for(const p of rt.players||[]){
+    const key=p.id||String(p.nickname||'').toLowerCase();if(!key)continue;
+    let a=players.get(key);if(!a){a={nickname:p.nickname,stats:{},maps:0,totals:{},counts:{},adrSum:0,adrRounds:0};players.set(key,a)}
+    a.maps++;const st=p.stats||{};
+    for(const k of ['Kills','Deaths','Assists','Damage','Triple Kills','Quadro Kills','Penta Kills','MVPs']){
+     const n=roomNumber(st[k]);if(n!==null){a.totals[k]=(a.totals[k]||0)+n;a.counts[k]=(a.counts[k]||0)+1}
+    }
+    const adr=roomNumber(st.ADR);
+    if(adr!==null&&totalRounds>0){a.adrSum+=adr*totalRounds;a.adrRounds+=totalRounds;a.counts.ADR=(a.counts.ADR||0)+1}
+   }
+  });
+  return {...t,players:[...players.values()].map(a=>{
+   for(const k of Object.keys(a.totals))if(a.counts[k]===a.maps)a.stats[k]=a.totals[k];
+   if(a.stats.Kills!=null&&a.stats.Deaths>0)a.stats['K/D Ratio']=(a.stats.Kills/a.stats.Deaths).toFixed(2);
+   if(a.counts.ADR===a.maps&&a.adrRounds)a.stats.ADR=(a.adrSum/a.adrRounds).toFixed(1);
+   return a;
+  })};
+ });
+}
+const roomColumns=[['Kills','Kills'],['Deaths','Deaths'],['Assists','Assists'],['K/D','K/D Ratio'],['ADR','ADR'],['HS%','Headshots %','Headshots Percentage'],['KAST','KAST','KAST %'],['3K','Triple Kills'],['4K','Quadro Kills'],['5K','Penta Kills'],['MVPs','MVPs'],['Rating','Rating','FACEIT Rating']];
+function roomStatsTable(t,series=false){
+ const players=(t.players||[]).slice().sort((a,b)=>(roomNumber(roomStat(b.stats||{},'Rating','FACEIT Rating'))??-1)-(roomNumber(roomStat(a.stats||{},'Rating','FACEIT Rating'))??-1)||(roomNumber(b.stats?.Kills)??-1)-(roomNumber(a.stats?.Kills)??-1));
+ return '<article class="surface room-panel"><div class="room-panel-heading"><h3>'+teamIcon(t.name,false,t.avatar)+roomTeamName(t)+'</h3><small class="muted">'+players.length+' recorded players</small></div>'+(players.length?'<div class="table-scroll"><table class="rank-table room-stat-table"><thead><tr><th scope="col">Player</th>'+(series?'<th scope="col">Maps</th>':'')+roomColumns.map(([label])=>'<th scope="col">'+esc(label)+'</th>').join('')+'</tr></thead><tbody>'+players.map(p=>'<tr><td><button class="player-button" data-player="'+esc(p.nickname)+'">'+esc(p.nickname)+'</button></td>'+(series?'<td>'+esc(p.maps)+'</td>':'')+roomColumns.map(([label,...keys])=>{const v=roomStat(p.stats||{},...keys);return '<td>'+(label==='Rating'?roomRating(v):esc(v??'—'))+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="muted">No player statistics published for this selection.</p>')+'</article>';
+}
+function roomSelection(voting,rounds){
+ const picks=Array.isArray(voting?.pick)?voting.pick.filter(x=>typeof x==='string'):[];
+ const bans=Array.isArray(voting?.ban)?voting.ban.filter(x=>typeof x==='string'):[];
+ const entities=Array.isArray(voting?.entities)?voting.entities:[];
+ const mapEntity=x=>entities.find(e=>e&&typeof e==='object'&&(e.guid===x||e.id===x||e.name===x));
+ const mapLabel=x=>roomMapName(mapEntity(x)?.name||x);
+ const rows=[...picks.map(x=>({kind:'Selected',name:mapLabel(x)})),...bans.map(x=>({kind:'Banned',name:mapLabel(x)}))];
+ return '<article class="surface room-panel"><div class="room-panel-heading"><h3>Map selection</h3><small class="muted">FACEIT voting data</small></div>'+(rows.length?'<div class="room-veto">'+rows.map(r=>'<div><span class="'+(r.kind==='Banned'?'rating-poor':'rating-good')+'">'+esc(r.kind)+'</span><strong>'+esc(r.name)+'</strong></div>').join('')+'</div><p class="source-note">Published selections only. Team attribution and chronological veto order are unavailable unless explicitly supplied.</p>':'<p class="muted">Map veto selections were not published by this source.</p>')+'</article>';
+}
+function roomPaint(d,m){
+ const root=$('matchroomContent'),teams=d?.teams?.length===2?d.teams:m?.teams||[];
+ if(teams.length!==2){message(root,'Match details are unavailable. Return to the match center to choose another match.');return}
+ const state=roomState(d?.status||m?.state),event=d?.event||m?.event||'CS2 match',format=d?.format||m?.format,rounds=Array.isArray(d?.rounds)?d.rounds:[];
+ const matchup=teams.map(t=>{const rank=roomRankTeam(t.name);return '<div class="room-team">'+teamIcon(t.name,true,t.avatar)+'<h2>'+roomTeamName(t)+'</h2><small class="muted">'+(rank?'Latest imported NA VRS #'+esc(rank.rank):'NA league participant')+'</small><strong class="room-score-number">'+esc(t.score??'—')+'</strong></div>'}).join('<div class="room-vs"><span>VS</span><small>Maps won</small></div>');
+ const date=m?.archived?m.date:dateText(d?.finished||d?.scheduled||m?.finished||m?.scheduled);
+ const hero='<div class="surface room-hero"><div class="room-panel-heading"><div><div class="kicker">NACS MATCHROOM</div><h2>'+esc(event)+'</h2><p class="muted">'+esc(date)+(format?' · BO'+esc(format):'')+'</p></div>'+(state==='cancelled'?'<span class="event-status">CANCELLED</span>':statusBadge(state))+(m?.archived?'<span class="muted">Archive</span>':'<button class="btn secondary" type="button" data-room-refresh>Refresh</button>')+'</div><div class="room-score">'+matchup+'</div></div>';
+ const roster='<div class="room-rosters">'+teams.map(t=>'<article class="surface room-panel"><div class="room-panel-heading"><h3>'+teamIcon(t.name,false,t.avatar)+roomTeamName(t)+'</h3><small class="muted">Match roster</small></div><div class="room-roster-list">'+((t.roster||[]).map(p=>'<button class="player-button" data-player="'+esc(p.nickname)+'">'+accountAvatar(p)+'<span>'+esc(p.nickname)+'</span>'+(p.level!=null?'<small class="muted">Level '+esc(p.level)+'</small>':'')+'</button>').join('')||'<p class="muted">Match roster not available.</p>')+'</div></article>').join('')+'</div>';
+ const maps=rounds.length?rounds.map((r,i)=>({name:roomMapName(r.map),scores:roomMapScores(r,teams),index:i+1})):m?.maps||[];
+ const mapnav='<div class="room-map-grid">'+(maps.length?maps.map((map,i)=>'<button class="room-map theme-'+(mapThemes[String(map.name).toLowerCase()]||'steel')+'" data-room-tab="'+(rounds.length?'map'+i:'series')+'" aria-pressed="'+String(roomTab==='map'+i)+'"><small>MAP '+(i+1)+'</small><b>'+esc(roomMapName(map.name))+'</b><strong>'+esc(map.scores?map.scores.join(' : '):'— : —')+'</strong><small>'+esc(state==='final'?'Reported result':'Reported score')+'</small></button>').join(''):'<p class="muted">Maps not yet published.</p>')+'</div>';
+ let selected=roomTab.startsWith('map')?Number(roomTab.slice(3)):-1;if(!rounds[selected]){selected=-1;roomTab='series'}
+ const tabs='<div class="tabs room-tabs" aria-label="Match statistics view">'+['series',...rounds.map((_,i)=>'map'+i)].map((key,i)=>'<button class="tab '+(roomTab===key?'active':'')+'" data-room-tab="'+key+'" aria-pressed="'+String(roomTab===key)+'">'+(i===0?'Series overview':esc(roomMapName(rounds[i-1].map)))+'</button>').join('')+'</div>';
+ let stats='';
+ if(rounds.length){
+  if(selected===-1)stats='<h3>Series totals</h3>'+roomAggregate(rounds,teams).map(t=>roomStatsTable(t,true)).join('')+'<p class="source-note">Series totals cover published map records only. ADR is weighted by recorded rounds; series ratings, headshot percentage and KAST are not inferred from map averages.</p>';
+  else stats='<h3>'+esc(roomMapName(rounds[selected].map))+' · '+esc(rounds[selected].score||'Score unavailable')+'</h3>'+rounds[selected].teams.map(t=>roomStatsTable(t)).join('');
+ }else stats='<article class="surface room-panel"><h3>Player statistics</h3><p class="muted">No map statistics have been published in the connected source.</p></article>';
+ const otherMatches=(fixtures?.matches||[]).concat(archivedMatches()).filter(x=>x.id!==roomId&&x.state==='final'&&x.teams?.length===2&&teams.every(t=>x.teams.some(o=>o.name.toLowerCase()===t.name.toLowerCase())));
+ const h2h='<article class="surface room-panel"><h3>Head-to-head</h3>'+(otherMatches.length?otherMatches.slice(0,5).map(x=>'<a class="room-h2h" href="'+esc(matchRoomUrl(x))+'">'+esc(x.teams.map(t=>t.name+' '+(t.score??'—')).join(' – '))+' <small>'+esc(x.event)+'</small></a>').join(''):'<p class="muted">No other meetings found in the imported match feed.</p>')+'<p class="source-note">Limited to the NACS imported feed, not a complete match history.</p></article>';
+ const link=m?.url||(!roomId.startsWith('archived-')?'https://www.faceit.com/en/cs2/room/'+encodeURIComponent(roomId):'');
+ root.innerHTML=hero+mapnav+roster+roomSelection(d?.voting,rounds)+tabs+'<div class="room-stats">'+stats+'</div>'+h2h+'<article class="surface room-panel"><h3>Source & coverage</h3><p class="muted">Only published source data is shown. Dashes mean unavailable. FACEIT ratings are not HLTV ratings. Round-by-round history and broadcast links are not yet provided.</p>'+(link?external(link,'Original match source ↗'):'')+(d?.fetchedAt?'<p class="source-note">Updated '+esc(new Date(d.fetchedAt).toLocaleString())+'</p>':'')+'</article>';
+}
+async function renderMatchroom(force=false){
+ const root=$('matchroomContent');if(!root)return;
+ const id=new URLSearchParams(location.hash.split('?')[1]||'').get('id')||'';
+ if(id!==roomId){roomId=id;roomTab='series';roomData=null;roomBusy=false;roomRequest++}
+ const m=[...archivedMatches(),...(fixtures?.matches||[])].find(x=>x.id===id);
+ if(roomData&&!force){roomPaint(roomData,m);return}
+ if(roomBusy)return;
+ if(m&&!roomData)roomPaint(null,m);else if(!roomData)root.innerHTML='<p class="muted">Loading match details…</p>';
+ if(!id||id.startsWith('archived-')){if(!m)message(root,'Archived match not found.');return}
+ if(!/^[a-zA-Z0-9-]{1,100}$/.test(id)){message(root,'Invalid match ID.');return}
+ const request=++roomRequest;roomBusy=true;
+ try{
+  const d=await get('/api/faceit/match?id='+encodeURIComponent(id));if(request!==roomRequest||!location.hash.startsWith('#matchroom?'))return;
+  roomData=d;roomPaint(d,m);
+ }catch{if(request===roomRequest&&location.hash.startsWith('#matchroom?')){if(!roomData&&!m)message(root,'Detailed match data currently unavailable.');else root.insertAdjacentHTML('beforeend','<p class="source-note">Detailed match refresh unavailable; any previously published data is retained.</p>')}}
+ finally{if(request===roomRequest)roomBusy=false}
+}
+$('matchroomContent').addEventListener('click',e=>{
+ const b=e.target.closest('[data-room-tab],[data-room-refresh]');if(!b)return;
+ if(b.hasAttribute('data-room-refresh')){renderMatchroom(true);return}
+ roomTab=b.dataset.roomTab;const m=[...archivedMatches(),...(fixtures?.matches||[])].find(x=>x.id===roomId);
+ roomPaint(roomData,m);
+ $('matchroomContent').querySelector('.room-tabs [data-room-tab="'+roomTab+'"]')?.focus({preventScroll:true});
+});
+setInterval(()=>{if(!document.hidden&&location.hash.startsWith('#matchroom?')&&['live','upcoming','pending'].includes(roomState(roomData?.status))&&!roomId.startsWith('archived-'))renderMatchroom(true)},30000);
 renderEvents();route();loadVrs();loadElo();loadFixtures();
 
 let secondsSinceFixture=0;setInterval(()=>{secondsSinceFixture+=15;const fast=fixtures?.matches?.some(m=>m.state==='live');if(!document.hidden&&!$('refreshFixtures').disabled&&secondsSinceFixture>=(fast?30:180)){secondsSinceFixture=0;loadFixtures();}},15000);
