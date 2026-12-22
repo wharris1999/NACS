@@ -34,12 +34,13 @@ const confirmedEvents=[{name:"fl0m Mythical LAN Las Vegas 2027",when:"Apr 30 –
 const spotlights={liquid:{name:"malbsMd",stats:"41 K · 22 D · 107 ADR",event:"iBUYPOWER Masters FML final · Sep 27, 2026",url:champions[0].url},m80:{name:"Swisher",stats:"33 K · 18 D · 111 ADR",event:"Mythical LAN final · Jan 12, 2026",url:"https://bo3.gg/news/m80-won-the-fl0ms-mythical-lan-2026-championship-title"}};
 function route(){
  const hash=location.hash.slice(1).split('?')[0]||'home';
- const name=['home','rankings','players','teams','matches','tournaments','community','league','league-stats'].includes(hash)?hash:'home';
+ const name=['home','rankings','players','teams','matches','tournaments','community','league','league-stats','matchroom'].includes(hash)?hash:'home';
  document.body.dataset.currentPage=name; const photo=pagePhotos[name]; const credit=$('pagePhotoCredit');if(credit&&photo){credit.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(photo[2]);credit.textContent='Background: '+photo[1];}
 
  document.querySelectorAll('[data-page]').forEach(page=>page.hidden=page.dataset.page!==name);
- document.querySelectorAll('[data-nav]').forEach(link=>{const active=link.dataset.nav===name;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
+ document.querySelectorAll('[data-nav]').forEach(link=>{const active=link.dataset.nav===(name==='matchroom'?'matches':name);link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
  if(name==='teams')renderTeams();
+ if(name==='matchroom')renderMatchroom();
  if(name==='community')window.dispatchEvent(new Event('nacs:community'));
  if(name==='rankings'&&rankTab==='elo'&&!eloData)loadElo($('countryFilter').value);
  window.scrollTo({top:0,behavior:'instant'});
@@ -147,15 +148,16 @@ function matchImportance(m){
 function importanceBadge(m){const x=matchImportance(m);return x.stars?'<span class="match-importance" title="'+esc(x.reason)+'" aria-label="'+x.stars+' of 3 importance stars: '+esc(x.reason)+'">'+('★'.repeat(x.stars))+'</span>':'';}
 
 function matchCard(m,ticker=false){
- const url=cleanUrl(m.url),tag=url?'a':'div',attributes=url?' href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"':'';
+ const url=matchRoomUrl(m),tag='a',attributes=' href="'+esc(url)+'"';
  const time=m.archived?'Archived · '+m.date:m.state==='final'?'Completed':m.state==='live'?'In progress':dateText(m.scheduled);
  if(ticker)return '<'+tag+' class="ticker-card"'+attributes+'><div class="ticker-card-head"><span class="ticker-event">'+esc(m.event)+'</span>'+importanceBadge(m)+statusBadge(m.state)+'</div><div class="ticker-scoreboard">'+m.teams.map(t=>'<div class="ticker-team">'+teamIcon(t.name,false,t.avatar)+'<span class="ticker-name">'+esc(t.name)+'</span><strong class="ticker-score">'+esc(t.score??'–')+'</strong></div>').join('')+'</div>'+mapCards(m,true)+'<small class="ticker-time">'+esc(time)+'</small></'+tag+'>';
- return '<article class="event-card"><div class="match-kicker">'+statusBadge(m.state)+importanceBadge(m)+'</div><h3>'+esc(m.event)+'</h3>'+m.teams.map(t=>'<div class="event-match"><b>'+teamIcon(t.name,false,t.avatar)+esc(t.name)+'</b><span>'+esc(t.score??'—')+'</span></div>').join('')+'<small class="muted">Series score · maps won</small>'+mapCards(m,false)+'<p>'+esc(time)+(m.format?' · BO'+esc(m.format):'')+'</p>'+(url?external(url,m.archived?'Verified result ↗':'Match room ↗'):'')+'</article>';
+ return '<article class="event-card"><div class="match-kicker">'+statusBadge(m.state)+importanceBadge(m)+'</div><h3>'+esc(m.event)+'</h3>'+m.teams.map(t=>'<div class="event-match"><b>'+teamIcon(t.name,false,t.avatar)+esc(t.name)+'</b><span>'+esc(t.score??'—')+'</span></div>').join('')+'<small class="muted">Series score · maps won</small>'+mapCards(m,false)+'<p>'+esc(time)+(m.format?' · BO'+esc(m.format):'')+'</p>'+('<a href="'+esc(url)+'">NACS matchroom ↗</a>')+'</article>';
 }
 function archivedMatches(){
- return [...champions].sort((a,b)=>new Date(b.date)-new Date(a.date)).map((c,i)=>{const scores=c.score.split('–').map(Number);const maps=(c.maps.match(/([A-Za-z0-9]+(?: II)?) (\d+)–(\d+)/g)||[]).map(s=>{const [,name,a,b]=s.match(/^(.+) (\d+)–(\d+)$/);return {name,scores:[Number(a),Number(b)]}});return {id:'archived-'+i,event:c.event,date:c.date,archived:true,state:'final',prizePool:c.prizePool||null,url:c.url,teams:[{name:c.name,score:scores[0]},{name:c.opponent,score:scores[1]}],maps};});
+ return [...champions].sort((a,b)=>new Date(b.date)-new Date(a.date)).map((c,i)=>{const scores=c.score.split('–').map(Number);const maps=(c.maps.match(/([A-Za-z0-9]+(?: II)?) (\d+)–(\d+)/g)||[]).map(s=>{const [,name,a,b]=s.match(/^(.+) (\d+)–(\d+)$/);return {name,scores:[Number(a),Number(b)]}});return {id:'archived-'+c.event.toLowerCase().replace(/[^a-z0-9]+/g,'-'),event:c.event,date:c.date,archived:true,state:'final',prizePool:c.prizePool||null,url:c.url,teams:[{name:c.name,score:scores[0]},{name:c.opponent,score:scores[1]}],maps};});
 }
 function renderMatches(){
+ if(location.hash.startsWith('#matchroom?'))renderMatchroom();
  const liveList=fixtures?.matches||[],list=[...liveList.filter(m=>m.state!=='final'),...archivedMatches(),...liveList.filter(m=>m.state==='final')];
  const filtered=matchFilter==='all'?list:list.filter(m=>m.state===matchFilter);
  $('matchFeed').innerHTML=filtered.length?filtered.map(m=>matchCard(m)).join(''):'<div class="status-empty">No '+(matchFilter==='all'?'verified':matchFilter)+' matches returned by the selected FACEIT event feed.</div>';
@@ -182,6 +184,25 @@ document.querySelectorAll('[data-match-filter]').forEach(b=>b.onclick=()=>{match
 document.addEventListener('click',e=>{const t=e.target.closest('[data-team],[data-player],[data-back-teams]');if(!t)return;if(t.hasAttribute('data-back-teams'))backTeams();else if(t.dataset.team)goTeam(t.dataset.team);else if(t.dataset.player)goPlayer(t.dataset.player);});
 window.addEventListener('popstate',route);
 window.addEventListener('load',()=>{if(!location.search.includes('player='))requestAnimationFrame(()=>window.scrollTo(0,0));});
+function matchRoomUrl(m){return '#matchroom?id='+encodeURIComponent(m.id)}
+let roomRequest=0;
+async function renderMatchroom(){
+ const root=$('matchroomContent');if(!root)return;
+ const id=new URLSearchParams(location.hash.split('?')[1]||'').get('id');
+ const request=++roomRequest;
+ const m=[...archivedMatches(),...(fixtures?.matches||[])].find(x=>x.id===id);
+ const heading=(event,teams,status,format)=>'<div class="surface room-hero"><div class="muted">'+esc(event||'CS2 match')+' · '+esc(status||'Status unavailable')+(format?' · BO'+esc(format):'')+'</div><div class="room-score">'+teams.map(t=>'<div>'+teamIcon(t.name,true,t.avatar)+'<h2>'+esc(t.name)+'</h2><strong>'+esc(t.score??'—')+'</strong></div>').join('<span class="muted">VS</span>')+'</div></div>';
+ const pending='<p class="source-note">Only published source data is shown. Missing statistics are not estimated.</p>';
+ root.innerHTML=m?heading(m.event,m.teams,m.state,m.format)+mapCards(m,false)+pending+(m.url?external(m.url,'Original match source ↗'):''):'<p class="muted">Loading match details…</p>';
+ if(!id||id.startsWith('archived-')){if(!m)message(root,'Archived match not found.');return;}
+ try{
+ const d=await get('/api/faceit/match?id='+encodeURIComponent(id));if(request!==roomRequest||!location.hash.startsWith('#matchroom?'))return;
+ const roster='<div class="room-rosters">'+d.teams.map(t=>'<article class="surface room-panel"><h3>'+esc(t.name)+' · Match roster</h3>'+((t.roster||[]).map(p=>'<button class="player-button" data-player="'+esc(p.nickname)+'">'+accountAvatar(p)+esc(p.nickname)+'</button>').join('')||'<p class="muted">Roster unavailable</p>')+'</article>').join('')+'</div>';
+ const rounds=d.rounds.map(r=>'<article class="surface room-panel"><h3>'+esc(r.map||'Map')+' · '+esc(r.score||'Score unavailable')+'</h3>'+r.teams.map(t=>'<h4>'+esc(t.name||'Team')+'</h4><div class="table-scroll"><table class="rank-table"><thead><tr>'+['Player','Kills','Deaths','Assists','ADR','K/D','Rating'].map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+t.players.map(p=>'<tr><td><button class="player-button" data-player="'+esc(p.nickname)+'">'+esc(p.nickname)+'</button></td>'+['Kills','Deaths','Assists','ADR','K/D Ratio','Rating'].map(k=>'<td>'+esc(p.stats[k]??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>').join('')+'</article>').join('');
+ const picks=Array.isArray(d.voting?.pick)?d.voting.pick:[]; 
+ root.innerHTML=heading(d.event,d.teams,d.status,d.format)+roster+'<article class="surface room-panel"><h3>Map selection</h3><p>'+esc(picks.length?picks.join(' · '):'Map veto sequence not published by this source.')+'</p></article>'+ (rounds||'<article class="surface room-panel"><h3>Map statistics</h3><p class="muted">Not yet published.</p></article>')+pending+external('https://www.faceit.com/en/cs2/room/'+encodeURIComponent(id),'Official FACEIT source ↗')+'<p class="source-note">Updated '+esc(new Date(d.fetchedAt).toLocaleString())+'</p>';
+ }catch{if(request===roomRequest)root.insertAdjacentHTML('beforeend','<p class="source-note">Detailed match data currently unavailable.</p>');}
+}
 renderEvents();route();loadVrs();loadElo();loadFixtures();
 
 let secondsSinceFixture=0;setInterval(()=>{secondsSinceFixture+=15;const fast=fixtures?.matches?.some(m=>m.state==='live');if(!document.hidden&&!$('refreshFixtures').disabled&&secondsSinceFixture>=(fast?30:180)){secondsSinceFixture=0;loadFixtures();}},15000);
