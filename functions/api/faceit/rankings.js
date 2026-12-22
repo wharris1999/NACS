@@ -1,11 +1,12 @@
 const BASE='https://open.faceit.com/data/v4';
 const COUNTRIES=['CA','US','MX'];
-export async function onRequestGet({request,env}){
+import {cached} from './_shared.js';
+export async function onRequestGet(context){const {request,env}=context;
  const country=(new URL(request.url).searchParams.get('country')||'ALL').toUpperCase();
  if(country!=='ALL'&&!COUNTRIES.includes(country))return Response.json({error:'Unsupported country.'},{status:400});
  if(!env.FACEIT_API_KEY)return Response.json({error:'FACEIT configuration missing.'},{status:503});
  const headers={Authorization:'Bearer '+env.FACEIT_API_KEY,Accept:'application/json'};
- try{
+ try{return await cached(context,'?country='+country,90,async()=>{
  const targets=country==='ALL'?COUNTRIES:[country];
  const lists=await Promise.all(targets.map(async code=>{
  const u=new URL(BASE+'/rankings/games/cs2/regions/NA');u.searchParams.set('country',code.toLowerCase());u.searchParams.set('limit','100');
@@ -17,6 +18,6 @@ export async function onRequestGet({request,env}){
  const unique=[...new Map(lists.flat().map(x=>[x.id||x.nickname,x])).values()].sort((a,b)=>b.elo-a.elo||a.nickname.localeCompare(b.nickname)).slice(0,100);
  // Resolve avatars by the exact FACEIT player ID for the visible leading accounts.
  await Promise.allSettled(unique.slice(0,16).filter(x=>x.id&&!x.avatar).map(async x=>{const r=await fetch(BASE+'/players/'+encodeURIComponent(x.id),{headers});if(r.ok){const p=await r.json();if(p.player_id===x.id&&typeof p.avatar==='string'&&p.avatar.startsWith('https://'))x.avatar=p.avatar;}}));
- return Response.json({items:unique.map((x,i)=>({...x,rank:i+1})),country,source:'FACEIT Data API · NA CS2',fetchedAt:new Date().toISOString()},{headers:{'Cache-Control':'public, max-age=120, s-maxage=300'}});
+ return {items:unique.map((x,i)=>({...x,rank:i+1})),country,source:'FACEIT Data API · NA CS2',fetchedAt:new Date().toISOString()};});
  }catch(e){return Response.json({error:e.message},{status:502});}
 }

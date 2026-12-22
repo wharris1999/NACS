@@ -2,6 +2,7 @@ const BASE='https://open.faceit.com/data/v4';
 const LEAGUE='a14b8616-45b9-4581-8637-4dfd0b5f6af8';
 const seasonIds={60:'647831c0-c6b0-40c4-ba08-f1b2f6d5a107',59:'71f19bf6-4032-4b65-8b4a-6f98a6d271d3',58:'ec187700-30e2-4245-b5e2-daa762db12fc',57:'a4ec16e0-348c-455c-aaf3-96711737c397',56:'dc22221d-90d7-41c3-a397-74048ef10c9a',55:'10474798-c048-43ff-b662-fe27250a29d6',54:'3de05c27-da01-4ede-9319-f5b3f16dfb1f',53:'18dc2875-1b17-45e0-9e9b-a336ed0aecbb',52:'2f203265-fc76-4ce5-98a3-6fd1f4717c14',51:'e60308e0-fa19-4266-a509-aa68fcd512d9',50:'c689888b-fa4a-4110-ba5f-ba5c5242c584',49:'0547523f-c660-4e12-b7b7-85ac6a68651c',48:'b090ee8f-f4b7-4125-92ce-db6d23b839be',47:'ddc31c1e-7392-4859-a509-dd98fdbb824e'};
 const divs={open:/\bopen(?:\s*\d|-)?/i,intermediate:/\b(?:intermediate|im)\b/i,main:/\bmain\b/i,advanced:/\badvanced\b/i};
+import {matchId} from './_shared.js';
 const uuid=x=>typeof x==='string'&&/^[a-f0-9-]{36}$/i.test(x);
 const phasePattern=/play.?offs?|bracket/i;
 const safe=x=>typeof x==='string'&&x.startsWith('https://')?x:null;
@@ -35,13 +36,13 @@ export async function onRequestGet({request,env}) {
  let details;try{details=await get('/championships/'+comp)}catch(e){return Response.json({error:e.message,source},{status:502})}
  if(!belongs(details))return Response.json({error:'This is not a matching NA ESEA division championship.',source},{status:400});
  if(mode==='matches'){
- try{const page=await get(qp('/championships/'+comp+'/matches',{type:'all',limit:100,offset}));const items=(page.items||[]).filter(m=>uuid(m.match_id)&&(!m.region||m.region==='NA')).map(parseMatch);return response({items,next:page.items?.length===100?offset+100:null,competition:details.name,source,checkedAt:stamp()});}
+ try{const page=await get(qp('/championships/'+comp+'/matches',{type:'all',limit:100,offset}));const items=(page.items||[]).filter(m=>matchId(m.match_id)&&(!m.region||m.region==='NA')).map(parseMatch);return response({items,next:page.items?.length===100?offset+100:null,competition:details.name,source,checkedAt:stamp()});}
  catch(e){return Response.json({error:e.message,source},{status:502})}
  }
  if(mode==='stats'){
  // Stats batch resolves only matches belonging to the verified championship; no arbitrary match lookups.
  const page=await get(qp('/championships/'+comp+'/matches',{type:'all',limit:10,offset}));
- const finished=(page.items||[]).filter(m=>/FINISHED|COMPLETED/i.test(m.status||'')&&uuid(m.match_id));
+ const finished=(page.items||[]).filter(m=>/FINISHED|COMPLETED/i.test(m.status||'')&&matchId(m.match_id));
  const calls=await Promise.allSettled(finished.map(async m=>({m,data:await get('/matches/'+m.match_id+'/stats')})));
  const players=[],avatars=new Map();
  for(const {m,data} of calls.filter(x=>x.status==='fulfilled').map(x=>x.value)){

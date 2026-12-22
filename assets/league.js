@@ -5,7 +5,7 @@
  const leagueRegions=['CA','US','MX'];
  const pages=[...document.querySelectorAll('[data-league-mode]')];
  const state=new Map(pages.map(el=>[el,{sort:0,desc:false}]));
- let archive=null,loadError=false;
+ let archive=null,loadError=false;const matchSamples=new Map(),samplePending=new Set();
  const ready=fetch('/data/league-snapshots.json?v=20261222i',{headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw Error('Could not load league snapshots');return r.json()}).then(d=>{archive=d;pages.forEach(render)}).catch(()=>{loadError=true;pages.forEach(render)});
  const teamHeaders=['#','Team','Country','Matches','Won','Lost','+/−','Points'];
  const playerHeaders=['#','Player','Country','Rating','Kills','Assists','Deaths','K/D','3K','4K','5K','HS%','Rounds','ADR','K/R','Matches'];
@@ -30,7 +30,33 @@
   const ratingCell=valid?'<span class="rating-'+(rounded>=1.30?'good':rounded>=0.90?'neutral':'poor')+'">'+rounded.toFixed(2)+'</span>':'—';
   return {name,c,values:[i+1,name,c,rounded,k,as,ds,kd,k3,k4,k5,hs,r,adr,kr,m],cells:[i+1,'<button class="player-button league-name" data-player="'+esc(name)+'">'+accountAvatar({nickname:name,avatar})+'<span>'+esc(name)+'</span></button>',flag(c),ratingCell,k,as,ds,numeric(kd,2),k3,k4,k5,hs+'%',r,numeric(adr,1),numeric(kr,2),m]};
  }
- function render(el){
+ const sampleCategories=[['rating','FACEIT rating',2],['kills','Kills',0],['entry','First kills',0],['sniper','Sniper kills',0],['adr','Avg. map ADR',1],['kd','K/D',2],['multi3','3Ks',0],['multi4','4Ks',0],['multi5','5Ks',0],['assists','Assists',0]];
+function sampleKey(season,division){return season+':'+division}
+function loadSample(el,season,division){
+ if(!['59','60'].includes(season))return;
+ const key=sampleKey(season,division);if(matchSamples.has(key)||samplePending.has(key))return;samplePending.add(key);
+ get('/api/faceit/league-recent?'+new URLSearchParams({season,division})).then(d=>matchSamples.set(key,d)).catch(()=>matchSamples.set(key,{error:true})).finally(()=>{samplePending.delete(key);if(field(el,'season').value===season)render(el)});
+}
+function leaderTile(label,row,c,format){
+ return '<div class="leader-tile"><small>'+esc(label)+'</small>'+(row?'<button class="player-button league-name" data-player="'+esc(row.name)+'">'+accountAvatar({nickname:row.name,avatar:row.avatar})+'<span>'+esc(row.name)+'</span></button><strong>'+esc(format(row[c]))+'</strong>':'<span class="muted">Not published</span>')+'</div>';
+}
+function renderLeaders(el,snapshot,season,division,phase,country){
+ const root=field(el,'leaders'),sample=field(el,'metrics');if(!root||!sample)return;
+ const eligible=c=>country==='all'||(country==='na'?leagueRegions.includes(c):c===country);
+ const data=(snapshot?.rows||[]).filter(a=>eligible(a[1])).map(a=>({name:a[0],avatar:a[14],rating:a[15],kills:a[3],assists:a[4],kd:a[5]?a[3]/a[5]:null,adr:a[11],kr:a[12],hs:a[9]}));
+ const cols=[['rating','FACEIT rating',2],['kills','Total kills',0],['adr','ADR',1],['kd','K/D',2],['kr','Kills / round',2]];
+ root.innerHTML=data.length?'<div class="leader-heading">Leaders among imported players</div>'+cols.map(([c,label,d])=>leaderTile(label,data.filter(x=>x[c]!=null&&Number.isFinite(Number(x[c]))).sort((a,b)=>b[c]-a[c])[0],c,v=>Number(v).toFixed(d))).join(''):'';
+ if(!['59','60'].includes(season)){sample.innerHTML='';return}
+ loadSample(el,season,division);const current=matchSamples.get(sampleKey(season,division));
+ if(!current){sample.innerHTML='<p class="muted">Syncing available FACEIT matchroom statistics…</p>';return}
+ if(current.error){sample.innerHTML='<p class="source-note">Matchroom sync unavailable. Imported standings remain visible.</p>';return}
+ const rows=(current.players?.[phase]||[]).filter(r=>eligible(r.country)).map(r=>({...r,name:r.nickname}));
+ const chosen=state.get(el).metric||'entry',stat=sampleCategories.find(x=>x[0]===chosen)||sampleCategories[2];
+ const sorted=rows.filter(r=>r[stat[0]]!=null).sort((a,b)=>b[stat[0]]-a[stat[0]]);
+ sample.innerHTML='<details class="sample-stats" open><summary>Matchroom performance <span class="muted">· '+rows.length+' players in sampled records</span></summary><div class="sample-inner"><p class="source-note">Available matchroom records only, not full season totals. '+esc(current.counts?.withStats||0)+' matches returned map statistics. Earlier snapshots and matchroom samples are not merged into potentially incorrect totals.</p><label>Stat category <select data-metric>'+sampleCategories.map(([k,label])=>'<option value="'+k+'" '+(k===chosen?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select></label><div class="table-scroll">'+(sorted.length?'<table class="league-table"><thead><tr><th>#</th><th>Player</th><th>'+esc(stat[1])+'</th><th>Maps</th><th>Matches</th></tr></thead><tbody>'+sorted.slice(0,50).map((r,i)=>'<tr><td>'+(i+1)+'</td><td><button class="player-button league-name" data-player="'+esc(r.nickname)+'">'+accountAvatar(r)+esc(r.nickname)+'</button></td><td>'+(stat[0]==='rating'?roomRating(r[stat[0]]):Number(r[stat[0]]).toFixed(stat[2]))+'</td><td>'+r.maps+'</td><td>'+r.matches+'</td></tr>').join('')+'</tbody></table>':'<p class="muted">No published values for this category in the connected sample.</p>')+'</div></div></details>';
+ sample.querySelector('[data-metric]').onchange=e=>{state.get(el).metric=e.target.value;renderLeaders(el,snapshot,season,division,phase,country)};
+}
+function render(el){
   const stats=el.dataset.leagueMode==='statistics', season=field(el,'season').value, divisionSelect=field(el,'division').value,
   division=divisionSelect==='open'?field(el,'open').value:divisionSelect,phase=field(el,'phase').value, country=field(el,'country').value,
   q=field(el,'search').value.trim().toLowerCase(),table=field(el,'table'),notice=field(el,'notice'),meta=field(el,'meta'),source=field(el,'source');
@@ -40,6 +66,7 @@
   notice.hidden=true;notice.textContent='';
   if(!archive){meta.textContent=loadError?'Data unavailable':'Loading imported FACEIT records…';table.innerHTML=loadError?'<div class="league-status-box"><h3>League archive unavailable</h3><p>Please refresh the page or open official FACEIT using the link above.</p></div>':'';return;}
   const snapshot=archive.snapshots?.[season]?.[phase]?.[el.dataset.leagueMode]?.[division]||(season==='59'&&phase==='regular'?archive[el.dataset.leagueMode]?.[division]:null);
+  if(stats)renderLeaders(el,snapshot,season,division,phase,country);
   if(snapshot?.source&&/^https:\/\/www\.faceit\.com\//.test(snapshot.source))source.href=snapshot.source;
   if(!snapshot){
     meta.textContent='No imported snapshot · Official source available';
