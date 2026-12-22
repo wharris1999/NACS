@@ -55,7 +55,7 @@
   if(!snapshot.complete){
     notice.hidden=false;notice.textContent=stats?'Partial snapshot: these are the first '+snapshot.rows.length+' rows from the published source order, not the full division player rankings. Official ratings are shown only when available in the imported data. Use the official source for all players.':'Partial snapshot: '+snapshot.rows.length+' verified teams are imported; the full table is available on FACEIT.';
   }
-  if(stats&&snapshot.rows.every(a=>a[14]==null||a[14]==='')){notice.hidden=false;notice.textContent+=(notice.textContent?' ':'')+'FACEIT has not published rating values in this imported table. Ratings remain unavailable rather than inferred from K/D.';}
+  if(stats&&snapshot.rows.every(a=>a[15]==null||a[15]===''||!Number.isFinite(Number(a[15])))){notice.hidden=false;notice.textContent+=(notice.textContent?' ':'')+'FACEIT has not published rating values in this imported table. Ratings remain unavailable rather than inferred from K/D.';}
   table.innerHTML='<table class="league-table'+(stats?' league-stat-table':'')+'"><thead><tr>'+headers.map((name,idx)=>'<th scope="col"'+(sort===idx?' aria-sort="'+(desc?'descending':'ascending')+'"':'')+'><button type="button" data-sort="'+idx+'" title="Sort by '+esc(name)+'">'+esc(name)+(sort===idx?(desc?' ↓':' ↑'):'')+'</button></th>').join('')+'</tr></thead><tbody>'+(
    rows.length?rows.map(row=>'<tr>'+row.cells.map((v,i)=>'<td'+(!stats&&i===7?' class="league-pts"':'')+'>'+v+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'" class="league-empty-row">No matching imported records. Try a different filter.</td></tr>')+'</tbody></table>';
  }
