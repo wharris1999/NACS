@@ -20,6 +20,7 @@ const champions=[
  {name:"M80",opponent:"NRG",score:"2–0",event:"fl0m's Mythical LAN",date:"Jan 12, 2026",maps:"Mirage 13–10 · Dust II 13–1",url:"https://bo3.gg/matches/m80-cs-go-vs-nrg-12-01-2026"},
  {name:"Without a Roof",opponent:"SportsBetExpert",score:"2–1",event:"ESEA Season 58 NA Finals",date:"Sep 28, 2026",maps:"North American regional final",url:"https://liquipedia.net/counterstrike/Without_a_Roof"}
 ];
+champions.push({name:"Marsborne",opponent:"FarmVille",score:"2–0",event:"ESEA Season 59 NA Finals",date:"Dec 20, 2026",maps:"Dust2 13–8 · Inferno 13–5",url:"https://www.hltv.org/matches/2401403/marsborne-vs-farmville-esea-season-59-north-america-finals"});
 const confirmedEvents=[{name:"fl0m Mythical LAN Las Vegas 2027",when:"Apr 30 – May 2, 2027",place:"Las Vegas, Nevada · $50,000 prize pool",url:"https://bo3.gg/news/fl0m-raises-prize-pool-to-50000-for-mythical-lan-las-vegas-2027-with-a-share-going-to-the-clubs"}];
 const spotlights={liquid:{name:"malbsMd",stats:"41 K · 22 D · 107 ADR",event:"iBUYPOWER Masters FML final · Sep 27, 2026",url:champions[0].url},m80:{name:"Swisher",stats:"33 K · 18 D · 111 ADR",event:"Mythical LAN final · Jan 12, 2026",url:"https://bo3.gg/news/m80-won-the-fl0ms-mythical-lan-2026-championship-title"}};
 function route(){
@@ -67,8 +68,8 @@ function tableElo(rows,compact){
  return '<table class="rank-table"><thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col">Country</th>'+(compact?'':'<th scope="col">Level</th>')+'<th scope="col">ELO</th></tr></thead><tbody>'+rows.map(p=>'<tr><td><span class="rank-num '+(p.rank<=3?'top':'')+'">'+p.rank+'</span></td><td><button class="player-button" data-player="'+esc(p.nickname)+'">'+esc(p.nickname)+'</button></td><td class="country-flag">'+esc(flag[p.country]||p.country)+'</td>'+(compact?'':'<td><span class="level">'+esc(p.level??'—')+'</span></td>')+'<td class="elo-value">'+fmt(p.elo)+'</td></tr>').join('')+'</tbody></table>';
 }
 async function loadVrs(){
- try{vrsData=await get('/api/vrs');if(!vrsData?.teams)throw Error('Invalid VRS data');}
- catch{try{vrsData=await get('/data/vrs.json')}catch{message($('homeVrs'),'VRS snapshot unavailable.');message($('fullVrs'),'VRS snapshot unavailable.');return}}
+ try{vrsData=await get('/api/vrs?snapshot=2026-12-07-expanded');if(!vrsData?.teams)throw Error('Invalid VRS data');}
+ catch{try{vrsData=await get('/data/vrs.json?snapshot=2026-12-07-expanded')}catch{message($('homeVrs'),'VRS snapshot unavailable.');message($('fullVrs'),'VRS snapshot unavailable.');return}}
  const date=vrsData.date;
  $('homeVrsDate').textContent='Valve snapshot · '+date;$('vrsDate').textContent='Valve · '+date+' · '+vrsData.teams.length+' eligible rosters · lowest published NA points: '+Math.min(...vrsData.teams.map(t=>t.points));$('vrsSource').href=vrsData.source;
  $('homeVrs').innerHTML=tableVrs(vrsData.teams.slice(0,6),true);$('fullVrs').innerHTML=rosterRankings(vrsData.teams.filter(t=>t.points>=1))+(vrsData.review?.length?'<details class="eligibility-review"><summary>Regional eligibility review ('+vrsData.review.length+')</summary>'+vrsData.review.map(t=>'<p><b>'+esc(t.team)+'</b> · '+fmt(t.points)+' official VRS points · '+esc(t.reason)+' '+external(t.details,'Valve details')+'</p>').join('')+'</details>':'');
@@ -101,7 +102,7 @@ $('teamSearch').oninput=renderTeams;
 function backTeams(){const url=new URL(location.href);url.searchParams.delete('team');history.pushState(null,'',url);$('teamSearch').value='';renderTeams();}
 const statusBadge=state=>'<span class="event-status '+esc(state)+'">'+esc(state==='upcoming'?'UPCOMING':state==='live'?'LIVE':state==='final'?'FINAL':'PENDING')+'</span>';
 
-const mapThemes={mirage:'sand',dust2:'sand',inferno:'brick',anubis:'gold',ancient:'forest',nuke:'steel',vertigo:'steel',train:'steel',overpass:'forest',cache:'forest'};
+const mapThemes={mirage:'sand',dust2:'sand','dust ii':'sand','dust 2':'sand',inferno:'brick',anubis:'gold',ancient:'forest',nuke:'steel',vertigo:'steel',train:'steel',overpass:'forest',cache:'forest'};
 function mapCards(m,ticker){
  const maps=m.maps||[];
  if(!maps.length)return '<div class="map-pending">'+(m.state==='upcoming'?'Map TBD':m.state==='live'?'Live map / round score not published':'Map round scores not supplied')+'</div>';
@@ -117,10 +118,10 @@ function matchCard(m,ticker=false){
  return '<article class="event-card">'+statusBadge(m.state)+'<h3>'+esc(m.event)+'</h3>'+m.teams.map(t=>'<div class="event-match"><b>'+esc(t.name)+'</b><span>'+esc(t.score??'—')+'</span></div>').join('')+'<small class="muted">Series score · maps won</small>'+mapCards(m,false)+'<p>'+esc(time)+(m.format?' · BO'+esc(m.format):'')+'</p>'+(url?external(url,m.archived?'Verified result ↗':'Match room ↗'):'')+'</article>';
 }
 function archivedMatches(){
- return champions.map((c,i)=>{const scores=c.score.split('–').map(Number);const maps=(c.maps.match(/([A-Za-z]+(?: II)?) (\d+)–(\d+)/g)||[]).map(s=>{const [,name,a,b]=s.match(/^(.+) (\d+)–(\d+)$/);return {name,scores:[Number(a),Number(b)]}});return {id:'archived-'+i,event:c.event,date:c.date,archived:true,state:'final',url:c.url,teams:[{name:c.name,score:scores[0]},{name:c.opponent,score:scores[1]}],maps};});
+ return [...champions].sort((a,b)=>new Date(b.date)-new Date(a.date)).map((c,i)=>{const scores=c.score.split('–').map(Number);const maps=(c.maps.match(/([A-Za-z0-9]+(?: II)?) (\d+)–(\d+)/g)||[]).map(s=>{const [,name,a,b]=s.match(/^(.+) (\d+)–(\d+)$/);return {name,scores:[Number(a),Number(b)]}});return {id:'archived-'+i,event:c.event,date:c.date,archived:true,state:'final',url:c.url,teams:[{name:c.name,score:scores[0]},{name:c.opponent,score:scores[1]}],maps};});
 }
 function renderMatches(){
- const liveList=fixtures?.matches||[],list=[...liveList,...archivedMatches()];
+ const liveList=fixtures?.matches||[],list=[...liveList.filter(m=>m.state!=='final'),...archivedMatches(),...liveList.filter(m=>m.state==='final')];
  const filtered=matchFilter==='all'?list:list.filter(m=>m.state===matchFilter);
  $('matchFeed').innerHTML=filtered.length?filtered.map(m=>matchCard(m)).join(''):'<div class="status-empty">No '+(matchFilter==='all'?'verified':matchFilter)+' matches returned by the selected FACEIT event feed.</div>';
  const upcoming=liveList.filter(m=>m.state==='live'||m.state==='upcoming');
@@ -131,10 +132,10 @@ function renderEvents(){
  const upcoming=confirmedEvents.map(e=>'<article class="event-card">'+statusBadge('upcoming')+'<h3>'+esc(e.name)+'</h3><p>'+esc(e.when)+'</p><p>'+esc(e.place)+'</p>'+external(e.url,'Event announcement ↗')+'</article>');
  const feed=(fixtures?.events||[]).filter(e=>!/FINISHED|COMPLETED|CANCELLED|PAST/i.test(e.status||'')).map(e=>'<article class="event-card">'+statusBadge('pending')+'<h3>'+esc(e.name)+'</h3><p>'+esc(e.status)+' · '+(e.start?esc(dateText(e.start)):'Date TBD')+'</p><p>FACEIT NA event</p>'+external('https://www.faceit.com/en/championship/'+encodeURIComponent(e.id),'Competition page ↗')+'</article>');
  $('homeEvents').innerHTML=[...upcoming,...feed].slice(0,3).join('');$('allEvents').innerHTML=[...upcoming,...feed].join('');
- $('champions').innerHTML=champions.map(c=>'<article class="event-card champion-card">'+statusBadge('final')+'<h3>🏆 '+esc(c.name)+'</h3><div class="event-match"><b>vs '+esc(c.opponent)+'</b><span>'+esc(c.score)+'</span></div><p>'+esc(c.event)+'</p><p>'+esc(c.date)+' · '+esc(c.maps)+'</p>'+external(c.url,'Verified result ↗')+'</article>').join('');
+ $('champions').innerHTML=[...champions].sort((a,b)=>new Date(b.date)-new Date(a.date)).map(c=>'<article class="event-card champion-card">'+statusBadge('final')+'<h3>🏆 '+esc(c.name)+'</h3><div class="event-match"><b>vs '+esc(c.opponent)+'</b><span>'+esc(c.score)+'</span></div><p>'+esc(c.event)+'</p><p>'+esc(c.date)+' · '+esc(c.maps)+'</p>'+external(c.url,'Verified result ↗')+'</article>').join('');
 }
 async function loadFixtures(){
- $('refreshFixtures').disabled=true;try{fixtures=await get('/api/faceit/fixtures');renderMatches();renderEvents();}
+ $('refreshFixtures').disabled=true;try{fixtures=await get('/api/faceit/fixtures?feed=competitive-v2');renderMatches();renderEvents();}
  catch(e){fixtures=null;renderMatches();renderEvents();}
  finally{$('refreshFixtures').disabled=false}
 }
