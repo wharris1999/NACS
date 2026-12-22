@@ -6,7 +6,7 @@
  const pages=[...document.querySelectorAll('[data-league-mode]')];
  const state=new Map(pages.map(el=>[el,{sort:0,desc:false}]));
  let archive=null,loadError=false;
- const ready=fetch('/data/league-snapshots.json?v=20261222e',{headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw Error('Could not load league snapshots');return r.json()}).then(d=>{archive=d;pages.forEach(render)}).catch(()=>{loadError=true;pages.forEach(render)});
+ const ready=fetch('/data/league-snapshots.json?v=20261222f',{headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw Error('Could not load league snapshots');return r.json()}).then(d=>{archive=d;pages.forEach(render)}).catch(()=>{loadError=true;pages.forEach(render)});
  const teamHeaders=['#','Team','Country','Matches','Won','Lost','+/−','Points'];
  const playerHeaders=['#','Player','Country','Wins','Kills','Assists','Deaths','K/D','3K','4K','5K','HS%','Rounds','ADR','K/R','Matches'];
  const field=(el,n)=>el.querySelector('[data-league-'+n+']');
@@ -52,7 +52,7 @@
   if(!snapshot.complete){
     notice.hidden=false;notice.textContent=stats?'Partial snapshot: these are the first '+snapshot.rows.length+' rows from FACEIT’s selected conference sorted by wins, not the full division player rankings. Use the official source for all players.':'Partial snapshot: '+snapshot.rows.length+' verified teams are imported; the full table is available on FACEIT.';
   }
-  table.innerHTML='<table class="league-table'+(stats?' stats':'')+'"><thead><tr>'+headers.map((name,idx)=>'<th scope="col"'+(sort===idx?' aria-sort="'+(desc?'descending':'ascending')+'"':'')+'><button type="button" data-sort="'+idx+'" title="Sort by '+esc(name)+'">'+esc(name)+(sort===idx?(desc?' ↓':' ↑'):'')+'</button></th>').join('')+'</tr></thead><tbody>'+(
+  table.innerHTML='<table class="league-table'+(stats?' league-stat-table':'')+'"><thead><tr>'+headers.map((name,idx)=>'<th scope="col"'+(sort===idx?' aria-sort="'+(desc?'descending':'ascending')+'"':'')+'><button type="button" data-sort="'+idx+'" title="Sort by '+esc(name)+'">'+esc(name)+(sort===idx?(desc?' ↓':' ↑'):'')+'</button></th>').join('')+'</tr></thead><tbody>'+(
    rows.length?rows.map(row=>'<tr>'+row.cells.map((v,i)=>'<td'+(!stats&&i===7?' class="league-pts"':'')+'>'+v+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'" class="league-empty-row">No matching imported records. Try a different filter.</td></tr>')+'</tbody></table>';
  }
  for(const el of pages){
