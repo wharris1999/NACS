@@ -8,7 +8,7 @@
  let archive=null,loadError=false;
  const ready=fetch('/data/league-snapshots.json?v=20261222f',{headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw Error('Could not load league snapshots');return r.json()}).then(d=>{archive=d;pages.forEach(render)}).catch(()=>{loadError=true;pages.forEach(render)});
  const teamHeaders=['#','Team','Country','Matches','Won','Lost','+/−','Points'];
- const playerHeaders=['#','Player','Country','Wins','Kills','Assists','Deaths','K/D','3K','4K','5K','HS%','Rounds','ADR','K/R','Matches'];
+ const playerHeaders=['#','Player','Country','Rating','Kills','Assists','Deaths','K/D','3K','4K','5K','HS%','Rounds','ADR','K/R','Matches'];
  const field=(el,n)=>el.querySelector('[data-league-'+n+']');
  const flag=code=>{let c=String(code||'').toUpperCase();return /^[A-Z]{2}$/.test(c)?'<span class="league-country" title="FACEIT account flag: '+esc(c)+'"><img src="https://flagcdn.com/w40/'+c.toLowerCase()+'.png" alt="" loading="lazy" onerror="this.remove()">'+esc(c)+'</span>':'—'};
  const sourceFor=(season,division,phase,stats)=>{
@@ -25,8 +25,10 @@
   return {name,c,values:[i+1,name,c,w+l,w,l,w-l,p],cells:[''+(i+1),'<span class="league-name">'+teamIcon(name)+esc(name)+'</span>',flag(c),w+l,'<span class="league-win">'+w+'</span>','<span class="league-loss">'+l+'</span>',(w-l>0?'+':'')+(w-l),p]};
  }
  function playerRow(a,i){
-  let [name,c,w,k,as,ds,k3,k4,k5,hs,r,adr,kr,m,avatar]=a, kd=ds?k/ds:null;
-  return {name,c,values:[i+1,name,c,w,k,as,ds,kd,k3,k4,k5,hs,r,adr,kr,m],cells:[i+1,'<button class="player-button league-name" data-player="'+esc(name)+'">'+accountAvatar({nickname:name,avatar})+'<span>'+esc(name)+'</span></button>',flag(c),w,k,as,ds,numeric(kd,2),k3,k4,k5,hs+'%',r,numeric(adr,1),numeric(kr,2),m]};
+  let [name,c,w,k,as,ds,k3,k4,k5,hs,r,adr,kr,m,avatar,rawRating]=a, kd=ds?k/ds:null;
+  const rating=rawRating==null||rawRating===''?null:Number(rawRating), valid=rating!==null&&Number.isFinite(rating), rounded=valid?Number(rating.toFixed(2)):null;
+  const ratingCell=valid?'<span class="rating-'+(rounded>=1.30?'good':rounded>=0.90?'neutral':'poor')+'">'+rounded.toFixed(2)+'</span>':'—';
+  return {name,c,values:[i+1,name,c,rounded,k,as,ds,kd,k3,k4,k5,hs,r,adr,kr,m],cells:[i+1,'<button class="player-button league-name" data-player="'+esc(name)+'">'+accountAvatar({nickname:name,avatar})+'<span>'+esc(name)+'</span></button>',flag(c),ratingCell,k,as,ds,numeric(kd,2),k3,k4,k5,hs+'%',r,numeric(adr,1),numeric(kr,2),m]};
  }
  function render(el){
   const stats=el.dataset.leagueMode==='statistics', season=field(el,'season').value, divisionSelect=field(el,'division').value,
@@ -50,7 +52,7 @@
   rows.sort((a,b)=>{const x=a.values[sort],y=b.values[sort],v=(typeof x==='number'&&typeof y==='number')?x-y:String(x??'').localeCompare(String(y??''),undefined,{numeric:true,sensitivity:'base'});return (desc?-v:v)||a.values[0]-b.values[0]});
   meta.textContent=rows.length+' of '+snapshot.rows.length+' imported '+(stats?'players':'teams')+' · '+snapshot.scope+' · Checked Dec 22, 2026';
   if(!snapshot.complete){
-    notice.hidden=false;notice.textContent=stats?'Partial snapshot: these are the first '+snapshot.rows.length+' rows from FACEIT’s selected conference sorted by wins, not the full division player rankings. Use the official source for all players.':'Partial snapshot: '+snapshot.rows.length+' verified teams are imported; the full table is available on FACEIT.';
+    notice.hidden=false;notice.textContent=stats?'Partial snapshot: these are the first '+snapshot.rows.length+' rows from FACEIT’s selected conference originally selected by wins, not the full division player rankings. Official ratings are shown only when available in the imported data. Use the official source for all players.':'Partial snapshot: '+snapshot.rows.length+' verified teams are imported; the full table is available on FACEIT.';
   }
   table.innerHTML='<table class="league-table'+(stats?' league-stat-table':'')+'"><thead><tr>'+headers.map((name,idx)=>'<th scope="col"'+(sort===idx?' aria-sort="'+(desc?'descending':'ascending')+'"':'')+'><button type="button" data-sort="'+idx+'" title="Sort by '+esc(name)+'">'+esc(name)+(sort===idx?(desc?' ↓':' ↑'):'')+'</button></th>').join('')+'</tr></thead><tbody>'+(
    rows.length?rows.map(row=>'<tr>'+row.cells.map((v,i)=>'<td'+(!stats&&i===7?' class="league-pts"':'')+'>'+v+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'" class="league-empty-row">No matching imported records. Try a different filter.</td></tr>')+'</tbody></table>';
