@@ -1,0 +1,105 @@
+
+/* NACS regional identity: three flag-inspired accents, consistent across the entire interface. */
+:root[data-theme="dark"]{
+ --brand-red:#ec6170;--brand-blue:#72a6f4;--brand-green:#48c493;--brand-white:#f5f7fb;
+ --brand-red-soft:#37232c;--brand-blue-soft:#23374f;--brand-green-soft:#1c3931;
+ --ui-canvas:#111a24;--ui-sidebar:#132131;--ui-surface:#18232f;--ui-elevated:#243345;--ui-soft:#1a2837;--ui-inset:#15202b;--ui-hover:#2a3b50;--ui-line:#304156;--ui-line-strong:#425a73;--ui-text:#f0f4fa;--ui-secondary:#c4d0de;--ui-muted:#a3b2c4;--ui-link:#a9c9ff;--ui-blue:var(--brand-blue);--ui-green:var(--brand-green);--ui-red:var(--brand-red);--ui-accent-bg:#214636;
+ --hero-grad:linear-gradient(90deg,#101a26fc 0%,#142134ec 27%,#17263bc7 41%,#17263866 62%,#14213219 83%,#1120310b 100%);
+ --sidewash:linear-gradient(160deg,#172c45 0%,#152534 37%,#142735 64%,#153d34 100%);
+ --ambient-wash:linear-gradient(90deg,#101927ec 0%,#152337ad 28%,#182d437c 52%,#1123317c 76%,#192c31aa 100%),linear-gradient(0deg,#101722e8 0%,#0e192932 75%),var(--page-photo);
+}
+:root[data-theme="light"]{
+ --brand-red:#c73349;--brand-blue:#346dc2;--brand-green:#187f51;--brand-white:#fff;
+ --brand-red-soft:#fae5e8;--brand-blue-soft:#e3edfc;--brand-green-soft:#e2f3e9;
+ --ui-canvas:#edf2f7;--ui-sidebar:#f8fbfd;--ui-surface:#fff;--ui-elevated:#edf3fa;--ui-soft:#f5f8fc;--ui-inset:#f6f9fc;--ui-hover:#e3edf8;--ui-line:#d3dde8;--ui-line-strong:#b5c7db;--ui-text:#1b2b3c;--ui-secondary:#40566e;--ui-muted:#5e738a;--ui-link:#255d9e;--ui-blue:var(--brand-blue);--ui-green:var(--brand-green);--ui-red:var(--brand-red);--ui-accent-bg:#e1f3e8;
+ --hero-grad:linear-gradient(90deg,#101a26fc 0%,#142134ec 27%,#18273bd1 40%,#17263869 62%,#14213219 83%,#1120310b 100%);
+ --sidewash:linear-gradient(155deg,#edf4fe,#f8fbfe 45%,#f3f9f7 76%,#e5f5ed);
+ --ambient-wash:linear-gradient(90deg,#edf3f9f7 0%,#e7eff9d6 24%,#edf3f9c2 48%,#e5edf6a8 72%,#edf4f5b0 100%),linear-gradient(0deg,#edf2f7f3,transparent 90%),var(--page-photo);
+}
+:root{--brand-stripe:linear-gradient(90deg,#dc4052 0 28%,#f2f5fa 28% 34%,#4179d0 34% 65%,#349565 65% 100%);--section-accent:var(--brand-blue);--section-soft:var(--brand-blue-soft)}
+/* Content-background photographs remain visible between cards and beneath the page, not over data. */
+body{background:var(--ui-canvas)!important;isolation:isolate}
+.ambient{position:fixed!important;inset:0!important;z-index:-1!important;background-image:var(--ambient-wash)!important;background-attachment:fixed!important;background-position:center,center,center 24%!important;background-size:cover!important;opacity:.92!important;filter:saturate(.88)!important}
+:root[data-theme="light"] .ambient{opacity:.85!important;filter:saturate(.92)!important}
+body[data-current-page="matches"],body[data-current-page="matchroom"],body[data-current-page="community"]{--section-accent:var(--brand-red);--section-soft:var(--brand-red-soft)}
+body[data-current-page="league"],body[data-current-page="league-stats"],body[data-current-page="tournaments"]{--section-accent:var(--brand-green);--section-soft:var(--brand-green-soft)}
+body[data-current-page="matchroom"]{--page-photo:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Team_Liquid_IEM_Sydney_2019_%2847926488028%29.jpg/1280px-Team_Liquid_IEM_Sydney_2019_%2847926488028%29.jpg")}
+/* The sidebar has a restrained blue-to-green wash, echoed by the tricolor brand. */
+.site-header{background:var(--sidewash)!important;border-right:1px solid var(--ui-line-strong)!important}
+.site-header .topline{height:4px!important;background:var(--brand-stripe)!important}
+.site-header .brand-mark i:nth-child(1){background:#e54b5c!important}.site-header .brand-mark i:nth-child(2){background:#6499e6!important}.site-header .brand-mark i:nth-child(3){background:#41b17b!important}
+.site-header .brand-name>span,.footer-logo span{color:var(--brand-green)!important}
+.site-header nav a[data-nav="rankings"],.site-header nav a[data-nav="league"]{--nav-mark:var(--brand-blue);--nav-tint:var(--brand-blue-soft)}
+.site-header nav a[data-nav="matches"],.site-header nav a[data-nav="community"]{--nav-mark:var(--brand-red);--nav-tint:var(--brand-red-soft)}
+.site-header nav a[data-nav="tournaments"],.site-header nav a[data-nav="league-stats"]{--nav-mark:var(--brand-green);--nav-tint:var(--brand-green-soft)}
+.site-header nav a{position:relative;gap:10px!important;padding:11px 11px!important}
+.site-header nav a::before{content:"";width:3px;height:13px;background:var(--nav-mark);flex:none;border-radius:2px;opacity:.78;transition:height .15s,opacity .15s}
+.site-header nav a:hover{background:var(--nav-tint)!important}
+.site-header nav a.active{background:var(--nav-tint)!important;border-left:0!important;padding-left:11px!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--nav-mark) 38%,transparent)!important}
+.site-header nav a.active::before{height:19px;opacity:1}
+.theme-switch{border-color:var(--ui-line-strong)!important;background:color-mix(in srgb,var(--ui-inset) 84%,var(--brand-blue) 16%)!important}
+.theme-switch button[aria-pressed=true]{border-color:var(--brand-blue)!important;background:var(--brand-blue-soft)!important;color:var(--ui-text)!important}
+.sidebar-region{position:relative;padding-top:13px!important;border-color:var(--ui-line-strong)!important}
+.sidebar-region::before{content:"";height:2px;position:absolute;top:-1px;left:0;right:0;background:var(--brand-stripe);opacity:.6}
+.utility-top{background:color-mix(in srgb,var(--ui-sidebar) 88%,var(--brand-blue) 12%)!important;border-color:var(--ui-line-strong)!important}
+.utility-search .search-symbol{color:var(--brand-blue)!important}
+.utility-account #registerNav{color:var(--ui-link)!important;border-bottom:1px solid var(--brand-blue);padding:5px 0}
+.utility-announcement{background:linear-gradient(95deg,#176342,#218158 62%,#1a6549)!important;border-color:#3f9b70!important}
+.utility-announcement .announcement-mark{color:#d8ffea!important}
+.utility-presence{background:color-mix(in srgb,var(--ui-inset) 95%,var(--brand-green) 5%)!important}
+.presence-dot.connected{background:var(--brand-green)!important;box-shadow:0 0 6px color-mix(in srgb,var(--brand-green) 48%,transparent)!important}
+/* Championship photography is intentionally brightest on the right side of all mastheads. */
+.overview-head,.page-heading,.profile-search{background-image:var(--hero-grad),var(--page-photo)!important;background-size:cover!important;border:1px solid color-mix(in srgb,var(--section-accent) 43%,#2e4456)!important;box-shadow:0 3px 14px #08131b22!important;position:relative;overflow:hidden;isolation:isolate}
+.overview-head{min-height:181px!important;background-position:center,center 26%!important}
+.overview-head:after,.page-heading:after,.profile-search:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;z-index:0;background:var(--brand-stripe)!important;pointer-events:none;opacity:.9}
+.overview-head h1 span{color:#65d3a2!important}
+.overview-head .region-line img{border:1px solid #ffffff55;box-shadow:0 1px 4px #0006}
+.page-heading .kicker{color:#a5c8fa!important}
+.page-heading{background-position:center,center 28%!important}
+.profile-search{background-position:center,center 30%!important}
+.compact-season{border-left:3px solid var(--brand-green)!important;background:linear-gradient(90deg,var(--brand-green-soft),var(--ui-surface) 52%,var(--ui-surface))!important}
+.compact-season b:first-child{color:var(--ui-text)}
+.compact-season a{color:var(--brand-green)!important}
+.compact-season>div:first-child b{color:var(--brand-green)!important}
+/* Color is used as a visual section identifier, not as a substitute for match status or rating. */
+.surface-header{background:linear-gradient(90deg,color-mix(in srgb,var(--section-accent) 13%,var(--ui-elevated)),var(--ui-elevated) 72%)!important}
+.surface-header>a:hover,.section-heading>a:hover{color:var(--section-accent)!important}
+.overview-vrs,.overview-elo,.rail-panel{--panel-accent:var(--brand-blue)}
+.overview-elo{--panel-accent:var(--brand-red)}.rail-panel:first-child{--panel-accent:var(--brand-green)}.rail-panel:last-child{--panel-accent:var(--brand-red)}
+.overview-vrs .surface-header,.overview-elo .surface-header,.rail-panel .surface-header{background:linear-gradient(105deg,color-mix(in srgb,var(--panel-accent) 20%,var(--ui-elevated)),var(--ui-elevated) 68%)!important;border-top:3px solid var(--panel-accent)!important}
+.overview-vrs .surface-header h3,.overview-elo .surface-header h3,.rail-panel .surface-header h3{color:var(--ui-text)!important}
+.overview-vrs .surface-header a,.overview-elo .surface-header a,.rail-panel .surface-header a{color:var(--panel-accent)!important}
+.overview-vrs .points-value{color:var(--brand-blue)!important}
+.overview-elo .elo-value{color:var(--ui-elo)!important}
+.overview-elo .surface-header h3::before{filter:invert(43%) sepia(98%) saturate(2000%) hue-rotate(354deg) brightness(104%) contrast(104%)}
+:root[data-theme="light"] .overview-elo .surface-header h3::before{filter:invert(34%) sepia(100%) saturate(2200%) hue-rotate(349deg) brightness(94%) contrast(96%)}
+.rail-panel:first-child .surface-header{border-top-color:var(--brand-green)!important}
+.rail-panel:last-child .surface-header{border-top-color:var(--brand-red)!important}
+.rail-panel .rail-match:hover{background:color-mix(in srgb,var(--panel-accent) 12%,var(--ui-surface))!important}
+.match-section .surface-header{border-left:3px solid var(--brand-red)!important}
+.league-surface .league-summary{border-left:3px solid var(--brand-green)!important}
+#vrsView .surface-header,#eloView .surface-header{border-top:3px solid var(--brand-blue)!important}
+#eloView .surface-header{border-top-color:var(--brand-red)!important}
+.roster-rank-head{background:linear-gradient(90deg,var(--brand-blue-soft),var(--ui-elevated) 80%)!important}
+.roster-points b{color:var(--brand-blue)!important}
+.leader-tile.leader-rating{background:color-mix(in srgb,var(--brand-green) 9%,var(--ui-soft))!important;border-top:3px solid var(--brand-green)!important}
+.league-table th[aria-sort] button{color:var(--brand-green)!important}
+.room-hero{border-top:3px solid var(--brand-red)!important}
+.room-panel-heading h3{position:relative}
+.veto-step.pick{border-top-color:var(--brand-green)!important}
+.veto-step.ban{border-top-color:var(--brand-red)!important}
+.tab.active{background:var(--section-soft)!important;border-color:var(--section-accent)!important;color:var(--ui-text)!important}
+.tab:hover{border-color:var(--section-accent)!important}
+.btn.primary{background:#267e56!important;border-color:#399566!important;color:#fff!important}
+.btn.secondary:hover{border-color:var(--section-accent)!important}
+.section-heading h2{display:flex;align-items:center;gap:10px}
+.section-heading h2:before,.subheading:before{content:"";display:inline-block;width:3px;height:16px;border-radius:2px;background:var(--brand-green);margin-right:7px;vertical-align:-2px}
+.section-heading h2:before{margin-right:0}
+.event-card{border-left:2px solid var(--brand-green)!important}
+.champion-card{border-left-color:var(--brand-blue)!important}
+.community-panel .surface-header{border-top:3px solid var(--brand-red)!important}.auth-panel .surface-header{border-top:3px solid var(--brand-green)!important}
+.footer{position:relative;padding-top:21px!important}
+.footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--brand-stripe);opacity:.65}
+@media(min-width:1000px){.site-header .header-inner{gap:17px!important}.site-header nav{gap:5px!important}}
+@media(max-width:999px){.site-header nav a{padding:9px 9px!important;gap:6px!important}.site-header nav a.active{padding-left:9px!important}.site-header nav a::before{width:2px;height:11px}.site-header nav a.active::before{height:15px}}
+@media(max-width:700px){.overview-head{min-height:152px!important;background-position:center,center 25%!important}.ambient{background-position:center,center,center!important;opacity:.7!important}}
