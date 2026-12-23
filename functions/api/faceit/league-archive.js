@@ -43,16 +43,16 @@ function compactMatch(m,raw,stats){
 export async function onRequestGet(context){
  const {request,env}=context,p=new URL(request.url).searchParams,mode=p.get('mode')||'history',season=Number(p.get('season')||59),division=p.get('division')||'advanced',phase=p.get('phase')||'regular';
  if(!env.FACEIT_API_KEY)return fail('FACEIT integration is not configured.',503);
- const get=getFaceit(env);
+ const get=getFaceit(env),limited=e=>/FACEIT 429/.test(String(e?.message||e)),temporary=e=>limited(e)||!/FACEIT 40[04]/.test(String(e?.message||e));
  if(mode==='team'){
   const name=(p.get('name')||'').trim(),id=p.get('id')||'';
   if(name.length>100||(!name&&!uuid(id))||(id&&!uuid(id)))return fail('Invalid team.');
   try{return await cached(context,'?mode=team&'+new URLSearchParams({name,id}),3600,async()=>{
    let team;
-   if(uuid(id)){try{const t=await get('/teams/'+urlPart(id));if(!name||same(name,t.name))team=t}catch{}}
+   if(uuid(id)){try{const t=await get('/teams/'+urlPart(id));if(!name||same(name,t.name))team=t}catch(e){if(limited(e))throw e}}
    if(!team&&name){const results=await get('/search/teams?'+new URLSearchParams({nickname:name,game:'cs2',limit:20}));const exact=(results.items||[]).filter(t=>same(t.name,name)&&uuid(t.team_id)&&(!t.game||t.game==='cs2'));if(exact.length!==1)return {available:false,reason:exact.length?'Multiple exact-name FACEIT teams; match ID required.':'No exact CS2 team returned by FACEIT.'};team=await get('/teams/'+urlPart(exact[0].team_id))}
    if(!team||!uuid(team.team_id)||team.game&&team.game!=='cs2'||name&&!same(name,team.name))return {available:false,reason:'The team identity could not be verified.'};
-   let stats=null;try{stats=await get('/teams/'+urlPart(team.team_id)+'/stats/cs2')}catch{}
+   let stats=null;try{stats=await get('/teams/'+urlPart(team.team_id)+'/stats/cs2')}catch(e){if(limited(e))throw e}
    return {available:true,team:{id:team.team_id,name:team.name,avatar:safeURL(team.avatar),country:country(team.country),roster:(team.members||[]).map(cleanPlayer).filter(x=>x.nickname)},stats:stats?{lifetime:stats.lifetime||{},segments:stats.segments||[]}:null,source:'FACEIT current team profile (not a historical roster)',fetchedAt:new Date().toISOString()};
   })}catch(e){return fail(e.message,502)}
  }
@@ -66,7 +66,7 @@ export async function onRequestGet(context){
    return await cached(context,'?'+keyParams+'&'+new URLSearchParams({nickname:nick,player:id,offset,period}),season<60?86400:300,async()=>{
     let playerId=id,player=null;if(!uuid(playerId)){
      player=await get('/players?nickname='+urlPart(nick));if(!uuid(player.player_id)||!same(player.nickname,nick))throw Error('FACEIT nickname not verified');playerId=player.player_id;
-    }else if(offset===0&&period===0){try{player=await get('/players/'+urlPart(playerId))}catch{}}
+    }else if(offset===0&&period===0){try{player=await get('/players/'+urlPart(playerId))}catch(e){if(limited(e))throw e}}
     const page=await get('/players/'+urlPart(playerId)+'/history?'+new URLSearchParams({game:'cs2',from,to,offset,limit:100}));
     const items=(page.items||[]).filter(m=>matchId(m.match_id)&&leagueMatchBelongs(m,season,division,phase)&&!(/CANCELLED|ABORTED/i.test(m.status||''))).map(m=>({id:m.match_id,event:m.competition_name,time:m.finished_at||m.started_at||m.scheduled_at||null,teams:formatMatch(m)?.teams||[]}));
     const hasNext=page.items?.length===100&&offset<1000,nextPeriod=hasNext?period:phase==='regular'?(to<date.to?period+1:null):(from>date.from?period+1:null);return {items,next:hasNext?offset+100:nextPeriod!=null?0:null,nextPeriod,scanned:(page.items||[]).length,player:{id:playerId,nickname:player?.nickname||nick,country:country(player?.country),avatar:safeURL(player?.avatar)},source:'FACEIT Data API player match history',fetchedAt:new Date().toISOString()};
@@ -74,15 +74,22 @@ export async function onRequestGet(context){
   }
   if(mode==='matches'){
    const ids=[...new Set((p.get('ids')||'').split(',').filter(Boolean))].sort();
-   if(!ids.length||ids.length>6||ids.some(id=>!matchId(id)))return fail('Provide one to six valid match IDs.');
-   return await cached(context,'?'+keyParams+'&ids='+ids.join(','),season<60?86400:180,async()=>{
-    const settled=await Promise.allSettled(ids.map(async id=>{
-     const raw=await get('/matches/'+urlPart(id));if(!leagueMatchBelongs(raw,season,division,phase))return {id,rejected:true};
-     const m=formatMatch(raw);if(!m||m.state==='cancelled')return {id,rejected:true};
-     let stats=null;try{stats=await get('/matches/'+urlPart(id)+'/stats');mapResults(stats,m)}catch{}
-     return compactMatch(m,raw,stats);
-    }));
-    return {items:settled.filter(x=>x.status==='fulfilled'&&!x.value.rejected).map(x=>x.value),rejected:settled.filter(x=>x.status==='fulfilled'&&x.value.rejected).map(x=>x.value.id),failed:ids.filter((id,i)=>settled[i].status==='rejected'),source:'FACEIT Data API matchrooms and map statistics',fetchedAt:new Date().toISOString()};
+   if(!ids.length||ids.length>2||ids.some(id=>!matchId(id)))return fail('Provide one or two valid match IDs.');
+   return await cached(context,'?archive=v2&'+keyParams+'&ids='+ids.join(','),d=>d.rateLimited||d.retry.length||d.failed.length?10:season<60?86400:180,async()=>{
+    const items=[],rejected=[],failed=[],retry=[];let rateLimited=false;
+    for(const id of ids){
+     if(rateLimited){failed.push(id);continue}
+     try{
+      const raw=await get('/matches/'+urlPart(id));if(!leagueMatchBelongs(raw,season,division,phase)){rejected.push(id);continue}
+      const m=formatMatch(raw);if(!m||m.state==='cancelled'){rejected.push(id);continue}
+      let stats=null,statsPending=false;
+      if(m.state==='final'||m.state==='live'){
+       try{stats=await get('/matches/'+urlPart(id)+'/stats');mapResults(stats,m)}catch(e){if(temporary(e)){statsPending=true;retry.push(id);rateLimited=limited(e)}}
+      }
+      items.push({...compactMatch(m,raw,stats),statsPending});
+     }catch(e){if(/FACEIT 404/.test(String(e.message)))rejected.push(id);else failed.push(id);rateLimited=limited(e)}
+    }
+    return {items,rejected,failed,retry,rateLimited,source:'FACEIT Data API matchrooms and map statistics',fetchedAt:new Date().toISOString()};
    })
   }
   return fail('Unknown archive mode.');
