@@ -104,3 +104,5 @@ body[data-current-page="matchroom"]{--page-photo:url("https://thumb.wikimedia.or
 @media(min-width:1000px){.site-header .header-inner{gap:17px!important}.site-header nav{gap:5px!important}}
 @media(max-width:999px){.site-header nav a{padding:9px 9px!important;gap:6px!important}.site-header nav a.active{padding-left:9px!important}.site-header nav a::before{width:2px;height:11px}.site-header nav a.active::before{height:15px}}
 @media(max-width:700px){.overview-head{min-height:152px!important;background-position:center,center 25%!important}.ambient{background-position:center,center,center!important;opacity:.7!important}}
+
+.site-header nav a[data-nav="faceit-leaderboards"]{--nav-mark:#ff5500;--nav-tint:rgba(255,85,0,.12)}
