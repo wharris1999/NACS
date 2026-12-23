@@ -43,7 +43,12 @@ function compactMatch(m,raw,stats){
 export async function onRequestGet(context){
  const {request,env}=context,p=new URL(request.url).searchParams,mode=p.get('mode')||'history',season=Number(p.get('season')||59),division=p.get('division')||'advanced',phase=p.get('phase')||'regular';
  if(!env.FACEIT_API_KEY)return fail('FACEIT integration is not configured.',503);
- const get=getFaceit(env),limited=e=>/FACEIT 429/.test(String(e?.message||e)),temporary=e=>limited(e)||!/FACEIT 40[04]/.test(String(e?.message||e));
+ // Cache provider requests individually so visiting another league or overlapping batch does not repeat the same upstream calls.
+ const upstream=getFaceit(env),get=async path=>{
+  const kind=path.includes('/history?')?'history':path.startsWith('/matches/')?'match':'identity';
+  const response=await cached(context,'?internal-source=v2&path='+encodeURIComponent(path),data=>kind==='history'?21600:kind==='match'?(data.status&&/FINISHED|COMPLETED/i.test(data.status)?86400:path.endsWith('/stats')?180:45):3600,()=>upstream(path));
+  return response.json();
+ },limited=e=>/FACEIT 429/.test(String(e?.message||e)),temporary=e=>limited(e)||!/FACEIT 40[04]/.test(String(e?.message||e));
  if(mode==='team'){
   const name=(p.get('name')||'').trim(),id=p.get('id')||'';
   if(name.length>100||(!name&&!uuid(id))||(id&&!uuid(id)))return fail('Invalid team.');
