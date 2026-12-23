@@ -20,9 +20,14 @@ export async function onRequestGet({ request, env }) {
   if (!playerResponse.ok) {
     return Response.json({ error: player?.message || 'FACEIT player lookup failed.', suggestions }, { status: playerResponse.status });
   }
-  const statsResponse = await fetch(`${FACEIT_BASE}/players/${encodeURIComponent(player.player_id)}/stats/cs2`, { headers });
-  const stats = statsResponse.ok ? await statsResponse.json() : null;
-  return Response.json({ player, stats, source: 'FACEIT Data API', fetched_at: new Date().toISOString() }, {
+  const requests=await Promise.allSettled([
+    fetch(FACEIT_BASE+'/players/'+encodeURIComponent(player.player_id)+'/stats/cs2',{headers}),
+    fetch(FACEIT_BASE+'/players/'+encodeURIComponent(player.player_id)+'/games/cs2/stats?limit=40&offset=0',{headers}),
+    fetch(FACEIT_BASE+'/players/'+encodeURIComponent(player.player_id)+'/history?game=cs2&limit=40&offset=0',{headers})
+  ]);
+  const parse=async r=>r.status==='fulfilled'&&r.value.ok?r.value.json().catch(()=>null):null;
+  const [stats,recentStats,history]=await Promise.all(requests.map(parse));
+  return Response.json({ player, stats, recentStats:recentStats?.items||[],history:(history?.items||[]).filter(x=>x.match_id&&x.region==='NA'), source: 'FACEIT Data API', fetched_at: new Date().toISOString() }, {
     headers: { 'Cache-Control': 'public, max-age=120, s-maxage=300' }
   });
 }
