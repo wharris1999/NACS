@@ -32,27 +32,36 @@ const champions=[
 champions.push({name:"Marsborne",opponent:"FarmVille",score:"2–0",event:"ESEA Season 59 NA Finals",date:"Dec 20, 2026",prizePool:30500,maps:"Dust2 13–8 · Inferno 13–5",url:"https://www.hltv.org/matches/2401403/marsborne-vs-farmville-esea-season-59-north-america-finals"});
 const confirmedEvents=[{name:"fl0m Mythical LAN Las Vegas 2027",when:"Apr 30 – May 2, 2027",place:"Las Vegas, Nevada · $50,000 prize pool",url:"https://bo3.gg/news/fl0m-raises-prize-pool-to-50000-for-mythical-lan-las-vegas-2027-with-a-share-going-to-the-clubs"}];
 const spotlights={liquid:{name:"malbsMd",stats:"41 K · 22 D · 107 ADR",event:"iBUYPOWER Masters FML final · Sep 27, 2026",url:champions[0].url},m80:{name:"Swisher",stats:"33 K · 18 D · 111 ADR",event:"Mythical LAN final · Jan 12, 2026",url:"https://bo3.gg/news/m80-won-the-fl0ms-mythical-lan-2026-championship-title"}};
+const rankingsPage=$('rankings'), teamsPage=$('teams'), eloPanel=$('eloView');
+const leaderboardPage=document.createElement('section');leaderboardPage.id='faceit-leaderboards';leaderboardPage.dataset.page='faceit-leaderboards';leaderboardPage.className='page-section';leaderboardPage.hidden=true;
+leaderboardPage.innerHTML='<div class="page-heading"><div><div class="kicker">NORTH AMERICAN COMPETITION</div><h1>FACEIT Leaderboards</h1><p>Live FACEIT CS2 ELO rankings for Canada, the United States and Mexico.</p></div></div>';
+rankingsPage.after(leaderboardPage);leaderboardPage.append(eloPanel);eloPanel.hidden=false;
+const teamDirectory=document.createElement('div');teamDirectory.id='rankTeamsView';teamDirectory.hidden=true;rankingsPage.append(teamDirectory);
+const navLink=document.createElement('a');navLink.href='#faceit-leaderboards';navLink.dataset.nav='faceit-leaderboards';navLink.textContent='FACEIT Leaderboards';document.querySelector('nav [data-nav="rankings"]').after(navLink);
+$('eloTab').textContent='Teams';rankingsPage.querySelector('.page-heading p').textContent='Official Valve points and eligible North American competitive rosters.';
+document.querySelectorAll('[data-open-elo]').forEach(a=>a.href='#faceit-leaderboards');
 function route(){
  const hash=location.hash.slice(1).split('?')[0]||'home';
- const name=['home','rankings','players','teams','matches','tournaments','community','league','league-stats','matchroom'].includes(hash)?hash:'home';
+ const name=['home','rankings','players','teams','matches','tournaments','community','league','league-stats','matchroom','faceit-leaderboards'].includes(hash)?hash:'home';
  document.body.dataset.currentPage=name; const photo=pagePhotos[name]; const credit=$('pagePhotoCredit');if(credit&&photo){credit.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(photo[2]);credit.textContent='Background: '+photo[1];}
 
- document.querySelectorAll('[data-page]').forEach(page=>page.hidden=page.dataset.page!==name);
+ if(name==='rankings'){teamDirectory.append(teamsPage);teamsPage.hidden=rankTab!=='teams';teamDirectory.hidden=rankTab!=='teams';}else{if(teamsPage.parentElement===teamDirectory)rankingsPage.after(teamsPage);}
+ document.querySelectorAll('[data-page]').forEach(page=>page.hidden=page===teamsPage&&name==='rankings'?rankTab!=='teams':page.dataset.page!==name);
  document.querySelectorAll('[data-nav]').forEach(link=>{const active=link.dataset.nav===(name==='matchroom'?'matches':name);link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
- if(name==='teams')renderTeams();
+ if(name==='teams'||(name==='rankings'&&rankTab==='teams'))renderTeams();
  if(name==='matchroom')renderMatchroom();if(name==='matches')loadLeagueFixtures();
  if(name==='community')window.dispatchEvent(new Event('nacs:community'));
- if(name==='rankings'&&rankTab==='elo'&&!eloData)loadElo($('countryFilter').value);
+ if(name==='faceit-leaderboards'&&!eloData)loadElo($('countryFilter').value);
  window.scrollTo({top:0,behavior:'instant'});
 }
 window.addEventListener('hashchange',route);
 function setRankTab(tab){
- rankTab=tab;$('vrsView').hidden=tab!=='vrs';$('eloView').hidden=tab!=='elo';
- for(const [id,active] of [['vrsTab',tab==='vrs'],['eloTab',tab==='elo']]){$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active))}
- if(tab==='elo')loadElo($('countryFilter').value);
+ rankTab=tab;$('vrsView').hidden=tab!=='vrs';teamDirectory.hidden=tab!=='teams';teamsPage.hidden=tab!=='teams';
+ for(const [id,active] of [['vrsTab',tab==='vrs'],['eloTab',tab==='teams']]){$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active))}
+ if(tab==='teams')renderTeams();
 }
-$('vrsTab').onclick=()=>setRankTab('vrs');$('eloTab').onclick=()=>setRankTab('elo');
-document.querySelectorAll('[data-open-elo]').forEach(x=>x.onclick=()=>setRankTab('elo'));
+$('vrsTab').onclick=()=>setRankTab('vrs');$('eloTab').onclick=()=>setRankTab('teams');
+
 function goTeam(name){
  const url=new URL(location.href);url.searchParams.set('team',name);url.hash='teams';history.pushState(null,'',url);route();
 }
