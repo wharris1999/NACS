@@ -22,6 +22,16 @@ export async function onRequestGet(context){
  }
  if(!records.length)return Response.json({error:'FACEIT is rate limiting or temporarily unavailable. Retrying automatically.'},{status:503,headers:{'Cache-Control':'public,max-age=90','Retry-After':'180'}});
  const unique=[...new Map(records.flatMap(r=>r.items).map(x=>[x.id||x.nickname,x])).values()].sort((a,b)=>b.elo-a.elo||a.nickname.localeCompare(b.nickname)).slice(0,100);
+ // Ranking responses do not consistently include profile avatars. Resolve missing ones by exact player ID.
+ const missing=unique.filter(x=>!x.avatar&&x.id);let budget=30;
+ for(let i=0;i<missing.length;i+=8){
+  await Promise.all(missing.slice(i,i+8).map(async x=>{
+   const u=new URL('/api/faceit/leaderboard-avatars?player='+x.id,request.url),k=new Request(u.href);
+   const cached=await read(k);if(cached){x.avatar=cached.avatar;return}
+   if(budget<=0)return;budget--;
+   try{const p=await get('/players/'+encodeURIComponent(x.id));if(p.player_id!==x.id)return;x.avatar=typeof p.avatar==='string'&&p.avatar.startsWith('https://')?p.avatar:null;write(k,{avatar:x.avatar},21600)}catch{}
+  }));
+ }
  return Response.json({items:unique.map((x,i)=>({...x,rank:i+1})),country,source:'FACEIT Data API · NA CS2',fetchedAt:records.map(r=>r.fetchedAt).sort()[0],stale:records.some(r=>r.stale),partial:records.length!==targets.length,countries:records.map(r=>r.code)},{headers:{'Cache-Control':'public,max-age=60,s-maxage=90'}});
  }catch(e){return Response.json({error:e.message},{status:502})}
 }
