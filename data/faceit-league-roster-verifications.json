@@ -65,6 +65,127 @@
       ],
       "substitutes": [],
       "source": "https://www.faceit.com/en/teams/ba165b6b-97b0-4f34-95fd-d5c188460aff/leagues"
+    },
+    {
+      "id": "ce4315ee-2445-4db3-be57-0229dd932bd2",
+      "name": "NineFlyeSports",
+      "division": "Advanced",
+      "season": 60,
+      "region": "NA",
+      "checked": "2026-12-24",
+      "roster": [
+        "coolgamer42",
+        "RMV1207",
+        "Enkae",
+        "--Fade",
+        "Spectur-"
+      ],
+      "substitutes": [],
+      "source": "https://www.faceit.com/en/teams/ce4315ee-2445-4db3-be57-0229dd932bd2/leagues"
+    },
+    {
+      "id": "2bfd608f-a95b-4709-ab80-71e095e2a4c3",
+      "name": "Almost Nuts",
+      "division": "Advanced",
+      "season": 60,
+      "region": "NA",
+      "checked": "2026-12-24",
+      "roster": [],
+      "substitutes": [],
+      "source": "https://www.faceit.com/en/teams/2bfd608f-a95b-4709-ab80-71e095e2a4c3/leagues"
+    },
+    {
+      "id": "fb61b498-0b5d-482f-ae52-da4af6aa97e4",
+      "name": "North Forge",
+      "division": "Advanced",
+      "season": 60,
+      "region": "NA",
+      "checked": "2026-12-24",
+      "roster": [
+        "Willie",
+        "hctiM-",
+        "roca"
+      ],
+      "substitutes": [],
+      "source": "https://www.faceit.com/en/teams/fb61b498-0b5d-482f-ae52-da4af6aa97e4/leagues"
+    },
+    {
+      "id": "d4de48f0-b65a-4843-82e3-1538f3eb4abe",
+      "name": "Axial",
+      "division": "Advanced",
+      "season": 60,
+      "region": "NA",
+      "checked": "2026-12-24",
+      "roster": [
+        "SolGoat",
+        "AtomiK",
+        "sezi",
+        "ChwE_",
+        "Noxio"
+      ],
+      "substitutes": [],
+      "source": "https://www.faceit.com/en/teams/d4de48f0-b65a-4843-82e3-1538f3eb4abe/leagues"
+    },
+    {
+      "id": "a1c98555-07ac-44c2-b051-d231b2e6f8e3",
+      "name": "Sedated",
+      "division": "Advanced",
+      "season": 60,
+      "region": "NA",
+      "checked": "2026-12-24",
+      "roster": [
+        "Kolsy",
+        "Storm-X",
+        "Noccturnal",
+        "Ash_Red",
+        "s1lverNA"
+      ],
+      "substitutes": [],
+      "source": "https://www.faceit.com/en/teams/a1c98555-07ac-44c2-b051-d231b2e6f8e3/leagues"
+    },
+    {
+      "id": "bc2163da-b465-4ec7-b25b-a901c268e713",
+      "name": "Saviors United",
+      "division": "Advanced",
+      "season": 60,
+      "region": "NA",
+      "checked": "2026-12-24",
+      "roster": [
+        "eIo",
+        "endercat07",
+        "9bit",
+        "sathsea",
+        "sxstem"
+      ],
+      "substitutes": [],
+      "source": "https://www.faceit.com/en/teams/bc2163da-b465-4ec7-b25b-a901c268e713/leagues"
+    },
+    {
+      "id": "28d146c6-17f4-4d97-863d-6ff3aad5e46a",
+      "name": "Feistein",
+      "division": "Advanced",
+      "season": 60,
+      "region": "NA",
+      "checked": "2026-12-24",
+      "roster": [],
+      "substitutes": [],
+      "source": "https://www.faceit.com/en/teams/28d146c6-17f4-4d97-863d-6ff3aad5e46a/leagues"
+    },
+    {
+      "id": "f325c1ed-13d5-4f8c-b5e2-c53de50193c8",
+      "name": "Elusive",
+      "division": "Advanced",
+      "season": 60,
+      "region": "NA",
+      "checked": "2026-12-24",
+      "roster": [
+        "austin_",
+        "Treehen",
+        "JonjiJLC",
+        "FRIZZY"
+      ],
+      "substitutes": [],
+      "source": "https://www.faceit.com/en/teams/f325c1ed-13d5-4f8c-b5e2-c53de50193c8/leagues"
     }
   ],
   "nonLeagueIds": [
