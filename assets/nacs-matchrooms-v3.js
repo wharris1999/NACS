@@ -171,7 +171,7 @@ function eloTeamMarkup(p){
   const rosterMatch=previous&&canonical(previous)===key;
   // History is only useful if the match is from the recent season and exact team ID.
   // A standings name alone does not establish the player's actual league roster.
-  if(history)return [{...t,division:history.division,proof:'FACEIT exact team and player match · '+history.event,at:history.at,score:3,kind:'history'}];
+  if(history)return [{...t,division:history.division,proof:'Historical FACEIT exact team and player match; current registration not confirmed · '+history.event,at:history.at,score:3,kind:'history'}];
   if(rosterMatch&&previousDiv&&nameCounts.get(key)===1)return [{...t,division:previousDiv,proof:'NACS recorded roster and FACEIT account membership; registration not verified',score:2,at:0,kind:'recorded'}];
   if(standings.length===1&&playerDivs.includes(standings[0])&&nameCounts.get(key)===1)return [{...t,division:standings[0],proof:'Season 59 player and team division records; current registration not verified',score:1,at:0,kind:'recorded'}];
   return [];
@@ -187,7 +187,7 @@ function eloTeamMarkup(p){
  // unless a recent match specifically supports a different team.
  if(recorded()&&canonical(previous)!==canonical(primary.name)&&primary.kind!=='history')return recorded();
  if(primary.kind==='recorded')return recorded()||['<span title="'+esc(primary.proof)+'">'+esc(primary.name)+'</span> <small class="muted">(recorded)</small>','<span title="'+esc(primary.proof)+'">'+esc(primary.division)+'</span>'];
- return ['<a class="text-button" href="'+esc(primary.url+'/leagues')+'" target="_blank" rel="noopener" title="'+esc(primary.proof+' · account checked '+when)+'">'+esc(primary.name)+'</a>'+(stale?' <small class="muted">(stale)</small>':''),'<span title="'+esc(primary.proof)+'">'+esc(primary.division)+'</span>'];
+ return ['<a class="text-button" href="'+esc(primary.url+'/leagues')+'" target="_blank" rel="noopener" title="'+esc(primary.proof+' · account checked '+when)+'">'+esc(primary.name)+'</a>'+' <small class="muted">(historical'+(stale?', stale':'')+')</small>','<span title="'+esc(primary.proof)+'">'+esc(primary.division)+'</span>'];
 }
 function eloLeagueCells(p){queueEloTeam(p);const id=String(p.id||p.player_id||''),[team,division]=eloTeamMarkup(p);return '<td data-elo-team-id="'+esc(id)+'" data-elo-team-part="team">'+team+'</td><td data-elo-team-id="'+esc(id)+'" data-elo-team-part="division">'+division+'</td>';}
 setInterval(()=>{if(!document.hidden){loadEloLeagueIndex();for(const p of [...(eloData?.items||[]),...(eloCache.get('ALL')?.items||[]).slice(0,10)])queueEloTeam(p);paintEloTeams()}},120000);
