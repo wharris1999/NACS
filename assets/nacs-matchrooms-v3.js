@@ -91,7 +91,7 @@ function rosterRankings(rows){
 function tableVrs(rows,compact){
  return '<table class="rank-table"><thead><tr><th scope="col">NA #</th><th scope="col">Team</th>'+(compact?'':'<th scope="col">Americas #</th><th scope="col">Global #</th>')+'<th scope="col">VRS points</th></tr></thead><tbody>'+rows.map(t=>'<tr><td><span class="rank-num '+(t.rank<=3?'top':'')+'">#'+t.rank+'</span></td><td><button class="text-button team-name" data-team="'+esc(t.id||t.team)+'">'+teamIcon(t.team)+esc(t.team==='Voca'?'Team Voca':t.team)+'</button></td>'+(compact?'':'<td>'+fmt(t.americasRank)+'</td><td>'+fmt(t.globalRank)+'</td>')+'<td class="points-value">'+fmt(t.points)+'</td></tr>').join('')+'</tbody></table>';
 }
-let eloLeagueIndex=new Map(),eloLeagueLoaded=false,eloStandingIndex=new Map(),eloLeagueIndexAt=0;
+let eloLeagueIndex=new Map(),eloLeagueLoaded=false,eloStandingIndex=new Map(),eloLeagueIndexAt=0,eloVerifiedRosters=[],eloExcludedTeamIds=new Set(),eloHistoricalTeamIds=new Set();
 const eloDivNames={advanced:'Advanced',main:'Main',intermediate:'Intermediate',open9:'Open 9',open1:'Open 1'};
 const eloKnownDiv={voca:'ECL',regain:'ECL',marsborne:'ECL',detonate:'ECL',lag:'ECL','overtake sector':'ECL',farmville:'Advanced','without a roof':'Advanced','swole patrol':'Advanced','chicken coop':'Advanced','chicken coop esports':'Advanced','wanted goons':'Advanced',m80:'Pro',nrg:'Pro',wildcard:'Pro'};
 const eloPriorTeam={beakiew0w:'Farmville',fruitcupx:'Chicken Coop','1lake':'M80','1sandman':'LAG',intrraa:'Overtake Sector',trucklover86:'Swole Patrol',pol0:'Swole Patrol'};
@@ -104,6 +104,7 @@ async function loadEloLeagueIndex(){
  for(const [d,v] of Object.entries(j.statistics||{})){for(const a of v.rows||[]){const n=eloTeamNorm(a[0]),div=eloDivNames[d]||d;const old=players.get(n)||[];if(!old.includes(div))old.push(div);players.set(n,old);}}
  for(const [d,v] of Object.entries(j.standings||{})){for(const a of v.rows||[]){const n=eloTeamNorm(a[0]),div=eloDivNames[d]||d;const old=teams.get(n)||[];if(!old.includes(div))old.push(div);teams.set(n,old);}}
  eloLeagueIndex=players;eloStandingIndex=teams;eloLeagueLoaded=true;eloLeagueIndexAt=Date.now();paintEloTeams();
+ try{const roster=await get('/data/faceit-league-roster-verifications.json');eloVerifiedRosters=(roster.teams||[]).filter(t=>t.region==='NA'&&Number(t.season)>=59&&Date.now()-Date.parse(t.checked)<14*86400000);eloExcludedTeamIds=new Set((roster.nonLeagueIds||[]).filter(t=>Date.now()-Date.parse(t.checked)<14*86400000).map(t=>t.id));eloHistoricalTeamIds=new Set((roster.historical||[]).filter(t=>Date.now()-Date.parse(t.checked)<14*86400000).map(t=>t.id));paintEloTeams()}catch{}
  }catch{}
 }
 function queueEloTeam(p){
@@ -119,8 +120,8 @@ function eloTeamStatus(){
  const target=$('eloUpdated');if(!target)return;
  let summary=$('eloTeamSummary');if(!summary){summary=document.createElement('span');summary.id='eloTeamSummary';summary.className='muted';summary.style.display='block';summary.style.marginTop='4px';target.after(summary);}
  const rows=eloData?.items||[];if(!rows.length)return;
- const checked=rows.filter(p=>eloTeamCache.has(p.id)).length,withTeam=rows.filter(p=>eloTeamCache.get(p.id)?.teams?.length).length;
- summary.textContent='Team membership: '+checked+'/'+rows.length+' checked · '+withTeam+' with account memberships · hourly recheck while browsing. Division evidence may be historical.'+(Date.now()<eloTeamBackoff?' FACEIT rate limit: automatically retrying.':'')+'';
+ const checked=rows.filter(p=>eloTeamCache.has(p.id)).length,withTeam=rows.filter(p=>eloTeamCache.get(p.id)?.teams?.length).length;const official=rows.filter(p=>eloVerifiedRosters.some(t=>[...(t.roster||[]),...(t.substitutes||[])].some(n=>eloTeamNorm(n)===eloTeamNorm(p.nickname)))).length;
+ summary.textContent='Team membership: '+checked+'/'+rows.length+' checked · '+withTeam+' with account memberships · '+official+' verified on official league rosters · hourly recheck while browsing.'+(Date.now()<eloTeamBackoff?' FACEIT rate limit: automatically retrying.':'')+'';
 }
 function paintEloTeams(){
  document.querySelectorAll('[data-elo-team-id]').forEach(el=>{
@@ -143,38 +144,50 @@ async function hydrateEloTeams(){
 }
 function eloTeamMarkup(p){
  const id=String(p.id||p.player_id||''),n=eloTeamNorm(p.nickname),record=eloTeamCache.get(id);
+ const canonical=v=>{const a=eloTeamNorm(v);return a==='chicken coop esports'?'chicken coop':a};
  const matches=(vrsData?.teams||[]).filter(t=>(t.roster||[]).some(player=>eloTeamNorm(player)===n||eloTeamNorm(proAccounts[player]?.[0])===n));
  const previous=eloPriorTeam[n]||p.league_team||p.leagueTeam||(matches.length===1?matches[0].team:null);
- const priorStandings=eloStandingIndex.get(eloTeamNorm(previous))||[];const previousDiv=eloKnownDiv[eloTeamNorm(previous)]||(eloTeamNorm(p.league_team||p.leagueTeam)===eloTeamNorm(previous)?p.league_division||p.leagueDivision:null)||(priorStandings.length===1?priorStandings[0]:null);
- const prior=previous?'<span title="Previously recorded by NACS; current FACEIT membership not yet confirmed">'+esc(previous)+'</span> <small class="muted">(recorded)</small>':'';
- if(!record){const retry=eloTeamFailures.has(id);return [(previousDiv?prior:'')||'<span class="muted">'+(retry?'Check delayed':eloTeamUUID.test(id)?'Checking…':'Not verified')+'</span>',previous&&previousDiv?'<span title="Previously recorded; not confirmed as current">'+esc(previousDiv)+'</span>':'<span class="muted">—</span>'];}
+ const priorStandings=eloStandingIndex.get(eloTeamNorm(previous))||[];
+ const previousDiv=eloKnownDiv[eloTeamNorm(previous)]||(canonical(p.league_team||p.leagueTeam)===canonical(previous)?p.league_division||p.leagueDivision:null)||(priorStandings.length===1?priorStandings[0]:null);
+ const noTeam=reason=>['<span class="muted" title="'+esc(reason)+'">Teamless</span>','<span class="muted">—</span>'];
+ const delayed=label=>['<span class="muted">'+esc(label)+'</span>','<span class="muted">—</span>'];
+ const recorded=()=>previous&&previousDiv?['<span title="'+esc('NACS recorded roster; current FACEIT registration not confirmed')+'">'+esc(previous)+'</span> <small class="muted">(recorded)</small>','<span title="NACS recorded division; not a live registration check">'+esc(previousDiv)+'</span>']:null;
+ const direct=eloVerifiedRosters.filter(t=>[...(t.roster||[]),...(t.substitutes||[])].some(player=>eloTeamNorm(player)===n));
+ // Official season registration and active roster evidence is strongest. Never link the
+ // unrelated account team with the same name, or assign players absent from this roster.
+ if(direct.length===1){const t=direct[0],proof='FACEIT active league roster · Season '+t.season+' · checked '+t.checked;return ['<a class="text-button" href="'+esc(t.source)+'" target="_blank" rel="noopener" title="'+esc(proof)+'">'+esc(t.name)+'</a>','<span title="'+esc(proof)+'">'+esc(t.division)+'</span>'];}
+ if(direct.length>1)return delayed('Registration review');
+ if(!record)return recorded()||delayed(eloTeamFailures.has(id)?'Check delayed':eloTeamUUID.test(id)?'Checking…':'Not verified');
  const when=new Date(record.checkedAt).toLocaleString(),stale=Date.now()-Date.parse(record.checkedAt)>3600000;
- const verified=record.teams.map(t=>{
-  const name=eloTeamNorm(t.name),alias=eloTeamNorm(t.nickname);
-  const known=eloKnownDiv[name]||eloKnownDiv[alias];
+ const registeredNames=new Set(eloVerifiedRosters.map(t=>canonical(t.name)));
+ const recent=(record.history||[]).filter(h=>Number(h.season)>=59);
+ const playerDivs=eloLeagueIndex.get(n)||[];
+ const eligible=record.teams.filter(t=>!eloExcludedTeamIds.has(t.id)&&!eloHistoricalTeamIds.has(t.id)&&!registeredNames.has(canonical(t.name)));
+ const nameCounts=new Map();for(const t of eligible){const key=canonical(t.name);nameCounts.set(key,(nameCounts.get(key)||0)+1)}
+ const candidates=eligible.flatMap(t=>{
+  const name=eloTeamNorm(t.name),key=canonical(t.name),alias=eloTeamNorm(t.nickname);
+  const history=recent.filter(h=>h.teamId===t.id).sort((a,b)=>b.at-a.at)[0];
   const standings=[...new Set([...(eloStandingIndex.get(name)||[]),...(eloStandingIndex.get(alias)||[])])];
-  const history=(record.history||[]).find(h=>h.teamId===t.id),vrs=matches.find(x=>eloTeamNorm(x.team)===name||eloTeamNorm(x.team)===alias);
-  // Current membership is verified by ID; division sources have their own freshness.
-  const division=known||((history?.season&&Number(history.season)>=59)?history.division:null)||(standings.length===1?standings[0]:null)||history?.division||null;
-  const proof=known?'NACS recorded team division; not a live league registration check':history&&division===history.division?'FACEIT match: '+history.event:standings.length===1?'Season 59 standings, matched by exact team name; not current registration':'Division not verified';
-  return {...t,division,proof,rank:(known?50:0)+(history?30:0)+(standings.length===1?20:0)+(vrs?10:0)+(t.game==='cs2'?1:0)};
- }).sort((a,b)=>b.rank-a.rank);
- if(!verified.length)return [(previousDiv?prior:'')||'<span class="muted" title="'+esc('No league-associated account team confirmed · '+when)+'">'+(record.complete?'Teamless':'Membership incomplete')+'</span>',previous&&previousDiv?'<span title="Recorded NACS division, no current membership confirmed">'+esc(previousDiv)+'</span>':'<span class="muted">—</span>'];
- // Select proven league candidates; if none, show all current account teams rather than guessing.
- const canonical=t=>eloTeamNorm(t.name)==='chicken coop esports'?'chicken coop':eloTeamNorm(t.name);
- const latest=t=>(record.history||[]).filter(h=>h.teamId===t.id&&Number(h.season)>=59).reduce((max,h)=>Math.max(max,h.at||0),0);
- const dedup=[...new Map(verified.slice().sort((a,b)=>latest(a)-latest(b)||a.rank-b.rank).map(t=>[canonical(t),t])).values()].sort((a,b)=>b.rank-a.rank);
- const previousMatch=previous?dedup.find(t=>t.division&&(canonical(t)===eloTeamNorm(previous)||eloTeamNorm(t.nickname)===eloTeamNorm(previous))):null;
- const league=dedup.filter(t=>t.division);
- const currentHistory=league.filter(t=>latest(t)>0).sort((a,b)=>latest(b)-latest(a));
- const teamLink=t=>'<a class="text-button" href="'+esc(t.url)+'" target="_blank" rel="noopener" title="'+esc('FACEIT account membership checked '+when+(stale?' (refresh delayed)':'')+(t.game==='csgo'?' · CS:GO-labelled team':''))+'">'+esc(t.name)+'</a>';
- const divisionLabel=t=>'<span title="'+esc(t.proof)+'">'+esc(t.division)+'</span>';
- // Only one league-associated team is shown. Explicit NACS roster records remain labelled,
- // rather than substituting an unrelated or possibly older account team.
- if(previous&&previousDiv&&!previousMatch&&!currentHistory.length)return [prior,'<span title="Recorded NACS roster division; current FACEIT league registration not confirmed">'+esc(previousDiv)+'</span>'];
- const primary=currentHistory[0]||previousMatch||league[0];
- if(!primary)return ['<span class="muted" title="No league division verified from the available FACEIT data; unrelated account teams are excluded">Teamless</span>','<span class="muted">—</span>'];
- return [teamLink(primary)+(stale?' <small class="muted">(stale)</small>':''),divisionLabel(primary)];
+  const rosterMatch=previous&&canonical(previous)===key;
+  // History is only useful if the match is from the recent season and exact team ID.
+  // A standings name alone does not establish the player's actual league roster.
+  if(history)return [{...t,division:history.division,proof:'FACEIT exact team and player match · '+history.event,at:history.at,score:3,kind:'history'}];
+  if(rosterMatch&&previousDiv&&nameCounts.get(key)===1)return [{...t,division:previousDiv,proof:'NACS recorded roster and FACEIT account membership; registration not verified',score:2,at:0,kind:'recorded'}];
+  if(standings.length===1&&playerDivs.includes(standings[0])&&nameCounts.get(key)===1)return [{...t,division:standings[0],proof:'Season 59 player and team division records; current registration not verified',score:1,at:0,kind:'recorded'}];
+  return [];
+ }).sort((a,b)=>b.score-a.score||b.at-a.at);
+ // Multiple distinct teams with equal evidence are a review case, not a random selection.
+ const primary=candidates[0],ambiguous=primary&&candidates.some(t=>canonical(t.name)!==canonical(primary.name)&&t.score===primary.score&&t.at===primary.at);
+ if(!primary||ambiguous){
+  const prior=recorded();if(prior)return prior;
+  if(!record.complete||(!record.historyChecked&&record.teams.length))return delayed('Check delayed');
+  return noTeam(ambiguous?'Multiple possible league teams; no unique registration verified':'No current league division verified; unrelated and older FACEIT account teams excluded');
+ }
+ // Keep verified current NACS roster records separate from older account memberships
+ // unless a recent match specifically supports a different team.
+ if(recorded()&&canonical(previous)!==canonical(primary.name)&&primary.kind!=='history')return recorded();
+ if(primary.kind==='recorded')return recorded()||['<span title="'+esc(primary.proof)+'">'+esc(primary.name)+'</span> <small class="muted">(recorded)</small>','<span title="'+esc(primary.proof)+'">'+esc(primary.division)+'</span>'];
+ return ['<a class="text-button" href="'+esc(primary.url+'/leagues')+'" target="_blank" rel="noopener" title="'+esc(primary.proof+' · account checked '+when)+'">'+esc(primary.name)+'</a>'+(stale?' <small class="muted">(stale)</small>':''),'<span title="'+esc(primary.proof)+'">'+esc(primary.division)+'</span>'];
 }
 function eloLeagueCells(p){queueEloTeam(p);const id=String(p.id||p.player_id||''),[team,division]=eloTeamMarkup(p);return '<td data-elo-team-id="'+esc(id)+'" data-elo-team-part="team">'+team+'</td><td data-elo-team-id="'+esc(id)+'" data-elo-team-part="division">'+division+'</td>';}
 setInterval(()=>{if(!document.hidden){loadEloLeagueIndex();for(const p of [...(eloData?.items||[]),...(eloCache.get('ALL')?.items||[]).slice(0,10)])queueEloTeam(p);paintEloTeams()}},120000);
