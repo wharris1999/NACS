@@ -1,0 +1,109 @@
+{
+  "checked": "2026-12-24",
+  "season": 60,
+  "teams": [
+    {
+      "id": "a741797c-889f-4854-a502-351cf4d95d59",
+      "name": "Orbit",
+      "division": "Advanced",
+      "season": 60,
+      "region": "NA",
+      "checked": "2026-12-24",
+      "roster": [
+        "zaoris",
+        "flack0000000",
+        "Michael_Weki",
+        "bORINGGGGGG-",
+        "atyla"
+      ],
+      "substitutes": [],
+      "source": "https://www.faceit.com/en/teams/a741797c-889f-4854-a502-351cf4d95d59/leagues"
+    },
+    {
+      "id": "d62a3cb4-d998-4461-a8a6-a38189b8da15",
+      "name": "FarmVille",
+      "division": "Advanced",
+      "season": 60,
+      "region": "NA",
+      "checked": "2026-12-24",
+      "roster": [
+        "calamity",
+        "BeaKiew0w",
+        "s3rum"
+      ],
+      "substitutes": [],
+      "source": "https://www.faceit.com/en/teams/d62a3cb4-d998-4461-a8a6-a38189b8da15/leagues"
+    },
+    {
+      "id": "c2ee5f3e-09a6-4466-8876-a5a9533255e0",
+      "name": "Swole Patrol",
+      "division": "Advanced",
+      "season": 60,
+      "region": "NA",
+      "checked": "2026-12-24",
+      "roster": [
+        "Cooper",
+        "JASONR",
+        "Pol0",
+        "freakazoid",
+        "Trucklover86"
+      ],
+      "substitutes": [],
+      "source": "https://www.faceit.com/en/teams/c2ee5f3e-09a6-4466-8876-a5a9533255e0/leagues"
+    },
+    {
+      "id": "ba165b6b-97b0-4f34-95fd-d5c188460aff",
+      "name": "Chicken Coop Esports",
+      "division": "Advanced",
+      "season": 60,
+      "region": "NA",
+      "checked": "2026-12-24",
+      "roster": [
+        "Crisp",
+        "Dropcs",
+        "jared"
+      ],
+      "substitutes": [],
+      "source": "https://www.faceit.com/en/teams/ba165b6b-97b0-4f34-95fd-d5c188460aff/leagues"
+    }
+  ],
+  "nonLeagueIds": [
+    {
+      "id": "7f8daa4f-fbc9-4734-a51a-2950b6c9f9a7",
+      "name": "FarmVille",
+      "checked": "2026-12-24",
+      "source": "https://www.faceit.com/en/teams/7f8daa4f-fbc9-4734-a51a-2950b6c9f9a7/leagues",
+      "reason": "Account team; no active league roster visible at check"
+    },
+    {
+      "id": "4f34e41a-e5ba-4a55-aad2-25eb08b8dcc5",
+      "name": "Chicken Coop Esports",
+      "checked": "2026-12-24",
+      "source": "https://www.faceit.com/en/teams/4f34e41a-e5ba-4a55-aad2-25eb08b8dcc5/leagues",
+      "reason": "Account team; no active league roster visible at check"
+    },
+    {
+      "id": "dcbe9f8b-2f0b-4ed6-9c8b-d34e21a150df",
+      "name": "Without a Roof",
+      "checked": "2026-12-24",
+      "source": "https://www.faceit.com/en/teams/dcbe9f8b-2f0b-4ed6-9c8b-d34e21a150df/leagues",
+      "reason": "Account team; no active league roster visible at check"
+    }
+  ],
+  "historical": [
+    {
+      "id": "1fe1ca8d-ea7c-4f43-a276-122ecfb05d3a",
+      "name": "Voca",
+      "latestSeason": 55,
+      "checked": "2026-12-24",
+      "source": "https://www.faceit.com/en/teams/1fe1ca8d-ea7c-4f43-a276-122ecfb05d3a/leagues"
+    },
+    {
+      "id": "e59c9c49-907d-43db-a6b9-ed0ee7bb21e6",
+      "name": "Without a Roof",
+      "latestSeason": 58,
+      "checked": "2026-12-24",
+      "source": "https://www.faceit.com/en/teams/e59c9c49-907d-43db-a6b9-ed0ee7bb21e6/leagues"
+    }
+  ]
+}
