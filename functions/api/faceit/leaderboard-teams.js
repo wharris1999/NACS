@@ -1,7 +1,7 @@
 import {getFaceit,safeURL} from './_shared.js';
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function currentTeams(items,id){
- return items.filter(t=>UUID.test(t.team_id||'')&&typeof t.name==='string'&&t.name.trim()&&/^(cs2|csgo)$/i.test(t.game||'')&&(!Array.isArray(t.members)||!t.members.length||t.members.some(m=>String(m.user_id||m.player_id).toLowerCase()===id.toLowerCase()))).map(t=>({id:t.team_id,name:t.name.trim(),nickname:t.nickname||null,game:t.game,avatar:safeURL(t.avatar),url:'https://www.faceit.com/en/teams/'+t.team_id}));
+ return items.filter(t=>UUID.test(t.team_id||'')&&typeof t.name==='string'&&t.name.trim()&&/^(cs2|csgo)$/i.test(t.game||'')&&(!Array.isArray(t.members)||!t.members.length||t.members.some(m=>String(m.user_id||m.player_id).toLowerCase()===id.toLowerCase()))).map(t=>({id:t.team_id,name:t.name.trim(),nickname:t.nickname||null,game:t.game,teamType:typeof t.team_type==='string'?t.team_type:null,avatar:safeURL(t.avatar),url:'https://www.faceit.com/en/teams/'+t.team_id}));
 }
 export function leagueMatches(items,id,teams){
  const found=[];
@@ -11,9 +11,9 @@ export function leagueMatches(items,id,teams){
   const div=/\b(?:Challenger League|ECL)\b/i.test(event)?'ECL':/\bAdvanced\b/i.test(event)?'Advanced':/\bIntermediate\b/i.test(event)?'Intermediate':/\bMain\b/i.test(event)?'Main':event.match(/\bOpen(?:\s*[1-9]\d*)?\b/i)?.[0];
   const season=event.match(/\b(?:S|Season\s*)(\d{2})\b/i)?.[1]||null;
   if(!div)continue;
-  const side=Object.values(m.teams||{}).find(t=>(t.players||t.roster||[]).some(p=>p.player_id===id));
+  const side=Object.values(m.teams||{}).find(t=>[...(t.players||[]),...(t.roster||[])].some(p=>String(p.player_id||p.user_id).toLowerCase()===id.toLowerCase()));
   if(!side)continue;
-  const team=teams.find(t=>t.id===(side.team_id||side.faction_id));
+  const team=teams.find(t=>[side.team_id,side.faction_id].includes(t.id));
   if(!team)continue; // Never promote a past team or same-name roster to current membership.
   const at=Number(m.finished_at||m.started_at||m.scheduled_at)||0;
   if(!at)continue;
@@ -29,7 +29,7 @@ export async function onRequestGet(context){
  const get=getFaceit(env),items={},errors={};
  let rateLimited=false;
  await Promise.all(ids.map(async id=>{
-  const key=new Request(new URL('/api/faceit/leaderboard-teams?player='+id+'&version=1',request.url));
+  const key=new Request(new URL('/api/faceit/leaderboard-teams?player='+id+'&version=2',request.url));
   try{const hit=await caches.default.match(key);if(hit){items[id]=await hit.json();return}}catch{}
   try{
    const all=[];let complete=false;
